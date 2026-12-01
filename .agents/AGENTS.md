@@ -48,3 +48,19 @@ Tokens defined in `:root` and exposed in Tailwind v4 `@theme`:
 - **Cards & Links on Mobile:** Interactive elements must keep buttons/links visible on mobile without relying on hover (`opacity-100 sm:opacity-0 sm:group-hover:opacity-100`).
 - **Responsive Tables:** Use `overflow-x-auto`, compact cell padding (`px-2.5 sm:px-4 py-2.5 sm:py-3`), numeric `font-mono` (`text-xs sm:text-sm`), and `whitespace-nowrap`.
 - **Countdowns / 4-Column Grids:** Ensure a safe minimum box width (`min-w-[64px] sm:min-w-[80px]`) so layouts do not break on 320px/375px screens.
+
+## 7. Info Pages Layout (`app/(info)`)
+Follow the layout structure of `app/(info)/social-responsibility/page.tsx` for informational and regulation pages:
+- **Header:** `max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-24 border-b border-white/5 font-sans`, featuring an uppercase `tracking-[0.4em]` red badge, `text-3xl sm:text-5xl md:text-6xl font-black uppercase` title, and subtitle in `text-lg text-gray-400 font-sans tracking-wide uppercase italic`.
+- **Two-Column Body:** `max-w-7xl mx-auto` with `flex flex-col lg:flex-row gap-12 lg:gap-16`:
+  - **Left Sticky Sidebar (`lg:w-72 shrink-0 lg:sticky lg:top-32 h-fit order-2 lg:order-1`):** `bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm` with anchor links and `ChevronRight` hover icon.
+  - **Right Content (`<article className="grow space-y-16 sm:space-y-24 order-1 lg:order-2 max-w-4xl font-sans">`):** Sections with `scroll-mt-32`, section header (`flex items-center gap-4 border-b border-white/5 pb-6` + icon box), and `bg-white/5 border border-white/5 rounded-2xl` content cards.
+- **Footer:** Always include `<Footer />` at the bottom of the page.
+
+## 8. Navbar & Button Conventions
+- **Navbar Action Buttons (`app/ui/NavButton.tsx`):** Use pill buttons (`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider border shadow-sm group hover:scale-105 active:scale-95`), with an icon on the left of the text (`icon` prop) and `<ExternalLink />` on the right **only** when `external={true}`.
+
+## 9. Tooling & Language Conventions
+- **Package Manager:** Always use `pnpm` (never `npm install`) in `frontend/` — `node_modules` is managed by `pnpm`.
+- **English Content:** Keep all `/admin` UI labels/messages, `/blog` articles, code comments, and `console.*` logs in English.
+- **Typecheck:** Run `npx tsc --noEmit` after edits to verify there are no TypeScript errors.
