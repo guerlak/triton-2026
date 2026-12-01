@@ -37,7 +37,7 @@ export default function TermsUsePage() {
                     <h1 className="text-5xl md:text-6xl font-black uppercase text-white leading-none mb-8">
                         Terms <span className="text-triton-red italic">of Use</span>
                     </h1>
-                    <p className="text-sm text-gray-500 uppercase tracking-widest font-bold">
+                    <p className="text-sm sm:text-base text-gray-400 font-sans leading-relaxed">
                         Last Updated: January 2019
                     </p>
                 </section>

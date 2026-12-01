@@ -143,7 +143,7 @@ export default function ScoreSystemPage() {
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-white leading-tight tracking-tight break-words mb-6 sm:mb-8">
             Scoring <span className="text-triton-red italic">System</span>
           </h1>
-          <p className="text-lg text-gray-400 font-sans tracking-wide uppercase italic">
+          <p className="text-base sm:text-lg text-gray-400 font-sans leading-relaxed max-w-3xl">
             A comprehensive guide to how TRITON evaluates, scores, and ranks athlete performance across TRITON 1 and TRITON 3, the TRITON Global Ranking, and the TRITON Clubs Competition — using one unified points engine to reward individual achievement and team momentum at every event.
           </p>
         </section>
@@ -384,9 +384,8 @@ export default function ScoreSystemPage() {
                       {rankingCategories.map((item, idx) => (
                         <div
                           key={idx}
-                          className={`bg-white/5 border border-white/5 rounded-xl p-4 flex gap-3 items-start ${
-                            idx === rankingCategories.length - 1 ? "sm:col-span-2" : ""
-                          }`}
+                          className={`bg-white/5 border border-white/5 rounded-xl p-4 flex gap-3 items-start ${idx === rankingCategories.length - 1 ? "sm:col-span-2" : ""
+                            }`}
                         >
                           <CheckCircle2 className="w-5 h-5 text-triton-red shrink-0 mt-0.5" />
                           <p className="text-xs sm:text-sm text-gray-300">

@@ -22,7 +22,7 @@ export default function SocialResponsabilityPage() {
                     <h1 className="text-5xl md:text-6xl font-black uppercase text-white leading-none mb-8">
                         Performance with <span className="text-triton-red italic">Purpose</span>
                     </h1>
-                    <p className="text-lg text-gray-400 font-sans tracking-wide uppercase italic">
+                    <p className="text-base sm:text-lg text-gray-400 font-sans leading-relaxed">
                         TRITON Corporate Social Responsibility Program
                     </p>
                 </section>

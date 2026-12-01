@@ -33,7 +33,7 @@ export default function IntelectualPropertyPage() {
                     <h1 className="text-5xl md:text-6xl font-black uppercase text-white leading-none mb-8">
                         Intellectual <span className="text-triton-red italic">Property</span>
                     </h1>
-                    <p className="text-sm text-gray-500 uppercase tracking-widest font-bold">
+                    <p className="text-base sm:text-lg text-gray-400 font-sans leading-relaxed">
                         Protecting the Integrity of the TRITON Global Series
                     </p>
                 </section>

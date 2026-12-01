@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
                     <h1 className="text-5xl md:text-6xl font-black uppercase text-white leading-none mb-8">
                         Privacy <span className="text-triton-red italic">Policy</span>
                     </h1>
-                    <p className="text-sm text-gray-500 uppercase tracking-widest font-bold">
+                    <p className="text-sm sm:text-base text-gray-400 font-sans leading-relaxed">
                         Last Updated: January 1st, 2019
                     </p>
                 </section>

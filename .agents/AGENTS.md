@@ -51,7 +51,7 @@ Tokens defined in `:root` and exposed in Tailwind v4 `@theme`:
 
 ## 7. Info Pages Layout (`app/(info)`)
 Follow the layout structure of `app/(info)/social-responsibility/page.tsx` for informational and regulation pages:
-- **Header:** `max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-24 border-b border-white/5 font-sans`, featuring an uppercase `tracking-[0.4em]` red badge, `text-3xl sm:text-5xl md:text-6xl font-black uppercase` title, and subtitle in `text-lg text-gray-400 font-sans tracking-wide uppercase italic`.
+- **Header:** `max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-24 border-b border-white/5 font-sans`, featuring an uppercase `tracking-[0.4em]` red badge, `text-3xl sm:text-5xl md:text-6xl font-black uppercase` title, and subtitle in `text-base sm:text-lg text-gray-400 font-sans leading-relaxed` (no `uppercase`, no `italic`).
 - **Two-Column Body:** `max-w-7xl mx-auto` with `flex flex-col lg:flex-row gap-12 lg:gap-16`:
   - **Left Sticky Sidebar (`lg:w-72 shrink-0 lg:sticky lg:top-32 h-fit order-2 lg:order-1`):** `bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm` with anchor links and `ChevronRight` hover icon.
   - **Right Content (`<article className="grow space-y-16 sm:space-y-24 order-1 lg:order-2 max-w-4xl font-sans">`):** Sections with `scroll-mt-32`, section header (`flex items-center gap-4 border-b border-white/5 pb-6` + icon box), and `bg-white/5 border border-white/5 rounded-2xl` content cards.

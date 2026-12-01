@@ -30,7 +30,7 @@ export default function TermsAndConditions() {
                     <h1 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-white leading-tight tracking-tight break-words mb-4 sm:mb-6">
                         GLOBAL <span className="text-triton-red italic"> TERMS & CONDITIONS</span>
                     </h1>
-                    <p className="text-xs sm:text-base md:text-lg text-gray-400 font-sans tracking-wide uppercase italic">
+                    <p className="text-xs sm:text-base md:text-lg text-gray-400 font-sans leading-relaxed">
                         Waiver and Release of Liability, Assumption of Risk and Indemnity
                     </p>
                 </section>
