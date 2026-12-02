@@ -2311,9 +2311,9 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
     flag: "🇵🇹",
     status: "Confirmed",
     year: 2027,
-    dateText: "SEP 11",
+    dateText: "SEP 12",
     fullDateText: "Sep 11 . 12, 2027",
-    targetDate: "2027-09-11T08:00:00",
+    targetDate: "2027-09-12T08:00:00",
     language: "en",
     registrationLink:
       "https://register.hakuapp.com/?event=4a449a61911ec49b146b",
@@ -2495,7 +2495,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
       days: [
         {
           id: "friday",
-          date: "9 Sept",
+          date: "10 Sept",
           title: "Friday",
           subtitle: "RACE DAY 1 - THE SWIM",
           events: [
@@ -2508,7 +2508,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
         },
         {
           id: "saturday",
-          date: "10 Sept",
+          date: "11 Sept",
           title: "Saturday",
           subtitle: "RACE DAY 2 – THE BIKE",
           events: [
@@ -2521,7 +2521,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
         },
         {
           id: "sunday",
-          date: "11 Sept",
+          date: "12 Sept",
           title: "Sunday",
           subtitle: "RACE DAY 3 - THE RUN",
           events: [
