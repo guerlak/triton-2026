@@ -11,7 +11,6 @@ import {
   Loader2,
   Calendar,
   Image as ImageIcon,
-  FileText,
   Trophy,
   Clock,
   Layers,
@@ -29,7 +28,7 @@ export default function NewEventPage() {
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
-    "general" | "media" | "info" | "athlete" | "schedule" | "formats"
+    "general" | "media" | "formats" | "schedule" | "athlete"
   >("general");
 
   // Loading & notification states
@@ -45,7 +44,7 @@ export default function NewEventPage() {
     subtitle: "",
     eventFormat: "triton3" as "triton1" | "triton3",
     status: "Confirmed" as "Confirmed" | "Planned" | "Completed",
-    language: "pt-BR" as "pt-BR" | "en",
+    language: "en" as "pt-BR" | "en",
     year: new Date().getFullYear(),
     location: "",
     venue: "",
@@ -292,21 +291,21 @@ export default function NewEventPage() {
 
           <button
             type="button"
-            onClick={() => setActiveTab("info")}
-            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition ${
-              activeTab === "info"
+            onClick={() => setActiveTab("formats")}
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
+              activeTab === "formats"
                 ? "border-[#df1f26] text-white"
                 : "border-transparent text-gray-400 hover:text-gray-200"
             }`}
           >
-            <FileText className="w-4 h-4 text-[#df1f26]" />
-            <span>3. Content & Scoring</span>
+            <Layers className="w-4 h-4 text-[#df1f26]" />
+            <span>3. Formats &amp; Courses</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("schedule")}
-            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition ${
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
               activeTab === "schedule"
                 ? "border-[#df1f26] text-white"
                 : "border-transparent text-gray-400 hover:text-gray-200"
@@ -327,19 +326,6 @@ export default function NewEventPage() {
           >
             <Trophy className="w-4 h-4 text-[#df1f26]" />
             <span>5. Athlete Area</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("formats")}
-            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
-              activeTab === "formats"
-                ? "border-[#df1f26] text-white"
-                : "border-transparent text-gray-400 hover:text-gray-200"
-            }`}
-          >
-            <Layers className="w-4 h-4 text-[#df1f26]" />
-            <span>6. Formats &amp; Courses</span>
           </button>
         </div>
 
@@ -378,7 +364,7 @@ export default function NewEventPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
                     Event Format
@@ -390,6 +376,20 @@ export default function NewEventPage() {
                   >
                     <option value="triton3">TRITON 3 (3 consecutive days)</option>
                     <option value="triton1">TRITON 1 (1-day race)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Language
+                  </label>
+                  <select
+                    value={formData.language}
+                    onChange={(e) => setFormData({ ...formData, language: e.target.value as "en" | "pt-BR" })}
+                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
+                  >
+                    <option value="en">English (en)</option>
+                    <option value="pt-BR">Português (pt-BR)</option>
                   </select>
                 </div>
 
@@ -612,69 +612,6 @@ export default function NewEventPage() {
                     onChange={(e) => setFormData({ ...formData, heroLogoImage: e.target.value })}
                     placeholder="Or paste the logo URL..."
                     className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-xs font-mono focus:outline-none focus:border-[#df1f26] transition"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 3: CONTENT & SCORING */}
-          {activeTab === "info" && (
-            <div className="space-y-4">
-              <div className="p-4 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
-                <h3 className="text-sm font-semibold text-white">About / Institutional Section</h3>
-                <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1">Title</label>
-                  <input
-                    type="text"
-                    value={formData.infoTitle}
-                    onChange={(e) => setFormData({ ...formData, infoTitle: e.target.value })}
-                    placeholder="e.g. An innovative format"
-                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1">Subtitle</label>
-                  <input
-                    type="text"
-                    value={formData.infoSubtitle}
-                    onChange={(e) => setFormData({ ...formData, infoSubtitle: e.target.value })}
-                    placeholder="e.g. Challenge yourself"
-                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1">Description</label>
-                  <textarea
-                    rows={4}
-                    value={formData.infoDescription}
-                    onChange={(e) => setFormData({ ...formData, infoDescription: e.target.value })}
-                    placeholder="Describe the race and what makes this stage unique..."
-                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
-                  />
-                </div>
-              </div>
-
-              <div className="p-4 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
-                <h3 className="text-sm font-semibold text-white">Scoring & Ranking Section</h3>
-                <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1">Scoring Title</label>
-                  <input
-                    type="text"
-                    value={formData.scoringTitle}
-                    onChange={(e) => setFormData({ ...formData, scoringTitle: e.target.value })}
-                    placeholder="e.g. An innovative scoring system"
-                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1">Scoring Description</label>
-                  <textarea
-                    rows={3}
-                    value={formData.scoringDescription}
-                    onChange={(e) => setFormData({ ...formData, scoringDescription: e.target.value })}
-                    placeholder="Explain the scoring rules for this event..."
-                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
               </div>
