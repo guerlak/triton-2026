@@ -10,6 +10,8 @@ import { getAthleteResultsFromAPI } from "@/services/RaceResultsService";
 import AthleteResultsClientWrapper from "@/app/components/event/AthleteResultsClientWrapper";
 import { ClubRankingPageClient } from "@/app/(info)/ranking/ClubRankingPageClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function AthleteArePage({
   params,
 }: {
@@ -72,9 +74,7 @@ export default async function AthleteArePage({
         </section>
       )}
 
-      {data?.athleteArea?.startListApiUrl && (
-        <StartList slug={data.athleteArea?.startListApiUrl} />
-      )}
+      <StartList slug={slug} />
 
       <EventVideo videoBriefingUrl={data.athleteArea?.videoBriefingUrl} />
     </>

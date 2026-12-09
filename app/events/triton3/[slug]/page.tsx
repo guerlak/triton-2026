@@ -15,6 +15,8 @@ import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

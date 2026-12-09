@@ -10,6 +10,8 @@ import TopFiveAthletes from "@/app/components/event/TopFIveAthletes";
 import AthleteResultsClientWrapperTriton3V2 from "@/app/components/event/AthleteResultsClientWrapperTriton3V2";
 import { getAthleteResultsFromAPI } from "@/services/RaceResultsService";
 
+export const dynamic = "force-dynamic";
+
 export default async function AthleteArePage({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params;
 

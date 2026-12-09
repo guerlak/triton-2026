@@ -2,13 +2,13 @@
 
 import MainButton from "@/app/ui/MainButton";
 import { Activity, Trophy, Calendar, ArrowRight, ExternalLink, Filter, ArrowLeft } from "lucide-react";
-import { EVENT_DATA_MAP } from "@/eventdata";
-import { useState, useMemo } from "react";
+import { EVENT_DATA_MAP, EventData, PAST_EVENTS } from "@/eventdata";
+import { getEventsFromApi } from "@/services/backendEventService";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 
 import heroImg from "@/public/images/triton-about-002.png";
 import HeroSection from "@/app/ui/HeroSection";
-import { PAST_EVENTS } from "@/eventdata";
 
 export default function LiveResultsPage() {
   //redirect("/under-development");
@@ -16,9 +16,18 @@ export default function LiveResultsPage() {
   const now = new Date();
   const [selectedEvent, setSelectedEvent] = useState<string>("All");
   const [selectedYear, setSelectedYear] = useState<string>("All");
+  const [events, setEvents] = useState<EventData[]>(() => Object.values(EVENT_DATA_MAP));
+
+  useEffect(() => {
+    getEventsFromApi().then((apiEvents) => {
+      if (apiEvents && apiEvents.length > 0) {
+        setEvents(apiEvents);
+      }
+    });
+  }, []);
 
   // Find if there is a live event based on the targetDate and format duration
-  const liveEvent = Object.values(EVENT_DATA_MAP).find((event) => {
+  const liveEvent = events.find((event) => {
     if (!event.targetDate) return false;
     const eventStart = new Date(event.targetDate);
     const durationDays = event.eventFormat === "triton3" ? 3 : 1;

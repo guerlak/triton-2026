@@ -1,6 +1,19 @@
 import { cache } from 'react';
 import { EVENT_DATA_MAP, EventData } from '@/eventdata';
-import { getEventBySlugFromApi } from './backendEventService';
+import { getEventBySlugFromApi, getEventsFromApi } from './backendEventService';
+
+export const getAllEvents = cache(async (): Promise<EventData[]> => {
+  try {
+    const apiEvents = await getEventsFromApi();
+    if (apiEvents && apiEvents.length > 0) {
+      return apiEvents;
+    }
+  } catch (error) {
+    console.warn('[getAllEvents] Falha ao buscar eventos da API, usando fallback local.');
+  }
+
+  return Object.values(EVENT_DATA_MAP);
+});
 
 export const getEventData = cache(async (slug: string): Promise<EventData | null> => {
   // 1. Tenta buscar do backend (PostgreSQL)

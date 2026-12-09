@@ -1,22 +1,20 @@
 import { MapPin, Calendar, ArrowLeft } from "lucide-react";
 import { CalendarEvent } from "@/types";
-import { EVENT_DATA_MAP } from "@/eventdata";
+import { getAllEvents } from "@/services/EventService";
 import Link from "next/link";
 import Image from "next/image";
 
-interface EventsPageProps {
-  events: CalendarEvent[];
-  onBack: () => void;
-}
+export const dynamic = "force-dynamic";
 
-const EventsPage: React.FC<EventsPageProps> = () => {
-  const eventsList: CalendarEvent[] = Object.values(EVENT_DATA_MAP)
+const EventsPage = async () => {
+  const allEvents = await getAllEvents();
+  const eventsList: CalendarEvent[] = allEvents
     .filter((event) => event.status !== "Planned")
     .map(
       (event) => ({
         date: event.dateText,
         location: event.title,
-        image: event.locations.experience.image,
+        image: event.locations?.experience?.image || event.hero?.backgroundImage || "",
         country: event.country,
         flag: event.flag,
         status: event.status,

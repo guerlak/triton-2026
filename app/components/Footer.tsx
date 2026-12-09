@@ -1,12 +1,13 @@
 import React from "react";
 import { Instagram, Facebook, Youtube, Mail } from "lucide-react";
 import Link from "next/link";
-import { EVENT_DATA_MAP } from "@/eventdata";
+import { getAllEvents } from "@/services/EventService";
 
-const Footer: React.FC = () => {
-  const confirmedEvents = Object.values(EVENT_DATA_MAP)
+const Footer = async () => {
+  const allEvents = await getAllEvents();
+  const confirmedEvents = [...allEvents]
     .filter((event) => event.status === "Confirmed")
-    .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
+    .sort((a, b) => (a.targetDate || "").localeCompare(b.targetDate || ""))
     .slice(0, 4);
   return (
     <footer className="bg-neutral-950 border-t border-white/10 pt-16 pb-8">

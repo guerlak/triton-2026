@@ -2,11 +2,16 @@
 import React from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
 import Link from "next/link";
-import { EVENT_DATA_MAP } from "@/eventdata";
+import { EVENT_DATA_MAP, EventData } from "@/eventdata";
 
-const CalendarSection: React.FC = () => {
-  const calendarEvents = Object.values(EVENT_DATA_MAP)
-    .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
+interface CalendarSectionProps {
+  events?: EventData[];
+}
+
+const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
+  const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
+  const calendarEvents = [...sourceEvents]
+    .sort((a, b) => (a.targetDate || "").localeCompare(b.targetDate || ""))
     .map((event) => ({
       date: event.dateText,
       location: event.title === "Rio de Janeiro" ? "Rio de Janeiro, RJ" : event.title === "Salvador" ? "Salvador, BA" : event.title,

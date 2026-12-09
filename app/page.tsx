@@ -11,20 +11,25 @@ import WorldStatsSection from "./components/WorldStatsSection";
 import RankingSection from "./components/RankingSection";
 import PartnersSection from "./components/PartnersSection";
 import WorldFinalsBanner from "./components/WorldFinalsBanner";
+import { getAllEvents } from "@/services/EventService";
 
-export default function Page() {
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const events = await getAllEvents();
+
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-triton-red selection:text-white">
-      <Navbar />
+      <Navbar events={events} />
       <main>
         <Hero />
         <WorldStatsSection />
         <TritonExperienceCards />
-        <CountdownSection />
+        <CountdownSection events={events} />
         {/* <WorldFinalsBanner /> */}
         <RankingSection />
         <Testimonials language='en' />
-        <CalendarSection />
+        <CalendarSection events={events} />
         <ShopSection language='en' />
         <NewsletterSection language='en' />
         <PartnersSection />

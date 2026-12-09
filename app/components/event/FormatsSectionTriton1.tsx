@@ -50,9 +50,31 @@ const FormatTable: React.FC<{ distances: any[] }> = ({ distances }) => (
   </div>
 );
 
+const renderDisciplineImage = (img: any, alt: string) => {
+  if (!img) return null;
+  if (typeof img === "string") {
+    return (
+      <img
+        src={img}
+        alt={alt}
+        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+    );
+  }
+  return (
+    <Image
+      src={img}
+      alt={alt}
+      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+  );
+};
+
 const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language, formats }) => {
   const [activeTab, setActiveTab] = useState<"1" | "2" | "3">("1");
   const [selectedDistance, setSelectedDistance] = useState<"sprint" | "middle" | "long">("sprint");
+
+  if (!formats) return null;
 
   const getActiveStravaId = (category: any) => {
     if (!category) return null;
@@ -218,13 +240,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 sm:mb-8">
               <div className="space-y-4 sm:space-y-6">
                 <div className="w-full h-[200px] sm:h-[300px] mb-2 sm:mb-4 rounded-2xl relative overflow-hidden group shadow-2xl">
-                  {formats.swim.image && (
-                    <Image
-                      src={formats.swim.image}
-                      alt="Swimming"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
+                  {renderDisciplineImage(formats.swim?.image, "Swimming")}
                   {formats.swim.video && (
                     <div className="absolute inset-0">
                       <iframe
@@ -303,13 +319,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 sm:mb-8">
               <div className="space-y-4 sm:space-y-6">
                 <div className="w-full h-[200px] sm:h-[300px] mb-2 sm:mb-4 rounded-2xl relative overflow-hidden group shadow-2xl">
-                  {formats.bike.image && (
-                    <Image
-                      src={formats.bike.image}
-                      alt="Cycling"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
+                  {renderDisciplineImage(formats.bike?.image, "Cycling")}
                   {formats.bike.video && (
                     <div className="absolute inset-0">
                       <iframe
@@ -389,13 +399,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 sm:mb-8">
               <div className="space-y-4 sm:space-y-6">
                 <div className="w-full h-[200px] sm:h-[300px] mb-2 sm:mb-4 rounded-2xl relative overflow-hidden group shadow-2xl">
-                  {formats.run.image && (
-                    <Image
-                      src={formats.run.image}
-                      alt="Running"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
+                  {renderDisciplineImage(formats.run?.image, "Running")}
                   {formats.run.video && (
                     <div className="absolute inset-0">
                       <iframe

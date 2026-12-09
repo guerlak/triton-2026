@@ -4,29 +4,37 @@ import { Timer, ArrowRight, MapPin, ChevronLeft, ChevronRight } from "lucide-rea
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { TimeUnit } from "./TimeUnit";
-import { EVENT_DATA_MAP } from "@/eventdata";
+import { EVENT_DATA_MAP, EventData } from "@/eventdata";
 
-const COUNTDOWN_EVENTS = Object.values(EVENT_DATA_MAP)
-  .filter((event) => event.status === "Confirmed")
-  .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
-  .map((event) => ({
-    id: event.id,
-    title: event.subtitle || (event.eventFormat === "triton3" ? "TRITON 3" : "TRITON 1"),
-    slug: event.slug,
-    subtitle: event.title.toUpperCase(),
-    location: event.venue || event.location,
-    date: event.fullDateText,
-    targetDate: event.targetDate,
-    href: `/events/${event.eventFormat}/${event.slug}`,
-    registerUrl: event.registrationLink,
-    isOnLive: Boolean(event.athleteArea?.liveResultsUrl),
-  }));
+interface CountdownSectionProps {
+  events?: EventData[];
+}
 
-const CountdownSection: React.FC = () => {
+const CountdownSection: React.FC<CountdownSectionProps> = ({ events }) => {
+  const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
+
+  const COUNTDOWN_EVENTS = [...sourceEvents]
+    .filter((event) => event.status === "Confirmed")
+    .sort((a, b) => (a.targetDate || "").localeCompare(b.targetDate || ""))
+    .map((event) => ({
+      id: event.id,
+      title: event.subtitle || (event.eventFormat === "triton3" ? "TRITON 3" : "TRITON 1"),
+      slug: event.slug,
+      subtitle: event.title.toUpperCase(),
+      location: event.venue || event.location,
+      date: event.fullDateText,
+      targetDate: event.targetDate,
+      href: `/events/${event.eventFormat}/${event.slug}`,
+      registerUrl: event.registrationLink,
+      isOnLive: Boolean(event.athleteArea?.liveResultsUrl),
+    }));
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
   const currentEvent = COUNTDOWN_EVENTS[currentIndex] || COUNTDOWN_EVENTS[0];
-  const eventData = currentEvent ? EVENT_DATA_MAP[currentEvent.slug] : null;
+  const eventData = currentEvent
+    ? sourceEvents.find((e) => e.slug === currentEvent.slug) || null
+    : null;
   const liveResultsUrl = eventData?.athleteArea?.liveResultsUrl;
 
   const [timeLeft, setTimeLeft] = useState({
@@ -37,6 +45,7 @@ const CountdownSection: React.FC = () => {
   });
 
   useEffect(() => {
+    if (!currentEvent?.targetDate) return;
     const target = new Date(currentEvent.targetDate).getTime();
 
     const calculateTime = () => {

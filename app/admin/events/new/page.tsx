@@ -14,15 +14,23 @@ import {
   FileText,
   Trophy,
   Clock,
+  Layers,
 } from "lucide-react";
 import { createEventApi, uploadMediaApi } from "@/services/backendEventService";
 import ScheduleEditor, { ScheduleFormState } from "../_components/ScheduleEditor";
+import FormatsEditor, {
+  FormatsFormState,
+  createEmptyFormatsState,
+  serializeFormatsState,
+} from "../_components/FormatsEditor";
 
 export default function NewEventPage() {
   const router = useRouter();
 
   // Navigation tab
-  const [activeTab, setActiveTab] = useState<"general" | "media" | "info" | "athlete" | "schedule">("general");
+  const [activeTab, setActiveTab] = useState<
+    "general" | "media" | "info" | "athlete" | "schedule" | "formats"
+  >("general");
 
   // Loading & notification states
   const [submitting, setSubmitting] = useState(false);
@@ -71,6 +79,8 @@ export default function NewEventPage() {
     importantNote: "",
     days: [],
   });
+
+  const [formats, setFormats] = useState<FormatsFormState>(createEmptyFormatsState);
 
   // Auto-slug generator
   const handleTitleChange = (val: string) => {
@@ -198,6 +208,8 @@ export default function NewEventPage() {
       payload.schedule = schedule;
     }
 
+    payload.formats = serializeFormatsState(formats);
+
     const result = await createEventApi(payload);
     setSubmitting(false);
 
@@ -251,7 +263,7 @@ export default function NewEventPage() {
         )}
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-white/10 bg-[#171717] px-6">
+        <div className="flex overflow-x-auto border-b border-white/10 bg-[#171717] px-6">
           <button
             type="button"
             onClick={() => setActiveTab("general")}
@@ -307,7 +319,7 @@ export default function NewEventPage() {
           <button
             type="button"
             onClick={() => setActiveTab("athlete")}
-            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition ${
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
               activeTab === "athlete"
                 ? "border-[#df1f26] text-white"
                 : "border-transparent text-gray-400 hover:text-gray-200"
@@ -315,6 +327,19 @@ export default function NewEventPage() {
           >
             <Trophy className="w-4 h-4 text-[#df1f26]" />
             <span>5. Athlete Area</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("formats")}
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
+              activeTab === "formats"
+                ? "border-[#df1f26] text-white"
+                : "border-transparent text-gray-400 hover:text-gray-200"
+            }`}
+          >
+            <Layers className="w-4 h-4 text-[#df1f26]" />
+            <span>6. Formats &amp; Courses</span>
           </button>
         </div>
 
@@ -723,6 +748,16 @@ export default function NewEventPage() {
           {/* TAB 5: SCHEDULE */}
           {activeTab === "schedule" && (
             <ScheduleEditor schedule={schedule} onChange={setSchedule} />
+          )}
+
+          {/* TAB 6: FORMATS & COURSES */}
+          {activeTab === "formats" && (
+            <FormatsEditor
+              formats={formats}
+              eventSlug={formData.slug}
+              onChange={setFormats}
+              onFeedback={setFeedback}
+            />
           )}
 
           {/* Form Actions */}

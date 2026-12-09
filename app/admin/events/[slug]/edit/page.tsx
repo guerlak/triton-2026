@@ -14,6 +14,7 @@ import {
   FileText,
   Trophy,
   Clock,
+  Layers,
 } from "lucide-react";
 import {
   getEventBySlugFromApi,
@@ -21,6 +22,12 @@ import {
   uploadMediaApi,
 } from "@/services/backendEventService";
 import ScheduleEditor, { ScheduleFormState } from "../../_components/ScheduleEditor";
+import FormatsEditor, {
+  FormatsFormState,
+  createEmptyFormatsState,
+  hydrateFormatsState,
+  serializeFormatsState,
+} from "../../_components/FormatsEditor";
 
 export default function EditEventPage() {
   const router = useRouter();
@@ -28,7 +35,9 @@ export default function EditEventPage() {
   const slug = String(params.slug);
 
   // Navigation tab
-  const [activeTab, setActiveTab] = useState<"general" | "media" | "info" | "athlete" | "schedule">("general");
+  const [activeTab, setActiveTab] = useState<
+    "general" | "media" | "info" | "athlete" | "schedule" | "formats"
+  >("general");
 
   // Loading states
   const [loading, setLoading] = useState(true);
@@ -78,6 +87,8 @@ export default function EditEventPage() {
     importantNote: "",
     days: [],
   });
+
+  const [formats, setFormats] = useState<FormatsFormState>(createEmptyFormatsState);
 
   // Load existing event data
   useEffect(() => {
@@ -131,6 +142,8 @@ export default function EditEventPage() {
         importantNote: data.schedule?.importantNote || "",
         days: data.schedule?.days || [],
       });
+
+      setFormats(hydrateFormatsState(data.formats));
 
       setLoading(false);
     }
@@ -229,7 +242,13 @@ export default function EditEventPage() {
       };
     }
 
-    if (formData.liveResultsUrl || formData.raceGuideLink || formData.startListApiUrl) {
+    if (
+      formData.liveResultsUrl ||
+      formData.raceGuideLink ||
+      formData.startListApiUrl ||
+      formData.mediaPictureUrl ||
+      formData.videoBriefingUrl
+    ) {
       payload.athleteArea = {
         liveResultsUrl: formData.liveResultsUrl,
         raceGuideLink: formData.raceGuideLink,
@@ -240,6 +259,7 @@ export default function EditEventPage() {
     }
 
     payload.schedule = schedule;
+    payload.formats = serializeFormatsState(formats);
 
     const result = await updateEventApi(slug, payload);
     setSubmitting(false);
@@ -318,7 +338,7 @@ export default function EditEventPage() {
         )}
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-white/10 bg-[#171717] px-6">
+        <div className="flex overflow-x-auto border-b border-white/10 bg-[#171717] px-6">
           <button
             type="button"
             onClick={() => setActiveTab("general")}
@@ -374,7 +394,7 @@ export default function EditEventPage() {
           <button
             type="button"
             onClick={() => setActiveTab("athlete")}
-            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition ${
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
               activeTab === "athlete"
                 ? "border-[#df1f26] text-white"
                 : "border-transparent text-gray-400 hover:text-gray-200"
@@ -382,6 +402,19 @@ export default function EditEventPage() {
           >
             <Trophy className="w-4 h-4 text-[#df1f26]" />
             <span>5. Athlete Area</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("formats")}
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
+              activeTab === "formats"
+                ? "border-[#df1f26] text-white"
+                : "border-transparent text-gray-400 hover:text-gray-200"
+            }`}
+          >
+            <Layers className="w-4 h-4 text-[#df1f26]" />
+            <span>6. Formats &amp; Courses</span>
           </button>
         </div>
 
@@ -768,6 +801,16 @@ export default function EditEventPage() {
           {/* TAB 5: SCHEDULE */}
           {activeTab === "schedule" && (
             <ScheduleEditor schedule={schedule} onChange={setSchedule} />
+          )}
+
+          {/* TAB 6: FORMATS & COURSES */}
+          {activeTab === "formats" && (
+            <FormatsEditor
+              formats={formats}
+              eventSlug={formData.slug || slug}
+              onChange={setFormats}
+              onFeedback={setFeedback}
+            />
           )}
 
           {/* Form Actions */}

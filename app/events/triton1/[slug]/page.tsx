@@ -6,7 +6,7 @@ import Testimonials from "@/app/components/Testimonials";
 import NewsletterSection from "@/app/components/NewsletterSection";
 import ShopSection from "@/app/components/ShopSection";
 import HeroEvent from "@/app/components/event/HeroEvent";
-import { EVENT_DATA_MAP } from "@/eventdata";
+import { getEventData } from "@/services/EventService";
 import { notFound } from "next/navigation";
 import InfoSectionTriton1 from "@/app/components/event/InfoSectionTriton1";
 import FormatsSectionTriton1 from "@/app/components/event/FormatsSectionTriton1";
@@ -15,9 +15,15 @@ import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const data = EVENT_DATA_MAP[slug];
+  const data = await getEventData(slug);
+
+  if (!data) {
+    return { title: "Triton Event" };
+  }
 
   return {
     title: `${data.title} | Triton`,
@@ -27,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
 
   const { slug } = await params;
-  const data = EVENT_DATA_MAP[slug];
+  const data = await getEventData(slug);
 
   if (!data) {
     notFound();

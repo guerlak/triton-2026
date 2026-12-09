@@ -2521,7 +2521,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
         },
         {
           id: "sunday",
-          date: "12 Sept",
+          date: "12  Sept",
           title: "Sunday",
           subtitle: "RACE DAY 3 - THE RUN",
           events: [

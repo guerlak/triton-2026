@@ -6,10 +6,15 @@ import NavButton from "../ui/NavButton";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Radio, Compass } from "lucide-react";
-import { EVENT_DATA_MAP } from "@/eventdata";
+import { EVENT_DATA_MAP, EventData } from "@/eventdata";
 
-const Navbar = () => {
-  const isLiveEventOn = Object.values(EVENT_DATA_MAP).some(
+interface NavbarProps {
+  events?: EventData[];
+}
+
+const Navbar = ({ events }: NavbarProps) => {
+  const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
+  const isLiveEventOn = sourceEvents.some(
     (event) => Boolean(event.isEventOn)
   );
   const [isOpen, setIsOpen] = useState(false);
