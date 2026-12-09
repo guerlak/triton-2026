@@ -3,6 +3,7 @@ import React from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
 import Link from "next/link";
 import { EVENT_DATA_MAP, EventData } from "@/eventdata";
+import CountryFlag from "@/app/ui/CountryFlag";
 
 interface CalendarSectionProps {
   events?: EventData[];
@@ -72,7 +73,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
               >
                 <div>
                   <div className="flex justify-between items-start mb-3 sm:mb-4">
-                    <span className="text-2xl sm:text-3xl">{event.flag}</span>
+                    <CountryFlag flag={event.flag} country={event.country} className="w-8 h-6" />
                     <div className="flex gap-1.5">
                       {event.status === "Completed" && (
                         <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 sm:py-1 rounded uppercase">
@@ -121,7 +122,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
                 key={idx}
                 className="flex items-center bg-white/5 px-2.5 py-1 sm:px-6 sm:py-3 rounded-full border border-white/5 hover:border-white/20 transition-colors"
               >
-                <span className="mr-1.5 sm:mr-3 text-base sm:text-3xl leading-none">{event.flag}</span>
+                <CountryFlag flag={event.flag} country={event.country} className="mr-1.5 sm:mr-3 w-5 h-3.5 sm:w-8 sm:h-6" />
                 <p className="font-bold text-white uppercase text-[10px] sm:text-sm tracking-wide">
                   {event.location}
                 </p>

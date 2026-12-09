@@ -14,6 +14,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { getEventsFromApi, deleteEventApi } from "@/services/backendEventService";
+import CountryFlag from "@/app/ui/CountryFlag";
 import { EventData } from "@/eventdata";
 
 export default function AdminEventsListPage() {
@@ -192,8 +193,8 @@ export default function AdminEventsListPage() {
                     </span>
                   </div>
 
-                  <div className="absolute top-3 right-3 text-lg drop-shadow">
-                    {event.flag}
+                  <div className="absolute top-3 right-3 drop-shadow">
+                    <CountryFlag flag={event.flag} country={event.country} className="w-6 h-4" />
                   </div>
 
                   {/* Title overlay */}

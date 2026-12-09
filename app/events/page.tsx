@@ -3,6 +3,7 @@ import { CalendarEvent } from "@/types";
 import { getAllEvents } from "@/services/EventService";
 import Link from "next/link";
 import Image from "next/image";
+import CountryFlag from "@/app/ui/CountryFlag";
 
 export const dynamic = "force-dynamic";
 
@@ -69,9 +70,11 @@ const EventsPage = async () => {
         {countries.map((country) => (
           <section key={country} className="mb-24">
             <div className="flex items-center gap-6 mb-12">
-              <span className="text-5xl">
-                {groupedEvents[country][0].flag}
-              </span>
+              <CountryFlag
+                flag={groupedEvents[country][0].flag}
+                country={country}
+                className="w-12 h-9"
+              />
               <h2 className="text-4xl font-black uppercase tracking-tight">
                 {country}
               </h2>
