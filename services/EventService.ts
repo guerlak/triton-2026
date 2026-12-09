@@ -2,17 +2,24 @@ import { cache } from 'react';
 import { EVENT_DATA_MAP, EventData } from '@/eventdata';
 import { getEventBySlugFromApi, getEventsFromApi } from './backendEventService';
 
+export function mergeEventsWithFallback(apiEvents: EventData[]): EventData[] {
+  const merged = new Map<string, EventData>(
+    Object.values(EVENT_DATA_MAP).map((ev) => [ev.slug, ev])
+  );
+  for (const ev of apiEvents) {
+    merged.set(ev.slug, ev);
+  }
+  return Array.from(merged.values());
+}
+
 export const getAllEvents = cache(async (): Promise<EventData[]> => {
   try {
     const apiEvents = await getEventsFromApi();
-    if (apiEvents && apiEvents.length > 0) {
-      return apiEvents;
-    }
+    return mergeEventsWithFallback(apiEvents);
   } catch (error) {
     console.warn('[getAllEvents] Falha ao buscar eventos da API, usando fallback local.');
+    return Object.values(EVENT_DATA_MAP);
   }
-
-  return Object.values(EVENT_DATA_MAP);
 });
 
 export const getEventData = cache(async (slug: string): Promise<EventData | null> => {

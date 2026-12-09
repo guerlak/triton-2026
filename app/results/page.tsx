@@ -21,7 +21,13 @@ export default function LiveResultsPage() {
   useEffect(() => {
     getEventsFromApi().then((apiEvents) => {
       if (apiEvents && apiEvents.length > 0) {
-        setEvents(apiEvents);
+        const merged = new Map<string, EventData>(
+          Object.values(EVENT_DATA_MAP).map((ev) => [ev.slug, ev])
+        );
+        for (const ev of apiEvents) {
+          merged.set(ev.slug, ev);
+        }
+        setEvents(Array.from(merged.values()));
       }
     });
   }, []);
