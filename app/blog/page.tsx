@@ -33,7 +33,7 @@ export default async function BlogIndexPage() {
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 mb-10 sm:mb-14">
         <div className="max-w-3xl">
           <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-triton-red block mb-2">
-            TRITON Blog
+            TRITON News
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-7xl font-black uppercase leading-tight tracking-tight break-words mb-4">
             Stories &amp; <span className="text-triton-red">Insights</span>

@@ -91,8 +91,7 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
                 </div>
                 <span className="hidden sm:block opacity-30">|</span>
                 <div className="text-white">
-                  {data.dateText}
-                  {data.year && !data.dateText.includes(String(data.year)) ? `, ${data.year}` : ""}
+                  {data.fullDateText}
                 </div>
               </div>
 
@@ -147,8 +146,8 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
                           ? "PROVA ENCERRADA"
                           : "RACE COMPLETED"
                         : data.language === "pt-BR"
-                        ? "PROVA EM ANDAMENTO"
-                        : "RACE IN PROGRESS"}
+                          ? "PROVA EM ANDAMENTO"
+                          : "RACE IN PROGRESS"}
                     </span>
                   </div>
 

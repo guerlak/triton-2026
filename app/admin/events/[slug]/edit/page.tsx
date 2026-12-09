@@ -62,6 +62,7 @@ export default function EditEventPage() {
     country: "Brazil",
     flag: "🇧🇷",
     registrationLink: "",
+    registrationStatus: "Open" as "Open" | "Closed" | "Hold",
     isEventOn: false,
     // Media
     heroBackgroundImage: "",
@@ -118,6 +119,7 @@ export default function EditEventPage() {
         country: data.country || "Brazil",
         flag: data.flag || "🇧🇷",
         registrationLink: data.registrationLink || "",
+        registrationStatus: data.registrationStatus || "Open",
         isEventOn: Boolean(data.isEventOn),
         heroBackgroundImage:
           typeof data.hero?.backgroundImage === "string"
@@ -222,6 +224,7 @@ export default function EditEventPage() {
       country: formData.country,
       flag: formData.flag,
       registrationLink: formData.registrationLink,
+      registrationStatus: formData.registrationStatus,
       isEventOn: formData.isEventOn,
       hero: {
         backgroundImage: formData.heroBackgroundImage,
@@ -524,10 +527,22 @@ export default function EditEventPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Date Text
+                    Short Date Text <span className="text-zinc-500">(e.g. OCT 16 . 17 . 18)</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.dateText}
+                    onChange={(e) => setFormData({ ...formData, dateText: e.target.value })}
+                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Full Date Text
                   </label>
                   <input
                     type="text"
@@ -581,7 +596,27 @@ export default function EditEventPage() {
                   />
                 </div>
               </div>
-              <div className="pt-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-end">
+                <div>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Registration Status
+                  </label>
+                  <select
+                    value={formData.registrationStatus}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        registrationStatus: e.target.value as "Open" | "Closed" | "Hold",
+                      })
+                    }
+                    className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
+                  >
+                    <option value="Open">Open (Register button active)</option>
+                    <option value="Hold">Hold (Coming Soon)</option>
+                    <option value="Closed">Closed (Registration Closed)</option>
+                  </select>
+                </div>
+
                 <label className="inline-flex items-center space-x-2 text-xs text-gray-300 cursor-pointer bg-[#171717] border border-white/10 px-3.5 py-2.5 rounded-xl">
                   <input
                     type="checkbox"
