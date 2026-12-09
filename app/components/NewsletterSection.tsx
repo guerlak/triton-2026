@@ -1,19 +1,52 @@
 "use client";
 import React, { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
 
 const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+
     setStatus("loading");
-    setTimeout(() => {
+    setErrorMessage("");
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/newsletter`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, language }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok || !json.success) {
+        setStatus("error");
+        setErrorMessage(
+          json.message ||
+            (language === "pt-BR"
+              ? "Não foi possível realizar a inscrição."
+              : "Could not complete your subscription.")
+        );
+        return;
+      }
+
       setStatus("success");
       setEmail("");
-    }, 1500);
+    } catch {
+      setStatus("error");
+      setErrorMessage(
+        language === "pt-BR"
+          ? "Erro de conexão. Tente novamente."
+          : "Connection error. Please try again."
+      );
+    }
   };
 
   return (
@@ -62,10 +95,16 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
                     placeholder={language === "pt-BR" ? "Seu melhor e-mail" : "Your best e-mail"}
                     className="w-full bg-black border-2 border-white/10 rounded-2xl px-8 py-6 text-lg focus:outline-none focus:border-triton-red transition-all"
                   />
+                  {status === "error" && errorMessage && (
+                    <div className="flex items-center gap-2 text-sm text-red-400 px-2">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="w-full bg-white text-black font-black uppercase py-6 rounded-2xl tracking-[0.2em] hover:bg-triton-red hover:text-white transition-all"
+                    className="w-full bg-white text-black font-black uppercase py-6 rounded-2xl tracking-[0.2em] hover:bg-triton-red hover:text-white transition-all disabled:opacity-60"
                   >
                     {status === "loading" ? "Sending..." : language === "pt-BR" ? "Inscreva-se agora" : "Subscribe Now"}
                   </button>

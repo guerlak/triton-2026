@@ -15,7 +15,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
         <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-8 sm:mb-14 md:mb-16 gap-4 sm:gap-6">
           <div>
             <h2 className="text-triton-red font-bold tracking-widest uppercase mb-1 sm:mb-2 text-xs sm:text-sm">
-              TRITON Journal
+              TRITON Blog
             </h2>
             <h3 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-white">
               Latest Stories
@@ -39,10 +39,10 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           {posts.slice(0, 3).map((post) => {
             const formattedDate = post.publishedAt
               ? new Date(post.publishedAt).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })
               : "";
 
             return (
