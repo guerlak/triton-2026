@@ -49,6 +49,49 @@ export async function getEventBySlugFromApi(slug: string): Promise<EventData | n
   }
 }
 
+export async function getAdminEventsFromApi(): Promise<EventData[]> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/events/admin/all`, {
+      cache: "no-store",
+      headers: {
+        Authorization: `Bearer ${getAuthToken()}`,
+      },
+    });
+
+    if (!res.ok) {
+      throw new Error(`Falha ao buscar eventos do admin: ${res.statusText}`);
+    }
+
+    const json = await res.json();
+    return json.data || [];
+  } catch (error) {
+    console.error("[getAdminEventsFromApi] Erro:", error);
+    return [];
+  }
+}
+
+export async function getAdminEventBySlugFromApi(slug: string): Promise<EventData | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/events/admin/${slug}`, {
+      cache: "no-store",
+      headers: {
+        Authorization: `Bearer ${getAuthToken()}`,
+      },
+    });
+
+    if (!res.ok) {
+      if (res.status === 404) return null;
+      throw new Error(`Falha ao buscar evento '${slug}' no admin: ${res.statusText}`);
+    }
+
+    const json = await res.json();
+    return json.data || null;
+  } catch (error) {
+    console.error(`[getAdminEventBySlugFromApi] Erro ao buscar '${slug}':`, error);
+    return null;
+  }
+}
+
 export async function createEventApi(eventData: Partial<EventData>): Promise<{ success: boolean; data?: EventData; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/events`, {

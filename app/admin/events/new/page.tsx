@@ -139,10 +139,8 @@ export default function NewEventPage() {
     }
   };
 
-  // Submit Handler
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  // Submit Handler (Save Draft or Publish)
+  const saveEvent = async (publish: boolean) => {
     if (!formData.title || !formData.slug || !formData.location) {
       setFeedback({ type: "error", message: "Please fill in the required fields (Title, Slug, and Location)." });
       setActiveTab("general");
@@ -171,6 +169,7 @@ export default function NewEventPage() {
       registrationLink: formData.registrationLink || "#",
       registrationStatus: formData.registrationStatus,
       isEventOn: formData.isEventOn,
+      isPublished: publish,
       hero: {
         backgroundImage: formData.heroBackgroundImage,
         logoImage: formData.heroLogoImage,
@@ -217,13 +216,23 @@ export default function NewEventPage() {
     setSubmitting(false);
 
     if (result.success) {
-      setFeedback({ type: "success", message: "Event created successfully in PostgreSQL!" });
+      setFeedback({
+        type: "success",
+        message: publish
+          ? "Event published successfully!"
+          : "Draft saved successfully (not visible on public site).",
+      });
       setTimeout(() => {
         router.push("/admin/events");
-      }, 1500);
+      }, 1200);
     } else {
       setFeedback({ type: "error", message: result.message || "Error saving event." });
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveEvent(true);
   };
 
   return (
@@ -746,7 +755,7 @@ export default function NewEventPage() {
           )}
 
           {/* Form Actions */}
-          <div className="pt-6 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/admin/events"
               className="text-xs text-gray-400 hover:text-white transition px-4 py-2"
@@ -754,20 +763,31 @@ export default function NewEventPage() {
               Cancel
             </Link>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="bg-[#df1f26] hover:bg-red-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-lg shadow-red-600/30 disabled:opacity-50"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Saving to PostgreSQL...</span>
-                </>
-              ) : (
-                <span>Save & Publish Event</span>
-              )}
-            </button>
+            <div className="flex items-center space-x-3">
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => saveEvent(false)}
+                className="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center space-x-2 disabled:opacity-50"
+              >
+                <span>Save Draft</span>
+              </button>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="bg-[#df1f26] hover:bg-red-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-lg shadow-red-600/30 disabled:opacity-50"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Saving to PostgreSQL...</span>
+                  </>
+                ) : (
+                  <span>Publish Event</span>
+                )}
+              </button>
+            </div>
           </div>
         </form>
       </div>

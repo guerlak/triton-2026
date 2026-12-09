@@ -16,7 +16,7 @@ import {
   Layers,
 } from "lucide-react";
 import {
-  getEventBySlugFromApi,
+  getAdminEventBySlugFromApi,
   updateEventApi,
   uploadMediaApi,
 } from "@/services/backendEventService";
@@ -64,6 +64,7 @@ export default function EditEventPage() {
     registrationLink: "",
     registrationStatus: "Open" as "Open" | "Closed" | "Hold",
     isEventOn: false,
+    isPublished: false,
     // Media
     heroBackgroundImage: "",
     heroLogoImage: "",
@@ -95,7 +96,7 @@ export default function EditEventPage() {
   useEffect(() => {
     async function loadEvent() {
       setLoading(true);
-      const data = await getEventBySlugFromApi(slug);
+      const data = await getAdminEventBySlugFromApi(slug);
 
       if (!data) {
         setFeedback({ type: "error", message: `Event '${slug}' not found.` });
@@ -121,6 +122,7 @@ export default function EditEventPage() {
         registrationLink: data.registrationLink || "",
         registrationStatus: data.registrationStatus || "Open",
         isEventOn: Boolean(data.isEventOn),
+        isPublished: data.isPublished !== false,
         heroBackgroundImage:
           typeof data.hero?.backgroundImage === "string"
             ? data.hero.backgroundImage
@@ -196,10 +198,8 @@ export default function EditEventPage() {
     }
   };
 
-  // Submit Handler (Update)
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  // Submit Handler (Save Draft or Publish)
+  const saveEvent = async (publish: boolean) => {
     if (!formData.title || !formData.location) {
       setFeedback({ type: "error", message: "Please fill in the required fields (Title and Location)." });
       setActiveTab("general");
@@ -226,6 +226,7 @@ export default function EditEventPage() {
       registrationLink: formData.registrationLink,
       registrationStatus: formData.registrationStatus,
       isEventOn: formData.isEventOn,
+      isPublished: publish,
       hero: {
         backgroundImage: formData.heroBackgroundImage,
         logoImage: formData.heroLogoImage,
@@ -270,13 +271,24 @@ export default function EditEventPage() {
     setSubmitting(false);
 
     if (result.success) {
-      setFeedback({ type: "success", message: "Event updated successfully in PostgreSQL!" });
+      setFormData((prev) => ({ ...prev, isPublished: publish }));
+      setFeedback({
+        type: "success",
+        message: publish
+          ? "Event saved and published to the public site!"
+          : "Draft saved (hidden from public site).",
+      });
       setTimeout(() => {
         router.push("/admin/events");
       }, 1200);
     } else {
       setFeedback({ type: "error", message: result.message || "Error updating event." });
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveEvent(true);
   };
 
   if (loading) {
@@ -311,17 +323,28 @@ export default function EditEventPage() {
             <p className="text-xs text-gray-400 mt-1 font-mono">slug: {slug}</p>
           </div>
 
-          <span
-            className={`text-xs font-semibold px-2.5 py-1 rounded shadow ${
-              formData.status === "Confirmed"
-                ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                : formData.status === "Completed"
-                ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-            }`}
-          >
-            {formData.status}
-          </span>
+          <div className="flex items-center space-x-2">
+            <span
+              className={`text-xs font-bold uppercase px-2.5 py-1 rounded shadow ${
+                formData.isPublished
+                  ? "bg-emerald-950/60 text-emerald-300 border border-emerald-500/40"
+                  : "bg-zinc-800 text-amber-300 border border-amber-500/40"
+              }`}
+            >
+              {formData.isPublished ? "Published" : "Draft"}
+            </span>
+            <span
+              className={`text-xs font-semibold px-2.5 py-1 rounded shadow ${
+                formData.status === "Confirmed"
+                  ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                  : formData.status === "Completed"
+                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                  : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+              }`}
+            >
+              {formData.status}
+            </span>
+          </div>
         </div>
 
         {/* Feedback Alert */}
@@ -805,7 +828,7 @@ export default function EditEventPage() {
           )}
 
           {/* Form Actions */}
-          <div className="pt-6 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/admin/events"
               className="text-xs text-gray-400 hover:text-white transition px-4 py-2"
@@ -813,20 +836,31 @@ export default function EditEventPage() {
               Cancel
             </Link>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="bg-[#df1f26] hover:bg-red-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-lg shadow-red-600/30 disabled:opacity-50"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Updating in PostgreSQL...</span>
-                </>
-              ) : (
-                <span>Save Changes</span>
-              )}
-            </button>
+            <div className="flex items-center space-x-3">
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => saveEvent(false)}
+                className="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center space-x-2 disabled:opacity-50"
+              >
+                <span>{formData.isPublished ? "Unpublish (Save Draft)" : "Save Draft"}</span>
+              </button>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="bg-[#df1f26] hover:bg-red-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-lg shadow-red-600/30 disabled:opacity-50"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Updating in PostgreSQL...</span>
+                  </>
+                ) : (
+                  <span>{formData.isPublished ? "Save & Keep Published" : "Publish Event"}</span>
+                )}
+              </button>
+            </div>
           </div>
         </form>
       </div>

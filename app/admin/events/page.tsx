@@ -13,7 +13,7 @@ import {
   RefreshCw,
   AlertCircle,
 } from "lucide-react";
-import { getEventsFromApi, deleteEventApi } from "@/services/backendEventService";
+import { getAdminEventsFromApi, deleteEventApi } from "@/services/backendEventService";
 import CountryFlag from "@/app/ui/CountryFlag";
 import { EventData } from "@/eventdata";
 
@@ -28,7 +28,7 @@ export default function AdminEventsListPage() {
     setLoading(true);
     setError(null);
     try {
-      const data = await getEventsFromApi();
+      const data = await getAdminEventsFromApi();
       setEvents(data);
     } catch (err: any) {
       setError("Failed to load events from the API.");
@@ -190,6 +190,15 @@ export default function AdminEventsListPage() {
                       }`}
                     >
                       {event.status}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded shadow backdrop-blur-md ${
+                        event.isPublished === false
+                          ? "bg-zinc-800/90 text-amber-300 border border-amber-400/40"
+                          : "bg-emerald-950/90 text-emerald-300 border border-emerald-400/40"
+                      }`}
+                    >
+                      {event.isPublished === false ? "Draft" : "Published"}
                     </span>
                   </div>
 

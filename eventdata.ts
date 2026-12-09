@@ -87,6 +87,7 @@ export interface EventData {
   athleteArea?: AthleteArea;
   registrationLink: string;
   isEventOn?: boolean;
+  isPublished?: boolean;
   registrationStatus?: "Open" | "Closed" | "Hold";
   country: string;
   flag: string;
