@@ -14,6 +14,7 @@ import {
   Trophy,
   Clock,
   Layers,
+  MapPin,
 } from "lucide-react";
 import {
   getAdminEventBySlugFromApi,
@@ -27,6 +28,12 @@ import FormatsEditor, {
   hydrateFormatsState,
   serializeFormatsState,
 } from "../../_components/FormatsEditor";
+import LocationsEditor, {
+  LocationsFormState,
+  createEmptyLocationsState,
+  hydrateLocationsState,
+  serializeLocationsState,
+} from "../../_components/LocationsEditor";
 
 export default function EditEventPage() {
   const router = useRouter();
@@ -35,7 +42,7 @@ export default function EditEventPage() {
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
-    "general" | "media" | "formats" | "schedule" | "athlete"
+    "general" | "media" | "formats" | "schedule" | "athlete" | "locations"
   >("general");
 
   // Loading states
@@ -91,6 +98,7 @@ export default function EditEventPage() {
   });
 
   const [formats, setFormats] = useState<FormatsFormState>(createEmptyFormatsState);
+  const [locations, setLocations] = useState<LocationsFormState>(createEmptyLocationsState);
 
   // Load existing event data
   useEffect(() => {
@@ -149,6 +157,7 @@ export default function EditEventPage() {
       });
 
       setFormats(hydrateFormatsState(data.formats));
+      setLocations(hydrateLocationsState(data.locations));
 
       setLoading(false);
     }
@@ -266,6 +275,7 @@ export default function EditEventPage() {
 
     payload.schedule = schedule;
     payload.formats = serializeFormatsState(formats);
+    payload.locations = serializeLocationsState(locations);
 
     const result = await updateEventApi(slug, payload);
     setSubmitting(false);
@@ -430,6 +440,19 @@ export default function EditEventPage() {
           >
             <Trophy className="w-4 h-4 text-[#df1f26]" />
             <span>5. Athlete Area</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("locations")}
+            className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
+              activeTab === "locations"
+                ? "border-[#df1f26] text-white"
+                : "border-transparent text-gray-400 hover:text-gray-200"
+            }`}
+          >
+            <MapPin className="w-4 h-4 text-[#df1f26]" />
+            <span>6. Locations &amp; Travel</span>
           </button>
         </div>
 
@@ -823,6 +846,16 @@ export default function EditEventPage() {
               formats={formats}
               eventSlug={formData.slug || slug}
               onChange={setFormats}
+              onFeedback={setFeedback}
+            />
+          )}
+
+          {/* TAB 6: LOCATIONS & TRAVEL */}
+          {activeTab === "locations" && (
+            <LocationsEditor
+              locations={locations}
+              eventSlug={formData.slug || slug}
+              onChange={setLocations}
               onFeedback={setFeedback}
             />
           )}
