@@ -62,6 +62,7 @@ export default function EditEventPage() {
     country: "Brazil",
     flag: "🇧🇷",
     registrationLink: "",
+    isEventOn: false,
     // Media
     heroBackgroundImage: "",
     heroLogoImage: "",
@@ -117,6 +118,7 @@ export default function EditEventPage() {
         country: data.country || "Brazil",
         flag: data.flag || "🇧🇷",
         registrationLink: data.registrationLink || "",
+        isEventOn: Boolean(data.isEventOn),
         heroBackgroundImage:
           typeof data.hero?.backgroundImage === "string"
             ? data.hero.backgroundImage
@@ -220,6 +222,7 @@ export default function EditEventPage() {
       country: formData.country,
       flag: formData.flag,
       registrationLink: formData.registrationLink,
+      isEventOn: formData.isEventOn,
       hero: {
         backgroundImage: formData.heroBackgroundImage,
         logoImage: formData.heroLogoImage,
@@ -577,6 +580,17 @@ export default function EditEventPage() {
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
+              </div>
+              <div className="pt-2">
+                <label className="inline-flex items-center space-x-2 text-xs text-gray-300 cursor-pointer bg-[#171717] border border-white/10 px-3.5 py-2.5 rounded-xl">
+                  <input
+                    type="checkbox"
+                    checked={formData.isEventOn}
+                    onChange={(e) => setFormData({ ...formData, isEventOn: e.target.checked })}
+                    className="rounded border-white/20 bg-[#1b1b1b] text-[#df1f26] focus:ring-0"
+                  />
+                  <span>Live Results Active (shows Live badge in Navbar)</span>
+                </label>
               </div>
             </div>
           )}
