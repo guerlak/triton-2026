@@ -75,9 +75,7 @@ export default function AdminEventsListPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white flex items-center space-x-2">
             <span>Event Management</span>
-            <span className="text-xs bg-[#df1f26]/20 text-[#df1f26] border border-[#df1f26]/30 px-2.5 py-0.5 rounded-full font-semibold">
-              PostgreSQL
-            </span>
+
           </h1>
           <p className="text-sm text-gray-400 mt-1">
             Create, view, and manage official TRITON World Series events.
@@ -181,22 +179,20 @@ export default function AdminEventsListPage() {
                       {event.eventFormat}
                     </span>
                     <span
-                      className={`text-[11px] font-semibold px-2 py-0.5 rounded shadow backdrop-blur-md ${
-                        event.status === "Confirmed"
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded shadow backdrop-blur-md ${event.status === "Confirmed"
                           ? "bg-emerald-500/80 text-white"
                           : event.status === "Completed"
-                          ? "bg-blue-500/80 text-white"
-                          : "bg-amber-500/80 text-white"
-                      }`}
+                            ? "bg-blue-500/80 text-white"
+                            : "bg-amber-500/80 text-white"
+                        }`}
                     >
                       {event.status}
                     </span>
                     <span
-                      className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded shadow backdrop-blur-md ${
-                        event.isPublished === false
+                      className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded shadow backdrop-blur-md ${event.isPublished === false
                           ? "bg-zinc-800/90 text-amber-300 border border-amber-400/40"
                           : "bg-emerald-950/90 text-emerald-300 border border-emerald-400/40"
-                      }`}
+                        }`}
                     >
                       {event.isPublished === false ? "Draft" : "Published"}
                     </span>

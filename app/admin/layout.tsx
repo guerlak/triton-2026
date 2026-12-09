@@ -3,13 +3,26 @@
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import { Calendar, PlusCircle, ArrowLeft, LogOut, FileText, Mail } from "lucide-react";
+import { Calendar, PlusCircle, ArrowLeft, LogOut, FileText, Mail, User, ArrowBigRightDash, ArrowUp01, Globe } from "lucide-react";
 import { getAuthToken, removeAuthToken } from "@/services/backendEventService";
+
+function getEmailFromToken(token: string): string | null {
+  try {
+    const payloadPart = token.split(".")[1];
+    if (!payloadPart) return null;
+    const base64 = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
+    const json = JSON.parse(atob(base64));
+    return typeof json.email === "string" ? json.email : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [authorized, setAuthorized] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
 
   useEffect(() => {
     // Do not block on the login page
@@ -22,6 +35,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (!token) {
       router.push("/admin/login");
     } else {
+      setUserEmail(getEmailFromToken(token));
       setAuthorized(true);
     }
   }, [pathname, router]);
@@ -77,14 +91,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
 
           <div className="flex items-center space-x-3">
-            <Link
-              href="/"
-              target="_blank"
-              className="flex items-center space-x-1.5 text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>View Site</span>
-            </Link>
 
             <Link
               href="/admin/events/new"
@@ -94,6 +100,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <span>New Event</span>
             </Link>
 
+            <Link
+              href="/"
+              target="_blank"
+              className="flex items-center space-x-1.5 text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>View Site</span>
+            </Link>
+
+
+
+
+
+
             <button
               onClick={handleLogout}
               className="flex items-center space-x-1.5 text-xs text-red-400 hover:text-red-300 px-3 py-1.5 rounded-lg border border-red-500/20 hover:bg-red-500/10 transition"
@@ -102,8 +122,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
             </button>
+
+            {userEmail && (
+              <div className="flex justify-center">
+                <span
+                  className="inline-flex  items-center space-x-1.5 text-sm text-gray-300 px-2.5 py-1"
+                  title={`Logged in as ${userEmail}`}
+                >
+                  <User className="w-3.5 h-3.5 text-[#df1f26]" />
+                  <span>{userEmail}</span>
+                </span>
+              </div>
+            )}
           </div>
         </div>
+
+
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
