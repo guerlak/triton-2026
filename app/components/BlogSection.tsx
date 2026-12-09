@@ -23,7 +23,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           </div>
           <div className="md:text-right">
             <p className="text-gray-400 text-xs sm:text-sm mb-2">
-              Training guides, race recaps &amp; official news
+              Race recaps &amp; official news
             </p>
             <Link
               href="/blog"
