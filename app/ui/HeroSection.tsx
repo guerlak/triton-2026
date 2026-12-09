@@ -32,15 +32,17 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     <section className={`relative ${heightClass} w-full flex items-center justify-center overflow-hidden`}>
       {/* Background Image acting as video placeholder */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src={backgroundImage}
-          alt={backgroundImageAlt}
-          fill
-          priority
-          sizes="100vw"
-          quality={80}
-          className={`object-cover ${backgroundImageClassName}`}
-        />
+        {backgroundImage && (
+          <Image
+            src={backgroundImage}
+            alt={backgroundImageAlt}
+            fill
+            priority
+            sizes="100vw"
+            quality={80}
+            className={`object-cover ${backgroundImageClassName}`}
+          />
+        )}
         {darkFilter && <div className="absolute inset-0 bg-black/60 z-10" />}
         <div className="absolute inset-0 bg-linear-to-b from-black/0 via-black/0 to-black z-20"></div>
       </div>
@@ -48,11 +50,19 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-30 text-center px-2 max-w-6xl mx-auto">
         {/* Logo Mark */}
         {logoImage && (
-          <Image
-            src={logoImage}
-            alt={logoImageAlt}
-            className="w-40 md:w-120 mx-auto"
-          />
+          typeof logoImage === "string" ? (
+            <img
+              src={logoImage}
+              alt={logoImageAlt}
+              className="w-40 md:w-120 mx-auto"
+            />
+          ) : (
+            <Image
+              src={logoImage}
+              alt={logoImageAlt}
+              className="w-40 md:w-120 mx-auto"
+            />
+          )
         )}
         {children}
       </div>

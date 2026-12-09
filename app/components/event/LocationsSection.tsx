@@ -34,20 +34,35 @@ const ICON_MAP: Record<string, any> = {
 };
 
 interface LocationsSectionProps {
-  locations: {
+  locations?: {
     description: string;
-    experience: {
+    experience?: {
       image: any;
       pois: POI[];
     };
-    logistics: LogisticItem[];
-    resort: ResortInfo;
+    logistics?: LogisticItem[];
+    resort?: ResortInfo;
   };
   language: string;
   description?: string;
 }
 
+const renderLocationImage = (src: any, alt: string, className: string) => {
+  if (!src) return null;
+  if (typeof src === "string") {
+    return <img src={src} alt={alt} className={className} />;
+  }
+  return <Image src={src} alt={alt} className={className} />;
+};
+
 const LocationsSection: React.FC<LocationsSectionProps> = ({ locations, language, description }) => {
+  if (!locations) return null;
+  const hasPois = Boolean(locations.experience?.pois?.length);
+  const hasLogistics = Boolean(locations.logistics?.length);
+  const hasResort = Boolean(locations.resort);
+  if (!hasPois && !hasLogistics && !hasResort && !description && !locations.description) {
+    return null;
+  }
   return (
     <section id="locations" className="py-8 sm:py-12 md:py-20 bg-triton-dark overflow-hidden">
       <div className="text-center mb-8 sm:mb-14 px-4">
@@ -68,13 +83,14 @@ const LocationsSection: React.FC<LocationsSectionProps> = ({ locations, language
       {/* Main Destination Selling Points */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Tourism Experience - Beyond the Race */}
+        {hasPois && (
         <div className="relative mb-8 group rounded-4xl overflow-hidden border border-white/10 bg-neutral-950 min-h-[550px] flex items-center shadow-[0_40px_100px_rgba(0,0,0,0.8)]">
           <div className="absolute inset-0 z-0">
-            <Image
-              src={locations.experience.image}
-              alt="Destination Coast"
-              className="w-full h-full object-cover opacity-20 lg:opacity-40 group-hover:scale-105 transition-all duration-1000 grayscale-[0.3]"
-            />
+            {renderLocationImage(
+              locations.experience?.image,
+              "Destination Coast",
+              "w-full h-full object-cover opacity-20 lg:opacity-40 group-hover:scale-105 transition-all duration-1000 grayscale-[0.3]"
+            )}
             <div className="absolute inset-0 bg-linear-to-r from-black via-black/80 to-transparent hidden lg:block"></div>
             <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent lg:hidden"></div>
           </div>
@@ -92,7 +108,7 @@ const LocationsSection: React.FC<LocationsSectionProps> = ({ locations, language
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-              {locations.experience.pois.map((poi, idx) => {
+              {locations.experience?.pois.map((poi, idx) => {
                 const Icon = ICON_MAP[poi.icon] || Compass;
                 return (
                   <div key={idx} className="flex gap-5 group/item">
@@ -116,10 +132,12 @@ const LocationsSection: React.FC<LocationsSectionProps> = ({ locations, language
             </div>
           </div>
         </div>
+        )}
 
         {/* Travel Logistics Infographic Row */}
+        {hasLogistics && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-16 sm:mb-24">
-          {locations.logistics.map((item, idx) => {
+          {locations.logistics?.map((item, idx) => {
             const Icon = ICON_MAP[item.icon] || MapPin;
             return (
               <div
@@ -147,18 +165,20 @@ const LocationsSection: React.FC<LocationsSectionProps> = ({ locations, language
             );
           })}
         </div>
+        )}
 
         {/* Official Hotel Spotlight */}
+        {locations.resort && (
         <div className="relative group mb-12">
           <div className="absolute -inset-1 bg-linear-to-r from-triton-red to-red-900 rounded-4xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
           <div className="relative bg-neutral-950 rounded-4xl overflow-hidden border border-white/10">
             <div className="grid grid-cols-1 lg:grid-cols-5 min-h-[500px]">
               <div className="lg:col-span-3 relative h-[300px] lg:h-auto">
-                <Image
-                  src={locations.resort.image}
-                  alt={locations.resort.title}
-                  className="w-full h-full object-cover grayscale-20 group-hover:grayscale-0 transition-all duration-1000"
-                />
+                {renderLocationImage(
+                  locations.resort.image,
+                  locations.resort.title,
+                  "w-full h-full object-cover grayscale-20 group-hover:grayscale-0 transition-all duration-1000"
+                )}
                 <div className="absolute inset-0 bg-linear-to-r from-neutral-950 via-transparent to-transparent hidden lg:block"></div>
                 <div className="absolute inset-0 bg-linear-to-t from-neutral-950 to-transparent lg:hidden"></div>
               </div>
@@ -219,6 +239,7 @@ const LocationsSection: React.FC<LocationsSectionProps> = ({ locations, language
             </div>
           </div>
         </div>
+        )}
 
         {/* Other Options Section */}
         <div className="relative group mb-4">

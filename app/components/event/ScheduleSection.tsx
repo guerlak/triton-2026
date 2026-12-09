@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Clock, MapPin, AlertCircle } from "lucide-react";
 import { ScheduleDay, ScheduleEvent } from "@/eventdata";
 interface ScheduleSectionProps {
-  schedule: {
+  schedule?: {
     title: string;
     subtitle: string;
     days: ScheduleDay[];
@@ -19,8 +19,12 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({
   language,
 }) => {
   const [activeDay, setActiveDay] = useState<string>(
-    schedule.days[0]?.id || "",
+    schedule?.days?.[0]?.id || "",
   );
+
+  if (!schedule || !schedule.days || schedule.days.length === 0) {
+    return null;
+  }
 
   const containerVariants = {
     hidden: { opacity: 0 },
