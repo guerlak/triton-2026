@@ -11,12 +11,17 @@ import WorldStatsSection from "./components/WorldStatsSection";
 import RankingSection from "./components/RankingSection";
 import PartnersSection from "./components/PartnersSection";
 import WorldFinalsBanner from "./components/WorldFinalsBanner";
+import BlogSection from "./components/BlogSection";
 import { getAllEvents } from "@/services/EventService";
+import { getPublishedPostsFromApi } from "@/services/blogService";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const events = await getAllEvents();
+  const [events, posts] = await Promise.all([
+    getAllEvents(),
+    getPublishedPostsFromApi(),
+  ]);
 
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-triton-red selection:text-white">
@@ -28,6 +33,7 @@ export default async function Page() {
         <CountdownSection events={events} />
         {/* <WorldFinalsBanner /> */}
         <RankingSection />
+        <BlogSection posts={posts.slice(0, 3)} />
         <Testimonials language='en' />
         <CalendarSection events={events} />
         <ShopSection language='en' />

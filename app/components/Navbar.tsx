@@ -34,8 +34,7 @@ const Navbar = ({ events }: NavbarProps) => {
     { name: "About", href: "#formats" },
     { name: "Global Ranking", href: "#ranking" },
     { name: "Calendar", href: "#calendar" },
-
-    // { name: "Blog", href: "/blog" },
+    { name: "Blog", href: "/blog" },
   ];
 
   return (
