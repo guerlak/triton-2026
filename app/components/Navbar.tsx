@@ -7,12 +7,15 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Radio, Compass } from "lucide-react";
 import { EVENT_DATA_MAP, EventData } from "@/eventdata";
+import { getHomeDict } from "@/dictionaries";
 
 interface NavbarProps {
   events?: EventData[];
+  language?: string;
 }
 
-const Navbar = ({ events }: NavbarProps) => {
+const Navbar = ({ events, language = "en" }: NavbarProps) => {
+  const t = getHomeDict(language).navbar;
   const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
   const isLiveEventOn = sourceEvents.some(
     (event) => Boolean(event.isEventOn)
@@ -31,10 +34,10 @@ const Navbar = ({ events }: NavbarProps) => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const navLinks = [
-    { name: "About", href: "#formats" },
-    { name: "Global Ranking", href: "#ranking" },
-    { name: "Calendar", href: "#calendar" },
-    { name: "News", href: "/blog" },
+    { name: t.about, href: "#formats" },
+    { name: t.globalRanking, href: "#ranking" },
+    { name: t.calendar, href: "#calendar" },
+    { name: t.news, href: "/blog" },
   ];
 
   return (
@@ -86,7 +89,7 @@ const Navbar = ({ events }: NavbarProps) => {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-triton-red shadow-[0_0_8px_#eb0028] group-hover/live:bg-white group-hover/live:shadow-[0_0_8px_#ffffff]"></span>
               </span>
               <Radio className="w-4 h-4 text-triton-red group-hover/live:text-white animate-pulse shrink-0" />
-              <span>Live Results</span>
+              <span>{t.liveResults}</span>
             </Link>
           )}
           <NavButton
@@ -160,7 +163,7 @@ const Navbar = ({ events }: NavbarProps) => {
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-triton-red shadow-[0_0_8px_#eb0028] group-hover/live:bg-white"></span>
                 </span>
                 <Radio className="w-4 h-4 text-triton-red group-hover/live:text-white animate-pulse shrink-0" />
-                <span>Live Results</span>
+                <span>{t.liveResults}</span>
               </Link>
             )}
             <NavButton

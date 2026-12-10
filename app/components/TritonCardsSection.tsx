@@ -13,21 +13,22 @@ import {
 } from "lucide-react";
 
 import MainButton from "../ui/MainButton";
+import { getHomeDict } from "@/dictionaries";
 
-const TritonExperienceCards: React.FC = () => {
+const TritonExperienceCards: React.FC<{ language?: string }> = ({ language = "en" }) => {
+  const t = getHomeDict(language).tritonCards;
   return (
     <section className="py-8 sm:py-12 md:py-20 bg-triton-dark overflow-hidden relative" id="formats">
       <div className="text-center mb-8 sm:mb-14 md:mb-16">
         <h2 className="text-triton-red font-bold tracking-widest uppercase mb-1.5 sm:mb-2 text-xs sm:text-sm md:text-lg">
-          the future of triathlon racing
+          {t.eyebrow}
         </h2>
         <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase text-white leading-tight">
-          NOT YOUR ORDINARY TRIATHLON SERIES
+          {t.title}
         </h3>
         <p className="text-gray-400 max-w-4xl mx-auto text-xs sm:text-base md:text-lg mt-3 sm:mt-4 px-4 sm:px-8">
-          <strong>TRITON</strong> is built on 2 race formats, <strong>TRITON 1</strong> and <strong>TRITON 3</strong>.
-          Both offer 3 distances to choose from. Both score points for the Global Ranking Points Competition.
-          Both qualify for the Championship event, in all 3 distances.  <strong>TRITON</strong> is the future of triathlon racing, and training - all under one brand and one platform.
+          <strong>TRITON</strong> {t.descriptionLead} <strong>TRITON 1</strong> {t.descriptionAnd} <strong>TRITON 3</strong>.{" "}
+          {t.descriptionBody} <strong>TRITON</strong> {t.descriptionEnd}
         </p>
       </div>
 
@@ -71,7 +72,7 @@ const TritonExperienceCards: React.FC = () => {
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-triton-red/10 border border-triton-red/20
                text-triton-red text-[11px] sm:text-xs font-black uppercase tracking-widest mb-6 sm:mb-8">
-                <Clock size={14} />STANDARD TRIATHLON
+                <Clock size={14} />{t.triton1.badge}
               </div>
 
               <h4 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase mb-4 sm:mb-6 tracking-tighter">
@@ -79,8 +80,7 @@ const TritonExperienceCards: React.FC = () => {
               </h4>
 
               <p className="text-sm sm:text-base md:text-xl text-gray-400 mb-6 sm:mb-10 leading-relaxed max-w-md">
-                Maximum triathlon intensity packed into a <strong>single day</strong>. The
-                classic format redefined by TRITON innovation.
+                {t.triton1.descStart} <strong>{t.triton1.descHighlight}</strong>{t.triton1.descEnd}
               </p>
 
               <div className="space-y-4 sm:space-y-6 mb-8 sm:mb-12">
@@ -91,11 +91,10 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold uppercase tracking-wide text-xs sm:text-base">
-                      Pure Performance
+                      {t.triton1.f1Title}
                     </p>
                     <p className="text-gray-500 text-xs sm:text-sm">
-                      Ideal for those seeking to push their limits in an
-                      explosive event.
+                      {t.triton1.f1Desc}
                     </p>
                   </div>
                 </div>
@@ -106,10 +105,10 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold uppercase tracking-wide text-xs sm:text-base">
-                      Competition Options
+                      {t.triton1.f2Title}
                     </p>
                     <p className="text-gray-500 text-xs sm:text-sm">
-                      Individual / Corporate Relay / Mix & Match
+                      {t.triton1.f2Desc}
                     </p>
                   </div>
                 </div>
@@ -119,10 +118,10 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold uppercase tracking-wide text-xs sm:text-base">
-                      MIX & MATCH
+                      {t.triton1.f3Title}
                     </p>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      Mix swim, bike, and run distances freely within the pre-set options.
+                      {t.triton1.f3Desc}
                     </p>
                   </div>
                 </div>
@@ -141,11 +140,11 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                 </div>
                 <span className="text-[11px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest">
-                  LAP COURSE
+                  {t.triton1.courseLabel}
                 </span>
               </div>
               <p className="text-gray-400 text-xs sm:text-sm mt-3 sm:mt-4">
-                All three distances: SPRINT, MIDDLE, LONG take place simultaneously on the same course
+                {t.triton1.courseDesc}
               </p>
             </div>
           </motion.div>
@@ -165,7 +164,7 @@ const TritonExperienceCards: React.FC = () => {
 
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-triton-red/10 border border-triton-red/20 text-triton-red text-[11px] sm:text-xs font-black uppercase tracking-widest mb-6 sm:mb-8">
-                <Calendar size={14} />3 Days of Competition
+                <Calendar size={14} />{t.triton3.badge}
               </div>
 
               <h4 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase mb-4 sm:mb-6 tracking-tighter">
@@ -173,8 +172,7 @@ const TritonExperienceCards: React.FC = () => {
               </h4>
 
               <p className="text-sm sm:text-base md:text-xl text-gray-400 mb-6 sm:mb-10 leading-relaxed max-w-md">
-                An epic journey separating the three disciplines into individual events,
-                allowing for refocused recovery and strategy after each event.
+                {t.triton3.desc}
               </p>
 
 
@@ -185,10 +183,10 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold uppercase tracking-wide text-xs sm:text-base">
-                      3 CONSECUTIVE RACE DAYS
+                      {t.triton3.f1Title}
                     </p>
                     <p className="text-gray-500 text-xs sm:text-sm">
-                      Swim - Friday / Bike - Saturday / Run - Sunday
+                      {t.triton3.f1Desc}
                     </p>
                   </div>
                 </div>
@@ -199,10 +197,10 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold uppercase tracking-wide text-xs sm:text-base">
-                      INNOVATIVE SCORING SYSTEM
+                      {t.triton3.f2Title}
                     </p>
                     <p className="text-gray-500 text-xs sm:text-sm">
-                      Each discipline carries equal weight, rewarding the athlete who performs consistently across all three.
+                      {t.triton3.f2Desc}
                     </p>
                   </div>
                 </div>
@@ -212,10 +210,10 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold uppercase tracking-wide text-xs sm:text-base">
-                      COMPETITION OPTIONS
+                      {t.triton3.f3Title}
                     </p>
                     <p className="text-gray-500 text-xs sm:text-sm">
-                      Individual Triathlon / Corporate Relay / Individual Disciplines - Compete in Swim, Bike or Run.
+                      {t.triton3.f3Desc}
                     </p>
                   </div>
                 </div>
@@ -234,17 +232,17 @@ const TritonExperienceCards: React.FC = () => {
                   </div>
                 </div>
                 <span className="text-[11px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest">
-                  LAP COURSE
+                  {t.triton3.courseLabel}
                 </span>
               </div>
               <p className="text-gray-400 text-xs sm:text-sm mt-3 sm:mt-4">
-                All three distances: SPRINT, MIDDLE, LONG take place simultaneously on the same course
+                {t.triton3.courseDesc}
               </p>
             </div>
           </motion.div>
         </div>
         <div className="mt-8 sm:mt-12 md:mt-20 text-center">
-          <MainButton href="/about">More Information</MainButton>
+          <MainButton href="/about">{t.moreInfo}</MainButton>
         </div>
       </div>
       <div className="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-triton-red to-transparent"></div>

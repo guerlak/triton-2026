@@ -5,12 +5,15 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { TimeUnit } from "./TimeUnit";
 import { EVENT_DATA_MAP, EventData } from "@/eventdata";
+import { getHomeDict } from "@/dictionaries";
 
 interface CountdownSectionProps {
   events?: EventData[];
+  language?: string;
 }
 
-const CountdownSection: React.FC<CountdownSectionProps> = ({ events }) => {
+const CountdownSection: React.FC<CountdownSectionProps> = ({ events, language = "en" }) => {
+  const t = getHomeDict(language).countdown;
   const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
 
   const COUNTDOWN_EVENTS = [...sourceEvents]
@@ -152,14 +155,14 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ events }) => {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-triton-red opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-triton-red"></span>
                     </span>
-                    <span>Live</span>
+                    <span>{t.live}</span>
                   </div>
                 ) : (
                   <div className="inline-flex justify-center lg:justify-start items-center gap-2 px-4 py-1.5 rounded-full 
                   bg-triton-red/20 border border-triton-red/30 text-triton-red text-xs sm:text-sm font-bold uppercase 
                   tracking-widest mb-6">
                     <Timer size={14} className="animate-pulse" />
-                    Coming Next
+                    {t.comingNext}
                   </div>
                 )}
 
@@ -189,7 +192,7 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ events }) => {
                       rel="noopener noreferrer"
                       className="bg-triton-red hover:bg-white text-white hover:text-black font-black py-2 px-4 md:px-10 rounded-none flex items-center gap-3 uppercase tracking-widest transition-all duration-300"
                     >
-                      <span>Register</span>
+                      <span>{t.register}</span>
                       <ArrowRight size={18} />
                     </a>
                   )}
@@ -198,7 +201,7 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ events }) => {
                     href={currentEvent.href}
                     className="bg-white hover:bg-triton-red text-black hover:text-white font-black py-2  px-4 md:px-10 rounded-none flex items-center justify-center gap-3 uppercase tracking-widest transition-all duration-300"
                   >
-                    <span>Website</span>
+                    <span>{t.website}</span>
                     <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -207,10 +210,10 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ events }) => {
               {/* Countdown Grid */}
               <div className="w-full lg:w-auto lg:shrink-0 flex justify-center">
                 <div className="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-4 gap-3 md:gap-4">
-                  <TimeUnit value={timeLeft.days} label="Days" />
-                  <TimeUnit value={timeLeft.hours} label="Hours" />
-                  <TimeUnit value={timeLeft.minutes} label="Minutes" />
-                  <TimeUnit value={timeLeft.seconds} label="Seconds" />
+                  <TimeUnit value={timeLeft.days} label={t.days} />
+                  <TimeUnit value={timeLeft.hours} label={t.hours} />
+                  <TimeUnit value={timeLeft.minutes} label={t.minutes} />
+                  <TimeUnit value={timeLeft.seconds} label={t.seconds} />
                 </div>
               </div>
             </motion.div>

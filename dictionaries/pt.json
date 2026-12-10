@@ -420,5 +420,113 @@
       }
     ],
     "important_note": "Nota Importante: Todo o cronograma está sujeito a alterações sem aviso prévio devido a circunstâncias imprevistas. Os horários e a ordem de largada também podem ser ajustados. Por favor, verifique o programa da prova regularmente para se manter informado sobre quaisquer atualizações de última hora."
+  },
+  "home": {
+    "navbar": {
+      "about": "Sobre",
+      "globalRanking": "Ranking Global",
+      "calendar": "Calendário",
+      "news": "Notícias",
+      "liveResults": "Resultados ao Vivo"
+    },
+    "hero": {
+      "beEager": "Be Eager",
+      "beBrave": "Be Brave",
+      "beStrong": "Be Strong"
+    },
+    "worldStats": {
+      "titlePrefix": "ESTAMOS",
+      "titleHighlight": "EM",
+      "description": "Uma comunidade global conectada pela paixão pela excelência e pela emoção da competição em 3 continentes.",
+      "continents": "CONTINENTES",
+      "events": "EVENTOS",
+      "races": "PROVAS",
+      "championship": "CAMPEONATO"
+    },
+    "tritonCards": {
+      "eyebrow": "o futuro das provas de triathlon",
+      "title": "NÃO É UMA SÉRIE DE TRIATHLON COMUM",
+      "descriptionLead": "é construído em 2 formatos de prova,",
+      "descriptionAnd": "e",
+      "descriptionBody": "Ambos oferecem 3 distâncias para escolher. Ambos somam pontos no Ranking Global. Ambos classificam para o Campeonato Mundial, nas 3 distâncias.",
+      "descriptionEnd": "é o futuro das provas e treinos de triathlon — tudo sob uma única marca e uma única plataforma.",
+      "triton1": {
+        "badge": "TRIATHLON TRADICIONAL",
+        "descStart": "Intensidade máxima do triathlon em um",
+        "descHighlight": "único dia",
+        "descEnd": ". O formato clássico redefinido pela inovação TRITON.",
+        "f1Title": "Pura Performance",
+        "f1Desc": "Ideal para quem busca superar seus limites em uma prova explosiva.",
+        "f2Title": "Opções de Competição",
+        "f2Desc": "Individual / Revezamento Corporativo / Mix & Match",
+        "f3Title": "MIX & MATCH",
+        "f3Desc": "Combine livremente as distâncias de natação, ciclismo e corrida dentro das opções pré-definidas.",
+        "courseLabel": "PERCURSO EM VOLTAS",
+        "courseDesc": "Todas as três distâncias (SPRINT, MIDDLE, LONG) acontecem simultaneamente no mesmo percurso"
+      },
+      "triton3": {
+        "badge": "3 Dias de Competição",
+        "desc": "Uma jornada épica separando as três modalidades em provas individuais, permitindo recuperação e estratégia focadas após cada dia.",
+        "f1Title": "3 DIAS CONSECUTIVOS DE PROVA",
+        "f1Desc": "Natação - Sexta / Ciclismo - Sábado / Corrida - Domingo",
+        "f2Title": "SISTEMA DE PONTUAÇÃO INOVADOR",
+        "f2Desc": "Cada modalidade tem o mesmo peso, premiando o atleta que mantém consistência nas três.",
+        "f3Title": "OPÇÕES DE COMPETIÇÃO",
+        "f3Desc": "Triathlon Individual / Revezamento Corporativo / Modalidades Avulsas - Dispute Natação, Ciclismo ou Corrida.",
+        "courseLabel": "PERCURSO EM VOLTAS",
+        "courseDesc": "Todas as três distâncias (SPRINT, MIDDLE, LONG) acontecem simultaneamente no mesmo percurso"
+      },
+      "moreInfo": "Mais Informações"
+    },
+    "countdown": {
+      "live": "Ao Vivo",
+      "comingNext": "Próxima Etapa",
+      "register": "Inscreva-se",
+      "website": "Site do Evento",
+      "days": "Dias",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "seconds": "Segundos"
+    },
+    "ranking": {
+      "eyebrow": "Ranking Global",
+      "title": "TOP 3 LEADERBOARD",
+      "description": "Confira sua pontuação. A competição de pontos premia a consistência em vez de uma única prova, tornando a temporada inteira uma disputa aberta até o fim.",
+      "fullRanking": "Ranking Completo",
+      "errorLoading": "Erro ao carregar dados..."
+    },
+    "calendar": {
+      "eyebrow": "World Series",
+      "title": "Calendário",
+      "getReady": "PREPARE-SE PARA COMPETIR",
+      "nationalities": "+30 nacionalidades competindo",
+      "checkGlobalCalendar": "Ver Calendário Global",
+      "races": "PROVAS",
+      "officialStages": "*Etapas oficiais da série",
+      "completed": "Concluído",
+      "moreInfo": "Saiba Mais",
+      "comingSoon": "EM BREVE"
+    },
+    "blog": {
+      "eyebrow": "TRITON Journal",
+      "title": "Últimas Notícias",
+      "subtitle": "Guias de treino, resumos de provas e novidades oficiais",
+      "viewAll": "Ver Todos os Artigos",
+      "readArticle": "Ler Artigo"
+    },
+    "partners": {
+      "eyebrow": "Parceiros Triton"
+    },
+    "community": {
+      "joinOur": "JUNTE-SE À NOSSA",
+      "community": "COMUNIDADE",
+      "weAre": "Somos",
+      "triathletes": "triatletas",
+      "swimmers": "nadadores",
+      "cyclists": "ciclistas",
+      "runners": "corredores",
+      "andOthers": "e todos que buscam novos desafios.",
+      "ctaBold": "Entre no nosso mundo"
+    }
   }
 }

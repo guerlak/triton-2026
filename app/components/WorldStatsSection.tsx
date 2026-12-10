@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { Calendar, Medal, Trophy, Globe2 } from "lucide-react";
 import RedLine from "../ui/RedLine";
+import { getHomeDict } from "@/dictionaries";
 
 const stats = [
   { label: "CONTINENTS", value: 3, icon: Globe2 },
@@ -155,7 +156,14 @@ function StatCard({
   );
 }
 
-export default function WorldStatsSection() {
+export default function WorldStatsSection({ language = "en" }: { language?: string }) {
+  const t = getHomeDict(language).worldStats;
+  const localizedStats = [
+    { label: t.continents, value: 3, icon: Globe2 },
+    { label: t.events, value: 8, icon: Calendar },
+    { label: t.races, value: 24, icon: Medal },
+    { label: t.championship, value: 1, icon: Trophy },
+  ];
   return (
     <section className="relative py-12 sm:py-20 md:py-32 px-4 sm:px-6 overflow-hidden bg-triton-dark border-y border-white/5">
       <RedLine />
@@ -180,7 +188,7 @@ export default function WorldStatsSection() {
             className="flex-1"
           >
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-3 sm:mb-4 italic leading-none">
-              WE <span className="text-triton-red">ARE IN</span>
+              {t.titlePrefix} <span className="text-triton-red">{t.titleHighlight}</span>
             </h2>
             <div className="h-1 sm:h-1.5 w-20 sm:w-32 bg-triton-red rounded-full" />
           </motion.div>
@@ -192,13 +200,12 @@ export default function WorldStatsSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-white/60 max-w-sm text-left md:text-right text-xs sm:text-sm md:text-base font-medium tracking-tight leading-relaxed"
           >
-            A global community connected by the passion for excellence and the
-            thrill of competition across 3 continents.
+            {t.description}
           </motion.p>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-          {stats.map((stat, index) => (
+          {localizedStats.map((stat, index) => (
             <StatCard key={stat.label} stat={stat} index={index} />
           ))}
         </div>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import NavButton from "@/app/ui/NavButton";
+import LanguageSwitch from "@/app/ui/LanguageSwitch";
 import { useState, useEffect } from "react";
 import { Trophy, Ticket, Globe } from "lucide-react";
 
@@ -12,10 +13,12 @@ const Navbar = ({
   language,
   registerLink,
   isRegistrationClosed,
+  showLanguageSwitch = false,
 }: {
   language: string;
   registerLink: string;
   isRegistrationClosed?: boolean;
+  showLanguageSwitch?: boolean;
 }) => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -109,6 +112,7 @@ const Navbar = ({
               external
             />
           )}
+          {showLanguageSwitch && <LanguageSwitch language={language} />}
         </div>
 
         {/* Mobile menu button */}
@@ -203,6 +207,7 @@ const Navbar = ({
                 className="w-full"
               />
             )}
+            {showLanguageSwitch && <LanguageSwitch language={language} />}
           </div>
         </div>
       </div>

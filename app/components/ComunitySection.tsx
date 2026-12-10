@@ -1,8 +1,10 @@
 "use client";
 import VennDiagram from "@/app/ui/VennDiagram"
 import { motion } from "framer-motion";
+import { getHomeDict } from "@/dictionaries";
 
-export default function CommunitySection() {
+export default function CommunitySection({ language = "en" }: { language?: string }) {
+  const t = getHomeDict(language).community;
   return (
     <section id="community" className="pt-6 sm:pt-10">
       <motion.div
@@ -24,16 +26,16 @@ export default function CommunitySection() {
 
         <div className="container md:px-8 z-10 text-left md:text-right py-4 sm:py-0">
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-white leading-[0.9] mb-3 sm:mb-4">
-            JOIN OUR
+            {t.joinOur}
             <span className="block mt-2">
-              <span className="bg-triton-red px-3 sm:px-4 py-1 inline-block">COMMUNITY</span>
+              <span className="bg-triton-red px-3 sm:px-4 py-1 inline-block">{t.community}</span>
             </span>
           </h2>
 
           <p className="text-sm sm:text-lg md:text-2xl text-white font-medium max-w-lg ml-0 md:ml-auto mt-4 sm:mt-8 leading-relaxed">
-            We are <span className="font-black">triathletes</span>, <span className="font-black">swimmers</span>,
-            <span className="font-black"> cyclists</span>, <span className="font-black">runners </span>
-            and those seeking new challenges. <strong>Step into our world</strong>.
+            {t.weAre} <span className="font-black">{t.triathletes}</span>, <span className="font-black">{t.swimmers}</span>,
+            <span className="font-black"> {t.cyclists}</span>, <span className="font-black">{t.runners} </span>
+            {t.andOthers} <strong>{t.ctaBold}</strong>.
           </p>
 
           <div className="flex justify-end w-full">

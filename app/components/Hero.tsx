@@ -6,8 +6,10 @@ import logoHero from "@/public/images/triton-ws-branco.png";
 import Image from "next/image";
 import { motion, delay } from "framer-motion";
 import RedLine from "../ui/RedLine";
+import { getHomeDict } from "@/dictionaries";
 
-const Hero: React.FC = () => {
+const Hero: React.FC<{ language?: string }> = ({ language = "en" }) => {
+  const t = getHomeDict(language).hero;
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
       {/* Background Image acting as video placeholder */}
@@ -34,11 +36,11 @@ const Hero: React.FC = () => {
         />
 
         <div className="flex flex-row flex-wrap justify-center items-center gap-2 sm:gap-6 text-xs sm:text-base md:text-xl font-bold tracking-widest uppercase mt-4">
-          <span className="text-white">Be Eager</span>
+          <span className="text-white">{t.beEager}</span>
           <span className="text-triton-red">•</span>
-          <span className="text-white">Be Brave</span>
+          <span className="text-white">{t.beBrave}</span>
           <span className="text-triton-red">•</span>
-          <span className="text-white">Be Strong</span>
+          <span className="text-white">{t.beStrong}</span>
         </div>
       </div>
 

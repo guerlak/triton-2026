@@ -14,6 +14,7 @@ import PartnersSectionEvent from "@/app/components/event/PartnersSectionEvent";
 import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
+import { getServerLanguage } from "@/services/language";
 
 export const dynamic = "force-dynamic";
 
@@ -39,21 +40,24 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     notFound();
   }
 
+  const isPtEvent = data.language === "pt-BR";
+  const language = isPtEvent ? await getServerLanguage(data.language) : data.language;
+
   return (
     <>
-      <EventNavBar language={data.language} registerLink={data.registrationLink} isRegistrationClosed={data.registrationStatus === "Closed" || data.registrationStatus === "Hold"} />
+      <EventNavBar language={language} registerLink={data.registrationLink} isRegistrationClosed={data.registrationStatus === "Closed" || data.registrationStatus === "Hold"} showLanguageSwitch={isPtEvent} />
       <main className="text-white bg-black/90">
         <HeroEvent data={data.hero} />
-        <CountdownSectionEvent data={data} />
-        <InfoSectionTriton1 eventFormat={data.eventFormat} language={data.language} />
-        <FormatsSectionTriton1 formats={data.formats} language={data.language} />
+        <CountdownSectionEvent data={{ ...data, language }} />
+        <InfoSectionTriton1 eventFormat={data.eventFormat} language={language} />
+        <FormatsSectionTriton1 formats={data.formats} language={language} />
         {data.extraEvent && <ExtraEvent {...data.extraEvent} />}
-        <ScheduleSection schedule={data.schedule} language={data.language} />
-        <LocationsSection locations={data.locations} language={data.language} />
-        {data.afterMovie && <AfterMovie youtubeSrc={data.afterMovie.youtubeSrc} language={data.language} />}
-        {data.testimonial && <Testimonials testimonials={data.testimonial.testimonials} youtubeSrc={data.testimonial.youtubeSrc} language={data.language} />}
-        <ShopSection language={data.language} />
-        <NewsletterSection language={data.language} />
+        <ScheduleSection schedule={data.schedule} language={language} />
+        <LocationsSection locations={data.locations} language={language} />
+        {data.afterMovie && <AfterMovie youtubeSrc={data.afterMovie.youtubeSrc} language={language} />}
+        {data.testimonial && <Testimonials testimonials={data.testimonial.testimonials} youtubeSrc={data.testimonial.youtubeSrc} language={language} />}
+        <ShopSection language={language} />
+        <NewsletterSection language={language} />
         {data.partners && <PartnersSectionEvent partners={data.partners} />}
       </main>
     </>

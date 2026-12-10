@@ -14,6 +14,7 @@ import PartnersSectionEvent from "@/app/components/event/PartnersSectionEvent";
 import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
+import { getServerLanguage } from "@/services/language";
 
 export const dynamic = "force-dynamic";
 
@@ -48,38 +49,42 @@ export default async function Page({
     notFound();
   }
 
+  const isPtEvent = data.language === "pt-BR";
+  const language = isPtEvent ? await getServerLanguage(data.language) : data.language;
+
   return (
     <>
       <EventNavBar
-        language={data.language}
+        language={language}
         registerLink={data.registrationLink}
         isRegistrationClosed={data.registrationStatus === "Closed" || data.registrationStatus === "Hold"}
+        showLanguageSwitch={isPtEvent}
       />
       <main className="text-white bg-black/90">
         <HeroEvent data={data.hero} />
-        <CountdownSectionEvent data={data} />
+        <CountdownSectionEvent data={{ ...data, language }} />
         <InfoSection
           info={data.info}
           scoring={data.scoring}
           eventFormat={data.eventFormat}
-          language={data.language}
+          language={language}
         />
-        <FormatsSection formats={data.formats} language={data.language} />
+        <FormatsSection formats={data.formats} language={language} />
         {data.extraEvent && <ExtraEvent {...data.extraEvent} />}
-        <ScheduleSection schedule={data.schedule} language={data.language} />
-        <LocationsSection locations={data.locations} language={data.language} />
+        <ScheduleSection schedule={data.schedule} language={language} />
+        <LocationsSection locations={data.locations} language={language} />
         {data.afterMovie && (
           <AfterMovie
             youtubeSrc={data.afterMovie.youtubeSrc}
-            language={data.language}
+            language={language}
           />
         )}
         <Testimonials
-          language={data.language}
+          language={language}
           testimonials={data.testimonial?.testimonials}
         />
-        <ShopSection language={data.language} />
-        <NewsletterSection language={data.language} />
+        <ShopSection language={language} />
+        <NewsletterSection language={language} />
         {data.partners && <PartnersSectionEvent partners={data.partners} />}
       </main>
     </>

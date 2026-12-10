@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, FileText } from "lucide-react";
 import { BlogPost } from "@/services/blogService";
+import { getHomeDict, isPortuguese } from "@/dictionaries";
 
 interface BlogSectionProps {
   posts: BlogPost[];
+  language?: string;
 }
 
-export default function BlogSection({ posts }: BlogSectionProps) {
+export default function BlogSection({ posts, language = "en" }: BlogSectionProps) {
   if (!posts || posts.length === 0) return null;
+  const t = getHomeDict(language).blog;
 
   return (
     <section id="blog" className="py-10 sm:py-16 md:py-24 bg-black relative">
@@ -15,21 +18,21 @@ export default function BlogSection({ posts }: BlogSectionProps) {
         <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-8 sm:mb-14 md:mb-16 gap-4 sm:gap-6">
           <div>
             <h2 className="text-triton-red font-bold tracking-widest uppercase mb-1 sm:mb-2 text-xs sm:text-sm">
-              TRITON News
+              {t.eyebrow}
             </h2>
             <h3 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-white">
-              Latest Stories
+              {t.title}
             </h3>
           </div>
           <div className="md:text-right">
             <p className="text-gray-400 text-xs sm:text-sm mb-2">
-              Race recaps &amp; official news
+              {t.subtitle}
             </p>
             <Link
               href="/blog"
               className="text-triton-red text-sm sm:text-base font-bold uppercase hover:opacity-75 inline-flex items-center gap-1"
             >
-              <span>View All Articles</span>
+              <span>{t.viewAll}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -38,11 +41,14 @@ export default function BlogSection({ posts }: BlogSectionProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {posts.slice(0, 3).map((post) => {
             const formattedDate = post.publishedAt
-              ? new Date(post.publishedAt).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              })
+              ? new Date(post.publishedAt).toLocaleDateString(
+                isPortuguese(language) ? "pt-BR" : "en-US",
+                {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                }
+              )
               : "";
 
             return (
@@ -88,7 +94,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                   </div>
 
                   <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-300 group-hover:text-triton-red transition-colors">
-                    <span>Read Article</span>
+                    <span>{t.readArticle}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>

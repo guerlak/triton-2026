@@ -8,6 +8,7 @@ import smitarLogo from "@/public/images/partners/smitar-logo.png";
 import lucidTravelLogo from "@/public/images/partners/lucid-logo.png";
 import prouderLogo from "@/public/images/partners/prouder-logo.png";
 import icarusLogo from "@/public/images/partners/icarus-logo.png";
+import { getHomeDict } from "@/dictionaries";
 
 const partners = [
   { name: "Marathon Photos", logo: marathonLogo, className: "max-h-5 sm:max-h-7 md:max-h-8" },
@@ -20,12 +21,13 @@ const partners = [
   { name: "Icarus", logo: icarusLogo, className: "max-h-6 sm:max-h-8 md:max-h-9" },
 ];
 
-const PartnersSection: React.FC = () => {
+const PartnersSection: React.FC<{ language?: string }> = ({ language = "en" }) => {
+  const t = getHomeDict(language).partners;
   return (
     <section className="py-10 sm:py-14 md:py-16 bg-neutral-950 border-y border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-triton-red font-bold tracking-widest uppercase flex items-center justify-center gap-2 mb-8 sm:mb-10 text-xs sm:text-sm">
-          Triton Partners
+          {t.eyebrow}
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:justify-center items-center gap-6 sm:gap-8 md:gap-10 lg:gap-14">
           {partners.map((partner) => (

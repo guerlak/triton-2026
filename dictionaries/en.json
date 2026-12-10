@@ -400,5 +400,113 @@
       }
     ],
     "important_note": "Important Note: All schedules are subject to change without prior notice due to unforeseen circumstances. Race start times and start order may also be adjusted. Please check the race program regularly to stay informed of any last-minute updates."
+  },
+  "home": {
+    "navbar": {
+      "about": "About",
+      "globalRanking": "Global Ranking",
+      "calendar": "Calendar",
+      "news": "News",
+      "liveResults": "Live Results"
+    },
+    "hero": {
+      "beEager": "Be Eager",
+      "beBrave": "Be Brave",
+      "beStrong": "Be Strong"
+    },
+    "worldStats": {
+      "titlePrefix": "WE",
+      "titleHighlight": "ARE IN",
+      "description": "A global community connected by the passion for excellence and the thrill of competition across 3 continents.",
+      "continents": "CONTINENTS",
+      "events": "EVENTS",
+      "races": "RACES",
+      "championship": "CHAMPIONSHIP"
+    },
+    "tritonCards": {
+      "eyebrow": "the future of triathlon racing",
+      "title": "NOT YOUR ORDINARY TRIATHLON SERIES",
+      "descriptionLead": "is built on 2 race formats,",
+      "descriptionAnd": "and",
+      "descriptionBody": "Both offer 3 distances to choose from. Both score points for the Global Ranking Points Competition. Both qualify for the Championship event, in all 3 distances.",
+      "descriptionEnd": "is the future of triathlon racing, and training - all under one brand and one platform.",
+      "triton1": {
+        "badge": "STANDARD TRIATHLON",
+        "descStart": "Maximum triathlon intensity packed into a",
+        "descHighlight": "single day",
+        "descEnd": ". The classic format redefined by TRITON innovation.",
+        "f1Title": "Pure Performance",
+        "f1Desc": "Ideal for those seeking to push their limits in an explosive event.",
+        "f2Title": "Competition Options",
+        "f2Desc": "Individual / Corporate Relay / Mix & Match",
+        "f3Title": "MIX & MATCH",
+        "f3Desc": "Mix swim, bike, and run distances freely within the pre-set options.",
+        "courseLabel": "LAP COURSE",
+        "courseDesc": "All three distances: SPRINT, MIDDLE, LONG take place simultaneously on the same course"
+      },
+      "triton3": {
+        "badge": "3 Days of Competition",
+        "desc": "An epic journey separating the three disciplines into individual events, allowing for refocused recovery and strategy after each event.",
+        "f1Title": "3 CONSECUTIVE RACE DAYS",
+        "f1Desc": "Swim - Friday / Bike - Saturday / Run - Sunday",
+        "f2Title": "INNOVATIVE SCORING SYSTEM",
+        "f2Desc": "Each discipline carries equal weight, rewarding the athlete who performs consistently across all three.",
+        "f3Title": "COMPETITION OPTIONS",
+        "f3Desc": "Individual Triathlon / Corporate Relay / Individual Disciplines - Compete in Swim, Bike or Run.",
+        "courseLabel": "LAP COURSE",
+        "courseDesc": "All three distances: SPRINT, MIDDLE, LONG take place simultaneously on the same course"
+      },
+      "moreInfo": "More Information"
+    },
+    "countdown": {
+      "live": "Live",
+      "comingNext": "Coming Next",
+      "register": "Register",
+      "website": "Website",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    },
+    "ranking": {
+      "eyebrow": "Global Ranking",
+      "title": "TOP 3 LEADER BOARD",
+      "description": "Check your score. The points competition rewards consistency rather than single race performance making it a year long open race to the end that anyone can win.",
+      "fullRanking": "Full Ranking",
+      "errorLoading": "Error loading data..."
+    },
+    "calendar": {
+      "eyebrow": "World Series",
+      "title": "Calendar",
+      "getReady": "GET READY TO RACE",
+      "nationalities": "+30 nationalities competing",
+      "checkGlobalCalendar": "Check Global Calendar",
+      "races": "RACES",
+      "officialStages": "*Official series stages",
+      "completed": "Completed",
+      "moreInfo": "More Info",
+      "comingSoon": "COMING SOON"
+    },
+    "blog": {
+      "eyebrow": "TRITON Journal",
+      "title": "Latest Stories",
+      "subtitle": "Training guides, race recaps & official news",
+      "viewAll": "View All Articles",
+      "readArticle": "Read Article"
+    },
+    "partners": {
+      "eyebrow": "Triton Partners"
+    },
+    "community": {
+      "joinOur": "JOIN OUR",
+      "community": "COMMUNITY",
+      "weAre": "We are",
+      "triathletes": "triathletes",
+      "swimmers": "swimmers",
+      "cyclists": "cyclists",
+      "runners": "runners",
+      "andOthers": "and those seeking new challenges.",
+      "ctaBold": "Step into our world"
+    }
   }
 }

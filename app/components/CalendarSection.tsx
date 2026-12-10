@@ -4,12 +4,15 @@ import { Calendar as CalendarIcon } from "lucide-react";
 import Link from "next/link";
 import { EVENT_DATA_MAP, EventData } from "@/eventdata";
 import CountryFlag from "@/app/ui/CountryFlag";
+import { getHomeDict } from "@/dictionaries";
 
 interface CalendarSectionProps {
   events?: EventData[];
+  language?: string;
 }
 
-const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
+const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "en" }) => {
+  const t = getHomeDict(language).calendar;
   const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
   const calendarEvents = [...sourceEvents]
     .sort((a, b) => (a.targetDate || "").localeCompare(b.targetDate || ""))
@@ -40,19 +43,19 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
         <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-8 sm:mb-14 md:mb-20 gap-4 sm:gap-6">
           <div>
             <h2 className="text-triton-red font-bold tracking-widest uppercase mb-1 sm:mb-2 text-xs sm:text-sm">
-              World Series
+              {t.eyebrow}
             </h2>
             <h3 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-white">
-              Calendar
+              {t.title}
             </h3>
           </div>
           <div className="md:text-right">
             <p className="text-lg sm:text-xl font-bold text-white">
-              GET READY TO RACE
+              {t.getReady}
             </p>
-            <p className="text-gray-400 text-xs sm:text-sm mb-2">+30 nationalities competing</p>
+            <p className="text-gray-400 text-xs sm:text-sm mb-2">{t.nationalities}</p>
             <Link href="/events" className="text-triton-red text-sm sm:text-base font-bold uppercase hover:opacity-75">
-              Check Global Calendar &rarr;
+              {t.checkGlobalCalendar} &rarr;
             </Link>
           </div>
         </div>
@@ -60,9 +63,9 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
         {/* 2026 Timeline */}
         <div className="mb-8 sm:mb-12">
           <h4 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-8 border-l-4 border-triton-red pl-3 sm:pl-4">
-            {currentYear} RACES{" "}
+            {currentYear} {t.races}{" "}
             <span className="text-xs sm:text-sm font-normal text-gray-500 ml-1.5 sm:ml-2">
-              *Official series stages
+              {t.officialStages}
             </span>
           </h4>
           <div className="flex overflow-x-auto snap-x snap-mandatory sm:snap-none sm:grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pb-4 sm:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
@@ -77,7 +80,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
                     <div className="flex gap-1.5">
                       {event.status === "Completed" && (
                         <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 sm:py-1 rounded uppercase">
-                          Completed
+                          {t.completed}
                         </span>
                       )}
                       {event.location.includes("Final") && (
@@ -103,7 +106,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
 
                 <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-white/5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                   <Link href={`/events/${event.eventFormat}/${event.slug}`} className="text-triton-red sm:text-white text-xs font-bold uppercase hover:text-triton-red flex items-center gap-1">
-                    More Info &rarr;
+                    {t.moreInfo} &rarr;
                   </Link>
                 </div>
 
@@ -114,7 +117,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events }) => {
         {/* Future Locations */}
         <div>
           <h4 className="text-sm sm:text-xl font-bold text-gray-400 mb-3 sm:mb-8 border-l-4 border-white/20 pl-2.5 sm:pl-4">
-            COMING SOON
+            {t.comingSoon}
           </h4>
           <div className="flex flex-wrap gap-1.5 sm:gap-4">
             {eventsFuture.map((event, idx) => (
