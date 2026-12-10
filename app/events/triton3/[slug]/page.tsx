@@ -15,6 +15,7 @@ import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
 import { getServerLanguage } from "@/services/language";
+import { applyEventTranslation } from "@/services/eventTranslations";
 
 export const dynamic = "force-dynamic";
 
@@ -51,41 +52,42 @@ export default async function Page({
 
   const isPtEvent = data.language === "pt-BR";
   const language = isPtEvent ? await getServerLanguage(data.language) : data.language;
+  const localizedData = applyEventTranslation(data, language);
 
   return (
     <>
       <EventNavBar
         language={language}
-        registerLink={data.registrationLink}
-        isRegistrationClosed={data.registrationStatus === "Closed" || data.registrationStatus === "Hold"}
+        registerLink={localizedData.registrationLink}
+        isRegistrationClosed={localizedData.registrationStatus === "Closed" || localizedData.registrationStatus === "Hold"}
         showLanguageSwitch={isPtEvent}
       />
       <main className="text-white bg-black/90">
-        <HeroEvent data={data.hero} />
-        <CountdownSectionEvent data={{ ...data, language }} />
+        <HeroEvent data={localizedData.hero} />
+        <CountdownSectionEvent data={{ ...localizedData, language }} />
         <InfoSection
-          info={data.info}
-          scoring={data.scoring}
-          eventFormat={data.eventFormat}
+          info={localizedData.info}
+          scoring={localizedData.scoring}
+          eventFormat={localizedData.eventFormat}
           language={language}
         />
-        <FormatsSection formats={data.formats} language={language} />
-        {data.extraEvent && <ExtraEvent {...data.extraEvent} />}
-        <ScheduleSection schedule={data.schedule} language={language} />
-        <LocationsSection locations={data.locations} language={language} />
-        {data.afterMovie && (
+        <FormatsSection formats={localizedData.formats} language={language} />
+        {localizedData.extraEvent && <ExtraEvent {...localizedData.extraEvent} />}
+        <ScheduleSection schedule={localizedData.schedule} language={language} />
+        <LocationsSection locations={localizedData.locations} language={language} />
+        {localizedData.afterMovie && (
           <AfterMovie
-            youtubeSrc={data.afterMovie.youtubeSrc}
+            youtubeSrc={localizedData.afterMovie.youtubeSrc}
             language={language}
           />
         )}
         <Testimonials
           language={language}
-          testimonials={data.testimonial?.testimonials}
+          testimonials={localizedData.testimonial?.testimonials}
         />
         <ShopSection language={language} />
         <NewsletterSection language={language} />
-        {data.partners && <PartnersSectionEvent partners={data.partners} />}
+        {localizedData.partners && <PartnersSectionEvent partners={localizedData.partners} />}
       </main>
     </>
   );

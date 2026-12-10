@@ -15,6 +15,7 @@ import {
   Clock,
   Layers,
   MapPin,
+  Globe,
 } from "lucide-react";
 import {
   getAdminEventBySlugFromApi,
@@ -34,6 +35,7 @@ import LocationsEditor, {
   hydrateLocationsState,
   serializeLocationsState,
 } from "../../_components/LocationsEditor";
+import TranslationsEditor, { EnTranslationState } from "../../_components/TranslationsEditor";
 
 export default function EditEventPage() {
   const router = useRouter();
@@ -42,7 +44,7 @@ export default function EditEventPage() {
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
-    "general" | "media" | "formats" | "schedule" | "athlete" | "locations"
+    "general" | "media" | "formats" | "schedule" | "athlete" | "locations" | "translations"
   >("general");
 
   // Loading states
@@ -99,6 +101,7 @@ export default function EditEventPage() {
 
   const [formats, setFormats] = useState<FormatsFormState>(createEmptyFormatsState);
   const [locations, setLocations] = useState<LocationsFormState>(createEmptyLocationsState);
+  const [enTranslation, setEnTranslation] = useState<EnTranslationState>({});
 
   // Load existing event data
   useEffect(() => {
@@ -158,6 +161,7 @@ export default function EditEventPage() {
 
       setFormats(hydrateFormatsState(data.formats));
       setLocations(hydrateLocationsState(data.locations));
+      setEnTranslation(data.translations?.en || {});
 
       setLoading(false);
     }
@@ -276,6 +280,7 @@ export default function EditEventPage() {
     payload.schedule = schedule;
     payload.formats = serializeFormatsState(formats);
     payload.locations = serializeLocationsState(locations);
+    payload.translations = { en: enTranslation };
 
     const result = await updateEventApi(slug, payload);
     setSubmitting(false);
@@ -454,6 +459,21 @@ export default function EditEventPage() {
             <MapPin className="w-4 h-4 text-[#df1f26]" />
             <span>6. Locations &amp; Travel</span>
           </button>
+
+          {formData.language === "pt-BR" && (
+            <button
+              type="button"
+              onClick={() => setActiveTab("translations")}
+              className={`flex items-center space-x-2 py-3.5 px-4 text-xs font-semibold border-b-2 transition whitespace-nowrap ${
+                activeTab === "translations"
+                  ? "border-[#df1f26] text-white"
+                  : "border-transparent text-gray-400 hover:text-gray-200"
+              }`}
+            >
+              <Globe className="w-4 h-4 text-[#df1f26]" />
+              <span>7. EN Translation</span>
+            </button>
+          )}
         </div>
 
         {/* Form Body */}
@@ -857,6 +877,25 @@ export default function EditEventPage() {
               eventSlug={formData.slug || slug}
               onChange={setLocations}
               onFeedback={setFeedback}
+            />
+          )}
+
+          {/* TAB 7: EN TRANSLATION */}
+          {activeTab === "translations" && formData.language === "pt-BR" && (
+            <TranslationsEditor
+              value={enTranslation}
+              onChange={setEnTranslation}
+              baseGeneral={{
+                title: formData.title,
+                subtitle: formData.subtitle,
+                location: formData.location,
+                venue: formData.venue,
+                dateText: formData.dateText,
+                fullDateText: formData.fullDateText,
+              }}
+              baseFormats={formats}
+              baseSchedule={schedule}
+              baseLocations={locations}
             />
           )}
 

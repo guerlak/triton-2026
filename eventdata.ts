@@ -88,6 +88,49 @@ export interface EventData {
   registrationLink: string;
   isEventOn?: boolean;
   isPublished?: boolean;
+  translations?: {
+    en?: {
+      title?: string;
+      subtitle?: string;
+      location?: string;
+      venue?: string;
+      dateText?: string;
+      fullDateText?: string;
+      formats?: {
+        swim?: Partial<Pick<EventFormatDetail, "day" | "date" | "title" | "description" | "details">>;
+        bike?: Partial<Pick<EventFormatDetail, "day" | "date" | "title" | "description" | "details">>;
+        run?: Partial<Pick<EventFormatDetail, "day" | "date" | "title" | "description" | "details">>;
+      };
+      schedule?: {
+        title?: string;
+        subtitle?: string;
+        importantNote?: string;
+        days?: Array<{
+          date?: string;
+          title?: string;
+          subtitle?: string;
+          events?: Array<{
+            title?: string;
+            description?: string;
+            location?: string;
+          }>;
+        }>;
+      };
+      locations?: {
+        description?: string;
+        experience?: {
+          pois?: Array<{ title?: string; desc?: string }>;
+        };
+        logistics?: Array<{ title?: string; detail?: string; sub?: string }>;
+        resort?: {
+          title?: string;
+          description?: string;
+          benefits?: string[];
+          buttonText?: string;
+        };
+      };
+    };
+  };
   registrationStatus?: "Open" | "Closed" | "Hold";
   country: string;
   flag: string;

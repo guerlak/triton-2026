@@ -15,6 +15,7 @@ import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
 import { getServerLanguage } from "@/services/language";
+import { applyEventTranslation } from "@/services/eventTranslations";
 
 export const dynamic = "force-dynamic";
 
@@ -42,23 +43,24 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   const isPtEvent = data.language === "pt-BR";
   const language = isPtEvent ? await getServerLanguage(data.language) : data.language;
+  const localizedData = applyEventTranslation(data, language);
 
   return (
     <>
-      <EventNavBar language={language} registerLink={data.registrationLink} isRegistrationClosed={data.registrationStatus === "Closed" || data.registrationStatus === "Hold"} showLanguageSwitch={isPtEvent} />
+      <EventNavBar language={language} registerLink={localizedData.registrationLink} isRegistrationClosed={localizedData.registrationStatus === "Closed" || localizedData.registrationStatus === "Hold"} showLanguageSwitch={isPtEvent} />
       <main className="text-white bg-black/90">
-        <HeroEvent data={data.hero} />
-        <CountdownSectionEvent data={{ ...data, language }} />
-        <InfoSectionTriton1 eventFormat={data.eventFormat} language={language} />
-        <FormatsSectionTriton1 formats={data.formats} language={language} />
-        {data.extraEvent && <ExtraEvent {...data.extraEvent} />}
-        <ScheduleSection schedule={data.schedule} language={language} />
-        <LocationsSection locations={data.locations} language={language} />
-        {data.afterMovie && <AfterMovie youtubeSrc={data.afterMovie.youtubeSrc} language={language} />}
-        {data.testimonial && <Testimonials testimonials={data.testimonial.testimonials} youtubeSrc={data.testimonial.youtubeSrc} language={language} />}
+        <HeroEvent data={localizedData.hero} />
+        <CountdownSectionEvent data={{ ...localizedData, language }} />
+        <InfoSectionTriton1 eventFormat={localizedData.eventFormat} language={language} />
+        <FormatsSectionTriton1 formats={localizedData.formats} language={language} />
+        {localizedData.extraEvent && <ExtraEvent {...localizedData.extraEvent} />}
+        <ScheduleSection schedule={localizedData.schedule} language={language} />
+        <LocationsSection locations={localizedData.locations} language={language} />
+        {localizedData.afterMovie && <AfterMovie youtubeSrc={localizedData.afterMovie.youtubeSrc} language={language} />}
+        {localizedData.testimonial && <Testimonials testimonials={localizedData.testimonial.testimonials} youtubeSrc={localizedData.testimonial.youtubeSrc} language={language} />}
         <ShopSection language={language} />
         <NewsletterSection language={language} />
-        {data.partners && <PartnersSectionEvent partners={data.partners} />}
+        {localizedData.partners && <PartnersSectionEvent partners={localizedData.partners} />}
       </main>
     </>
   );
