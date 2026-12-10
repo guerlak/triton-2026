@@ -32,7 +32,7 @@ export default async function AthleteArePage({
   ]);
 
   return (
-    <>
+    <main className="min-h-screen bg-black text-white">
       <AthleteNavBar
         liveResultsUrl={data.athleteArea?.liveResultsUrl}
         targetDate={data?.targetDate}
@@ -40,31 +40,25 @@ export default async function AthleteArePage({
         videoBriefingUrl={data?.athleteArea?.videoBriefingUrl}
         rankingClubsUrl={data.athleteArea?.clubRankingAPIUrl}
       />
-      {data?.athleteArea?.raceGuideLink && (
-        <RaceGuide raceGuideLink={data.athleteArea?.raceGuideLink} />
-      )}
+      <RaceGuide raceGuideLink={data.athleteArea?.raceGuideLink} />
 
-      {data?.athleteArea?.topFiveApiUrl && (
-        <section
-          id="top-five"
-          className="py-8 sm:py-12 md:py-20  bg-black relative border-t border-white/5"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <TopFiveAthletes initialAthletes={athletesTop5} />
-          </div>
-        </section>
-      )}
+      <section
+        id="top-five"
+        className="py-8 sm:py-12 md:py-20 bg-black relative border-t border-white/5"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TopFiveAthletes initialAthletes={athletesTop5} />
+        </div>
+      </section>
 
-      {data?.athleteArea?.liveResultsApiUrl && (
-        <section
-          id="results"
-          className="py-8 sm:py-12 md:py-20 bg-black relative border-t border-white/5"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <AthleteResultsClientWrapper initialAthletes={athletes} />
-          </div>
-        </section>
-      )}
+      <section
+        id="results"
+        className="py-8 sm:py-12 md:py-20 bg-black relative border-t border-white/5"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AthleteResultsClientWrapper initialAthletes={athletes} />
+        </div>
+      </section>
 
       {data?.athleteArea?.clubRankingAPIUrl && (
         <section id="club-ranking" className="py-8 sm:py-12 md:py-20 bg-black relative border-t border-white/5">
@@ -74,9 +68,9 @@ export default async function AthleteArePage({
         </section>
       )}
 
-      <StartList slug={slug} />
-
       <EventVideo videoBriefingUrl={data.athleteArea?.videoBriefingUrl} />
-    </>
+
+      <StartList slug={slug} />
+    </main>
   );
 }
