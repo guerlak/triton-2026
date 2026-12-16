@@ -15,7 +15,10 @@ interface ScheduleEditorProps {
   onChange: (next: ScheduleFormState) => void;
 }
 
-export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorProps) {
+export default function ScheduleEditor({
+  schedule,
+  onChange,
+}: ScheduleEditorProps) {
   const addDay = () => {
     const nextIndex = schedule.days.length + 1;
     const newDay: ScheduleDay = {
@@ -29,7 +32,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
   };
 
   const updateDay = (dayIdx: number, patch: Partial<ScheduleDay>) => {
-    const days = schedule.days.map((d, i) => (i === dayIdx ? { ...d, ...patch } : d));
+    const days = schedule.days.map((d, i) =>
+      i === dayIdx ? { ...d, ...patch } : d,
+    );
     onChange({ ...schedule, days });
   };
 
@@ -48,17 +53,23 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
       details: [],
     };
     const days = schedule.days.map((d, i) =>
-      i === dayIdx ? { ...d, events: [...d.events, newEvent] } : d
+      i === dayIdx ? { ...d, events: [...d.events, newEvent] } : d,
     );
     onChange({ ...schedule, days });
   };
 
-  const updateActivity = (dayIdx: number, evIdx: number, patch: Partial<ScheduleEvent>) => {
+  const updateActivity = (
+    dayIdx: number,
+    evIdx: number,
+    patch: Partial<ScheduleEvent>,
+  ) => {
     const days = schedule.days.map((d, i) => {
       if (i !== dayIdx) return d;
       return {
         ...d,
-        events: d.events.map((ev, j) => (j === evIdx ? { ...ev, ...patch } : ev)),
+        events: d.events.map((ev, j) =>
+          j === evIdx ? { ...ev, ...patch } : ev,
+        ),
       };
     });
     onChange({ ...schedule, days });
@@ -82,11 +93,11 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
     dayIdx: number,
     evIdx: number,
     detIdx: number,
-    patch: { label?: string; value?: string }
+    patch: { label?: string; value?: string },
   ) => {
     const ev = schedule.days[dayIdx]?.events[evIdx];
     const details = (ev?.details || []).map((det, k) =>
-      k === detIdx ? { ...det, ...patch } : det
+      k === detIdx ? { ...det, ...patch } : det,
     );
     updateActivity(dayIdx, evIdx, { details });
   };
@@ -124,7 +135,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
             <input
               type="text"
               value={schedule.subtitle}
-              onChange={(e) => onChange({ ...schedule, subtitle: e.target.value })}
+              onChange={(e) =>
+                onChange({ ...schedule, subtitle: e.target.value })
+              }
               placeholder="e.g. Race Week Timeline"
               className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
             />
@@ -138,7 +151,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
           <textarea
             rows={2}
             value={schedule.importantNote}
-            onChange={(e) => onChange({ ...schedule, importantNote: e.target.value })}
+            onChange={(e) =>
+              onChange({ ...schedule, importantNote: e.target.value })
+            }
             placeholder="e.g. Schedule subject to change due to weather conditions."
             className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
           />
@@ -199,7 +214,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                   <input
                     type="text"
                     value={day.date}
-                    onChange={(e) => updateDay(dayIdx, { date: e.target.value })}
+                    onChange={(e) =>
+                      updateDay(dayIdx, { date: e.target.value })
+                    }
                     placeholder="Aug 21"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -207,12 +224,15 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
 
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1">
-                    Day Title <span className="text-zinc-500">(e.g. Friday)</span>
+                    Day Title{" "}
+                    <span className="text-zinc-500">(e.g. Friday)</span>
                   </label>
                   <input
                     type="text"
                     value={day.title}
-                    onChange={(e) => updateDay(dayIdx, { title: e.target.value })}
+                    onChange={(e) =>
+                      updateDay(dayIdx, { title: e.target.value })
+                    }
                     placeholder="Friday"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -220,12 +240,17 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
 
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1">
-                    Day Subtitle <span className="text-zinc-500">(e.g. RACE DAY 1 - THE SWIM)</span>
+                    Day Subtitle{" "}
+                    <span className="text-zinc-500">
+                      (e.g. RACE DAY 1 - THE SWIM)
+                    </span>
                   </label>
                   <input
                     type="text"
                     value={day.subtitle}
-                    onChange={(e) => updateDay(dayIdx, { subtitle: e.target.value })}
+                    onChange={(e) =>
+                      updateDay(dayIdx, { subtitle: e.target.value })
+                    }
                     placeholder="RACE DAY 1 - THE SWIM"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -263,7 +288,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                             type="checkbox"
                             checked={Boolean(ev.isCutoff)}
                             onChange={(e) =>
-                              updateActivity(dayIdx, evIdx, { isCutoff: e.target.checked })
+                              updateActivity(dayIdx, evIdx, {
+                                isCutoff: e.target.checked,
+                              })
                             }
                             className="accent-[#df1f26] rounded"
                           />
@@ -283,13 +310,16 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div>
                         <label className="block text-[11px] text-gray-400 mb-1">
-                          Time <span className="text-zinc-500">(e.g. 15:30)</span>
+                          Time{" "}
+                          <span className="text-zinc-500">(e.g. 15:30)</span>
                         </label>
                         <input
                           type="text"
                           value={ev.time || ""}
                           onChange={(e) =>
-                            updateActivity(dayIdx, evIdx, { time: e.target.value })
+                            updateActivity(dayIdx, evIdx, {
+                              time: e.target.value,
+                            })
                           }
                           placeholder="06:00 – 07:30"
                           className="w-full bg-[#1b1b1b] border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-[#df1f26] transition"
@@ -304,7 +334,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                           type="text"
                           value={ev.title}
                           onChange={(e) =>
-                            updateActivity(dayIdx, evIdx, { title: e.target.value })
+                            updateActivity(dayIdx, evIdx, {
+                              title: e.target.value,
+                            })
                           }
                           placeholder="Swim Start"
                           className="w-full bg-[#1b1b1b] border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-[#df1f26] transition"
@@ -319,7 +351,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                           type="text"
                           value={ev.location || ""}
                           onChange={(e) =>
-                            updateActivity(dayIdx, evIdx, { location: e.target.value })
+                            updateActivity(dayIdx, evIdx, {
+                              location: e.target.value,
+                            })
                           }
                           placeholder="Transition Zone"
                           className="w-full bg-[#1b1b1b] border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-[#df1f26] transition"
@@ -335,7 +369,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                         type="text"
                         value={ev.description || ""}
                         onChange={(e) =>
-                          updateActivity(dayIdx, evIdx, { description: e.target.value })
+                          updateActivity(dayIdx, evIdx, {
+                            description: e.target.value,
+                          })
                         }
                         placeholder="Optional details about this activity..."
                         className="w-full bg-[#1b1b1b] border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-[#df1f26] transition"
@@ -363,7 +399,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                             type="text"
                             value={det.label}
                             onChange={(e) =>
-                              updateDetail(dayIdx, evIdx, detIdx, { label: e.target.value })
+                              updateDetail(dayIdx, evIdx, detIdx, {
+                                label: e.target.value,
+                              })
                             }
                             placeholder="Label (e.g. Sprint)"
                             className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-lg px-2.5 py-1 text-white text-xs focus:outline-none focus:border-[#df1f26]"
@@ -372,7 +410,9 @@ export default function ScheduleEditor({ schedule, onChange }: ScheduleEditorPro
                             type="text"
                             value={det.value}
                             onChange={(e) =>
-                              updateDetail(dayIdx, evIdx, detIdx, { value: e.target.value })
+                              updateDetail(dayIdx, evIdx, detIdx, {
+                                value: e.target.value,
+                              })
                             }
                             placeholder="Value (e.g. 07:00)"
                             className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-lg px-2.5 py-1 text-white text-xs focus:outline-none focus:border-[#df1f26]"

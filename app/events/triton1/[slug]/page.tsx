@@ -19,7 +19,11 @@ import { applyEventTranslation } from "@/services/eventTranslations";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const data = await getEventData(slug);
 
@@ -32,8 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const data = await getEventData(slug);
 
@@ -42,25 +49,62 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   }
 
   const isPtEvent = data.language === "pt-BR";
-  const language = isPtEvent ? await getServerLanguage(data.language) : data.language;
+  const language = isPtEvent
+    ? await getServerLanguage(data.language)
+    : data.language;
   const localizedData = applyEventTranslation(data, language);
 
   return (
     <>
-      <EventNavBar language={language} registerLink={localizedData.registrationLink} isRegistrationClosed={localizedData.registrationStatus === "Closed" || localizedData.registrationStatus === "Hold"} showLanguageSwitch={isPtEvent} />
+      <EventNavBar
+        language={language}
+        registerLink={localizedData.registrationLink}
+        isRegistrationClosed={
+          localizedData.registrationStatus === "Closed" ||
+          localizedData.registrationStatus === "Hold"
+        }
+        showLanguageSwitch={isPtEvent}
+      />
       <main className="text-white bg-black/90">
         <HeroEvent data={localizedData.hero} />
         <CountdownSectionEvent data={{ ...localizedData, language }} />
-        <InfoSectionTriton1 eventFormat={localizedData.eventFormat} language={language} />
-        <FormatsSectionTriton1 formats={localizedData.formats} language={language} />
-        {localizedData.extraEvent && <ExtraEvent {...localizedData.extraEvent} />}
-        <ScheduleSection schedule={localizedData.schedule} language={language} />
-        <LocationsSection locations={localizedData.locations} language={language} />
-        {localizedData.afterMovie && <AfterMovie youtubeSrc={localizedData.afterMovie.youtubeSrc} language={language} />}
-        {localizedData.testimonial && <Testimonials testimonials={localizedData.testimonial.testimonials} youtubeSrc={localizedData.testimonial.youtubeSrc} language={language} />}
+        <InfoSectionTriton1
+          eventFormat={localizedData.eventFormat}
+          language={language}
+        />
+        <FormatsSectionTriton1
+          formats={localizedData.formats}
+          language={language}
+        />
+        {localizedData.extraEvent && (
+          <ExtraEvent {...localizedData.extraEvent} />
+        )}
+        <ScheduleSection
+          schedule={localizedData.schedule}
+          language={language}
+        />
+        <LocationsSection
+          locations={localizedData.locations}
+          language={language}
+        />
+        {localizedData.afterMovie && (
+          <AfterMovie
+            youtubeSrc={localizedData.afterMovie.youtubeSrc}
+            language={language}
+          />
+        )}
+        {localizedData.testimonial && (
+          <Testimonials
+            testimonials={localizedData.testimonial.testimonials}
+            youtubeSrc={localizedData.testimonial.youtubeSrc}
+            language={language}
+          />
+        )}
         <ShopSection language={language} />
         <NewsletterSection language={language} />
-        {localizedData.partners && <PartnersSectionEvent partners={localizedData.partners} />}
+        {localizedData.partners && (
+          <PartnersSectionEvent partners={localizedData.partners} />
+        )}
       </main>
     </>
   );

@@ -28,6 +28,7 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
                 <Image
                   src={data.image}
                   alt={data.title}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               )}
@@ -38,6 +39,7 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
                     height="100%"
                     src={data.video}
                     title={data.title}
+                    loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     className="w-full h-full object-cover transition-transform duration-700"
@@ -58,8 +60,12 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
                   <Calendar className="text-triton-red" size={20} />
                 </div>
                 <div>
-                  <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Data</p>
-                  <p className="text-sm font-black uppercase text-white">{data.date}</p>
+                  <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest">
+                    Data
+                  </p>
+                  <p className="text-sm font-black uppercase text-white">
+                    {data.date}
+                  </p>
                 </div>
               </div>
               <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center gap-4">
@@ -67,8 +73,12 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
                   <Clock className="text-triton-red" size={20} />
                 </div>
                 <div>
-                  <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Horário de Largada</p>
-                  <p className="text-sm font-black uppercase text-white">{data.startTime}</p>
+                  <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest">
+                    Horário de Largada
+                  </p>
+                  <p className="text-sm font-black uppercase text-white">
+                    {data.startTime}
+                  </p>
                 </div>
               </div>
             </div>
@@ -76,7 +86,9 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
             <div className="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-6">
               <div className="flex items-center gap-2 mb-2">
                 <Trophy className="text-triton-red" size={18} />
-                <span className="text-xs font-black uppercase tracking-widest text-gray-300">Distâncias Disponíveis</span>
+                <span className="text-xs font-black uppercase tracking-widest text-gray-300">
+                  Distâncias Disponíveis
+                </span>
               </div>
 
               {/* Distance Visualization Graph */}
@@ -84,8 +96,12 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
                 {data.distances.map((d, i) => (
                   <div key={i} className="space-y-2">
                     <div className="flex justify-between items-end">
-                      <span className="text-[10px] font-bold text-gray-500 uppercase italic tracking-tighter">{d.label}</span>
-                      <span className="text-lg font-black text-white italic">{d.val}</span>
+                      <span className="text-[10px] font-bold text-gray-500 uppercase italic tracking-tighter">
+                        {d.label}
+                      </span>
+                      <span className="text-lg font-black text-white italic">
+                        {d.val}
+                      </span>
                     </div>
                     <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                       <motion.div
@@ -112,7 +128,10 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
               </div>
               <div className="space-y-4">
                 {data.description.split("\n\n").map((para, idx) => (
-                  <p key={idx} className="text-gray-400 text-base leading-relaxed">
+                  <p
+                    key={idx}
+                    className="text-gray-400 text-base leading-relaxed"
+                  >
                     {para}
                   </p>
                 ))}
@@ -133,6 +152,7 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
             src={`https://www.strava.com/routes/${data.stravaId}/embed?style=standard&terrain=3d`}
             width="100%"
             height="400"
+            loading="lazy"
             frameBorder="0"
             allowTransparency={true}
             scrolling="no"
@@ -142,7 +162,9 @@ const EventTabContent: React.FC<EventTabContentProps> = ({
           <div className="absolute inset-0 bg-black/10 pointer-events-none group-hover:bg-transparent transition-colors duration-300" />
           <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-2">
             <MapPin size={12} className="text-triton-red" />
-            <span className="text-[10px] font-bold uppercase text-white tracking-widest italic">Course Map</span>
+            <span className="text-[10px] font-bold uppercase text-white tracking-widest italic">
+              Course Map
+            </span>
           </div>
         </div>
       </div>

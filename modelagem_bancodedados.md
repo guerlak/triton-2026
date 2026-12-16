@@ -7,13 +7,16 @@ Este documento apresenta a análise profunda do projeto frontend e a arquitetura
 ## 1. Análise do Projeto Frontend e Diagnóstico
 
 ### 1.1 Contexto e Desafios Atuais
+
 Atualmente, o frontend consome os dados do arquivo [`eventdata.ts`](file:///Users/guerlak/Workspace/projetos/triton-web/frontend/eventdata.ts), no qual cada evento é um objeto aninhado de grande porte (`EventData`). Esse formato acopla o código a dados estáticos, dificultando:
+
 1. **Atualizações em tempo real:** Qualquer mudança de horário ou corte exige novo build e deploy.
 2. **Duplicação de dados:** Parceiros, hotéis e depoimentos repetem-se entre etapas.
 3. **Internacionalização e expansão:** Dificuldade em gerenciar múltiplos idiomas (`pt-BR`, `en`, `es`, `zh`).
 4. **Relatórios e consultas cruzadas:** Impossibilidade de filtrar facilmente eventos por ano, país, formato ou status no banco de dados.
 
 ### 1.2 Padrões de Uso no Frontend
+
 - **Rotas de Detalhes de Evento:** `/events/triton1/[slug]`, `/events/triton3/[slug]` e `/world-finals/[slug]`. Todas buscam o evento pelo campo único **`slug`**.
 - **Páginas de Listagem e Calendário:** Filtram eventos por `year`, `status` ("Confirmed", "Planned", "Completed") e `eventFormat` ("triton1", "triton3").
 - **Área de Atletas / Live:** Consomem `isEventOn`, `targetDate` e URLs de APIs externas (`startListApiUrl`, `liveResultsUrl`, `topFiveApiUrl`).
@@ -21,7 +24,7 @@ Atualmente, o frontend consome os dados do arquivo [`eventdata.ts`](file:///User
   - **Hero:** Imagens de capa e logotipo.
   - **Info & Scoring:** Textos introdutórios e sistema de pontuação.
   - **Formats (Natação, Ciclismo, Corrida):** Dias, horários, descrições, distâncias (Sprint, Middle, Long), rotas Strava e detalhes técnicos.
-  - **Schedule:** Agenda dividida por dias (Sexta, Sábado, Domingo), horários, locais e tempos de corte (*cutoffs*).
+  - **Schedule:** Agenda dividida por dias (Sexta, Sábado, Domingo), horários, locais e tempos de corte (_cutoffs_).
   - **Locations & Logistics:** Guia turístico (POIs), pontos logísticos (aeroportos/acessos) e hotel oficial (benefícios e links).
   - **Testimonials & AfterMovie:** Vídeos do YouTube e relatos de atletas.
   - **Partners:** Patrocinadores e apoiadores institucionais.
@@ -37,20 +40,20 @@ erDiagram
     EVENTS ||--o{ SCHEDULE_DAYS : "possui dias"
     SCHEDULE_DAYS ||--o{ SCHEDULE_EVENTS : "possui atividades"
     SCHEDULE_EVENTS ||--o{ SCHEDULE_EVENT_CUTOFFS : "tem tempos de corte"
-    
+
     EVENT_DISCIPLINES ||--o{ DISCIPLINE_DISTANCES : "define distancias"
     EVENT_DISCIPLINES ||--o{ DISCIPLINE_DETAILS : "regras e instrucoes"
-    
+
     EVENTS ||--o{ EVENT_DISTANCE_TABLE : "tabela comparativa"
     EVENTS ||--o{ EVENT_POIS : "pontos turisticos"
     EVENTS ||--o{ EVENT_LOGISTICS : "itens de transporte"
-    
+
     EVENTS ||--o| EVENT_RESORTS : "possui hotel oficial"
     EVENT_RESORTS ||--o{ RESORT_BENEFITS : "possui beneficios"
-    
+
     EVENTS ||--o{ EVENT_PARTNERS : "relaciona"
     PARTNERS ||--o{ EVENT_PARTNERS : "participa em"
-    
+
     EVENTS ||--o{ EVENT_TESTIMONIALS : "exibe"
     TESTIMONIALS ||--o{ EVENT_TESTIMONIALS : "aparece em"
 
@@ -246,6 +249,7 @@ erDiagram
 ## 3. Detalhamento e Justificativa de Cada Entidade
 
 ### 3.1 `events` (Tabela Central)
+
 - **Papel:** Representa cada etapa do TRITON.
 - **Campos Chave:**
   - `slug`: Identificador único para a URL (ex: `salvador-2026`, `rio-2026`, `shijiazhuang-2027`).
@@ -255,31 +259,37 @@ erDiagram
   - `schedule_important_note`: Aviso legal de alteração de horários.
 
 ### 3.2 Modalidades e Percursos (`event_disciplines`, `discipline_distances`, `discipline_details`)
+
 No TypeScript atual, `formats.swim`, `formats.bike` e `formats.run` têm a mesma assinatura:
+
 - Ao normalizar em `event_disciplines` com `discipline_type` (`swim`, `bike`, `run`), eliminamos redundância e permitimos adicionar futuros formatos sem alterar o schema do banco.
 - `discipline_distances` armazena as distâncias específicas (Sprint, Middle, Long) e mapeia os `strava_segment_id` específicos de cada distância (como visto no percurso de Ciclismo e Corrida em Salvador/Rio).
 - `discipline_details` armazena os tópicos regulamentares (ex.: regras de vácuo, pontos de hidratação).
 
 ### 3.3 Tabela Comparativa de Distâncias (`event_distance_table`)
+
 - Mapeia o comparativo exibido na tabela de formato (ex.: SPRINT = 500m Natação / 20km Bike / 5km Corrida).
 
 ### 3.4 Agenda e Tempos de Corte (`schedule_days`, `schedule_events`, `schedule_event_cutoffs`)
+
 - **Hierarquia 1:N:** `events` ➔ `schedule_days` (ex.: Friday) ➔ `schedule_events` (ex.: Entrega de Kits, Largada, Cutoff).
 - Quando `is_cutoff = true`, os detalhes de tempo por distância (Sprint: 40 min, Middle: 80 min, Long: 120 min) ficam na tabela-filha `schedule_event_cutoffs`, garantindo atomicidade relacional.
 
 ### 3.5 Turismo, Logística e Hotelaria (`event_pois`, `event_logistics`, `event_resorts`, `resort_benefits`)
+
 - `event_pois`: Ícones Lucide (`Compass`, `Anchor`, `Utensils`, `Palmtree`) e descrição para o componente `LocationsSection`.
 - `event_logistics`: Aeroportos, rodovias e tempos estimados de traslado com gradientes visuais.
 - `event_resorts` e `resort_benefits`: O hotel oficial da prova e sua lista dinâmica de vantagens para atletas.
 
 ### 3.6 Parceiros e Depoimentos (`partners`, `event_partners`, `testimonials`, `event_testimonials`)
-- **Relação N:N (Muitos-para-Muitos):** Patrocinadores como *Prouder* ou *Dobro* apoiam múltiplas etapas. Ter uma tabela `partners` desacoplada permite alterar um logotipo em um único lugar e refletir em todos os eventos. O mesmo vale para atletas ilustres em `testimonials`.
+
+- **Relação N:N (Muitos-para-Muitos):** Patrocinadores como _Prouder_ ou _Dobro_ apoiam múltiplas etapas. Ter uma tabela `partners` desacoplada permite alterar um logotipo em um único lugar e refletir em todos os eventos. O mesmo vale para atletas ilustres em `testimonials`.
 
 ---
 
 ## 4. Script DDL Completo em SQL (PostgreSQL)
 
-> *Nota de compatibilidade:* Para MySQL 8+, basta substituir `UUID` por `CHAR(36)` ou `VARCHAR(36)`, e `TIMESTAMPTZ` por `DATETIME`.
+> _Nota de compatibilidade:_ Para MySQL 8+, basta substituir `UUID` por `CHAR(36)` ou `VARCHAR(36)`, e `TIMESTAMPTZ` por `DATETIME`.
 
 ```sql
 -- Habilita extensão para geração de UUID no PostgreSQL
@@ -305,36 +315,36 @@ CREATE TABLE events (
     date_text VARCHAR(100) NOT NULL,
     full_date_text VARCHAR(150),
     target_date TIMESTAMPTZ NOT NULL,
-    
+
     -- Inscrições & Status
     registration_link TEXT,
     is_event_on BOOLEAN NOT NULL DEFAULT FALSE,
     is_registration_closed BOOLEAN NOT NULL DEFAULT FALSE,
     registration_status VARCHAR(20) DEFAULT 'Open' CHECK (registration_status IN ('Open', 'Closed', 'Hold')),
-    
+
     -- Mídia Hero
     hero_background_url TEXT NOT NULL,
     hero_logo_url TEXT NOT NULL,
-    
+
     -- Seção Informativa & Scoring
     info_title VARCHAR(200),
     info_subtitle VARCHAR(200),
     info_description TEXT,
     scoring_title VARCHAR(200),
     scoring_description TEXT,
-    
+
     -- Seção de Localização & Mídia
     locations_description TEXT,
     experience_image_url TEXT,
-    
+
     -- Schedule & Avisos
     schedule_title VARCHAR(100) DEFAULT 'AGENDA',
     schedule_subtitle VARCHAR(150) DEFAULT 'Planning your journey',
     schedule_important_note TEXT,
-    
+
     -- Formats Config
     disable_mix_match BOOLEAN NOT NULL DEFAULT FALSE,
-    
+
     -- Área do Atleta e APIs Externas (Active / RaceResult)
     live_results_url TEXT,
     race_guide_link TEXT,
@@ -343,11 +353,11 @@ CREATE TABLE events (
     video_briefing_url TEXT,
     live_results_api_url TEXT,
     top_five_api_url TEXT,
-    
+
     -- Mídia de Encerramento (Aftermovie e Depoimentos)
     aftermovie_youtube_url TEXT,
     testimonial_youtube_url TEXT,
-    
+
     -- Extra Event (Ex: Triton Kids & Family)
     extra_badge VARCHAR(100),
     extra_title VARCHAR(200),
@@ -357,7 +367,7 @@ CREATE TABLE events (
     extra_image_alt VARCHAR(150),
     extra_cta_text VARCHAR(100),
     extra_cta_link TEXT,
-    
+
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -567,8 +577,9 @@ Para manter compatibilidade absoluta com o código TypeScript do frontend (`getE
 `GET /api/v1/events/:slug`
 
 ### Exemplo de Query com Agregação JSON no PostgreSQL:
+
 ```sql
-SELECT 
+SELECT
     e.id,
     e.slug,
     e.language,
@@ -589,13 +600,13 @@ SELECT
     e.is_event_on AS "isEventOn",
     e.is_registration_closed AS "isRegistrationClosed",
     e.registration_status AS "registrationStatus",
-    
+
     -- Hero
     json_build_object(
         'backgroundImage', e.hero_background_url,
         'logoImage', e.hero_logo_url
     ) AS hero,
-    
+
     -- Info & Scoring
     json_build_object(
         'title', e.info_title,
@@ -606,7 +617,7 @@ SELECT
         'title', e.scoring_title,
         'description', e.scoring_description
     ) AS scoring,
-    
+
     -- Athlete Area
     json_build_object(
         'liveResultsUrl', e.live_results_url,
@@ -617,7 +628,7 @@ SELECT
         'liveResultsApiUrl', e.live_results_api_url,
         'topFiveApiUrl', e.top_five_api_url
     ) AS "athleteArea",
-    
+
     -- Schedule Days & Events
     json_build_object(
         'title', e.schedule_title,
@@ -723,10 +734,12 @@ WHERE e.slug = 'salvador-2026';
 No projeto atual, cada chave possui um idioma primário (`language: 'pt-BR' | 'en'`). Para o backend, há duas estratégias recomendadas:
 
 ### Opção A: Coluna de Idioma no Evento (Mais simples e compatível com a estrutura atual)
+
 - A tabela `events` armazena o idioma em que a etapa foi cadastrada (`language`).
 - Se uma etapa tiver versões separadas em PT e EN (ex.: `salvador-2026-pt` e `salvador-2026-en`), elas compartilham um `group_id` ou código base.
 
 ### Opção B: Tabela de Traduções Normalizada (Recomendada para expansão global)
+
 - Cria-se tabelas filhas `event_translations`, `discipline_translations`, etc., com chave composta `(event_id, locale)`.
 - Permite que a etapa de Salvador tenha títulos, descrições e avisos em Português, Inglês e Mandarim sem duplicar registros técnicos de distâncias e Strava.
 
@@ -735,19 +748,23 @@ No projeto atual, cada chave possui um idioma primário (`language: 'pt-BR' | 'e
 ## 7. Recomendações de Stack e Migração
 
 1. **ORM Recomendado:** **Prisma** ou **Drizzle ORM** com TypeScript.
-   - O schema relacional acima mapeia diretamente para os modelos do Prisma Schema ou tabelas Drizzle com total *type-safety*.
+   - O schema relacional acima mapeia diretamente para os modelos do Prisma Schema ou tabelas Drizzle com total _type-safety_.
 2. **Script de Seed Automático:**
    - Criar um script `seed.ts` no backend que importe o `EVENT_DATA_MAP` de `eventdata.ts` e execute `INSERT`s populando o banco de dados com 100% dos dados atuais sem perda de informação.
 3. **Substituição Transparente no Frontend:**
    - Atualizar [`services/EventService.ts`](file:///Users/guerlak/Workspace/projetos/triton-web/frontend/services/EventService.ts):
      ```typescript
-     export const getEventData = cache(async (slug: string): Promise<EventData | null> => {
-       const res = await fetch(`${process.env.BACKEND_API_URL}/api/v1/events/${slug}`, {
-         next: { revalidate: 60 }
-       });
-       if (!res.ok) return null;
-       return res.json();
-     });
+     export const getEventData = cache(
+       async (slug: string): Promise<EventData | null> => {
+         const res = await fetch(
+           `${process.env.BACKEND_API_URL}/api/v1/events/${slug}`,
+           {
+             next: { revalidate: 60 },
+           },
+         );
+         if (!res.ok) return null;
+         return res.json();
+       },
+     );
      ```
    - Nenhuma linha dos componentes visuais (`ScheduleSection`, `FormatsSection`, `LocationsSection`, etc.) precisará ser alterada!
-

@@ -9,7 +9,8 @@ interface CarouselProps {
 }
 
 const Carousel: React.FC<CarouselProps> = ({ children, current, onChange }) => {
-  const prev = () => onChange((current - 1 + children.length) % children.length);
+  const prev = () =>
+    onChange((current - 1 + children.length) % children.length);
   const next = () => onChange((current + 1) % children.length);
 
   return (

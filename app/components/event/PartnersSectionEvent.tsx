@@ -1,6 +1,4 @@
-
 import Image from "next/image";
-
 
 import { StaticImageData } from "next/image";
 
@@ -23,15 +21,24 @@ const PartnersSectionEvent = ({ partners = [] }: { partners?: Partner[] }) => {
         </h2>
         <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 md:gap-16">
           {partners.map((partner: any) => (
-            <div className="group flex items-center gap-3 text-gray-500
+            <div
+              className="group flex items-center gap-3 text-gray-500
            hover:text-white transition-all duration-500 opacity-50 hover:opacity-100 
-           grayscale hover:grayscale-0" key={partner.name} >
-              <Image src={partner.logo} alt={partner.name} width={240} height={100} className="h-8 sm:h-11 md:h-14 w-auto object-contain" />
+           grayscale hover:grayscale-0"
+              key={partner.name}
+            >
+              <Image
+                src={partner.logo}
+                alt={partner.name}
+                width={240}
+                height={100}
+                className="h-8 sm:h-11 md:h-14 w-auto object-contain"
+              />
             </div>
           ))}
         </div>
       </div>
-    </section >
+    </section>
   );
 };
 

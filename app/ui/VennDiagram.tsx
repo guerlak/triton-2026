@@ -56,9 +56,10 @@ const VennDiagram = () => {
       >
         <div className="relative w-15 h-15 ">
           <Image
-            src="/images/triton-ws-logo-01.png" // Using the triton icon from public/images
+            src="/images/triton-ws-logo-01.png"
             alt="Triton"
             fill
+            sizes="60px"
             className="object-contain filter contrast-125 saturate-125"
           />
         </div>

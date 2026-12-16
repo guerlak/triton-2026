@@ -33,9 +33,7 @@ export default function LanguageSwitch({
         type="button"
         onClick={() => handleChange("en")}
         className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
-          !isPt
-            ? "bg-white/15 text-white"
-            : "text-gray-500 hover:text-gray-200"
+          !isPt ? "bg-white/15 text-white" : "text-gray-500 hover:text-gray-200"
         }`}
       >
         EN
@@ -45,9 +43,7 @@ export default function LanguageSwitch({
         type="button"
         onClick={() => handleChange("pt-BR")}
         className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
-          isPt
-            ? "bg-white/15 text-white"
-            : "text-gray-500 hover:text-gray-200"
+          isPt ? "bg-white/15 text-white" : "text-gray-500 hover:text-gray-200"
         }`}
       >
         PT

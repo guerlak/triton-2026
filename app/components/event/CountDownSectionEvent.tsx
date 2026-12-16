@@ -20,30 +20,43 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
   const isCompleted = data.status?.toLowerCase() === "completed";
 
   useEffect(() => {
+    if (isCompleted) return;
     const target = new Date(data.targetDate).getTime();
+    let timer: ReturnType<typeof setInterval> | null = null;
+
     const calculateTime = () => {
-      const now = new Date().getTime();
+      const now = Date.now();
       const distance = target - now;
 
       if (distance <= 0) {
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
         setIsEventStarted(true);
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
         return;
       }
 
       setIsEventStarted(false);
       setTimeLeft({
         days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        hours: Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        ),
         minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
         seconds: Math.floor((distance % (1000 * 60)) / 1000),
       });
     };
 
     calculateTime();
-    const timer = setInterval(calculateTime, 1000);
-    return () => clearInterval(timer);
-  }, [data.targetDate]);
+    if (target > Date.now()) {
+      timer = setInterval(calculateTime, 1000);
+    }
+    return () => {
+      if (timer) clearInterval(timer);
+    };
+  }, [data.targetDate, isCompleted]);
 
   const liveResultsUrl = data.athleteArea?.liveResultsUrl;
   const registrationStatus = data.registrationStatus ?? "Open";
@@ -66,7 +79,6 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
         </span>
       </div>
 
-
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="relative">
           {/* Navigation Arrows */}
@@ -81,18 +93,20 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
             {/* Text Content */}
             <div className="w-full lg:flex-1 text-center lg:text-left">
               <div className="mb-4 text-center lg:text-left">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl text-triton-red font-bold">{data.title}</h2>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl text-triton-red font-bold">
+                  {data.title}
+                </h2>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4
-                text-gray-400 font-bold uppercase tracking-widest text-sm md:text-base">
+              <div
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4
+                text-gray-400 font-bold uppercase tracking-widest text-sm md:text-base"
+              >
                 <div className="flex items-center gap-2">
                   <MapPin size={18} className="text-triton-red" />
                   {data.location}
                 </div>
                 <span className="hidden sm:block opacity-30">|</span>
-                <div className="text-white">
-                  {data.fullDateText}
-                </div>
+                <div className="text-white">{data.fullDateText}</div>
               </div>
 
               <div className="mt-8 sm:mt-10 flex flex-wrap gap-4 justify-center lg:justify-start">
@@ -103,16 +117,30 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
                     rel="noopener noreferrer"
                     className="bg-triton-red hover:bg-white text-white hover:text-black font-black py-2 px-4 md:px-10 rounded-none flex items-center gap-3 uppercase tracking-widest transition-all duration-300"
                   >
-                    <span>{data.language === "pt-BR" ? "Resultados" : isCompleted ? "Results" : "Live Results"}</span>
+                    <span>
+                      {data.language === "pt-BR"
+                        ? "Resultados"
+                        : isCompleted
+                          ? "Results"
+                          : "Live Results"}
+                    </span>
                     <ArrowRight size={18} />
                   </a>
                 ) : registrationStatus === "Closed" ? (
                   <span className="bg-neutral-800 text-gray-500 font-black py-2 px-4 md:px-10 rounded-none flex items-center gap-3 uppercase tracking-widest cursor-not-allowed opacity-60 border border-white/10 select-none">
-                    <span>{data.language === "pt-BR" ? "Inscrições Encerradas" : "Registration Closed"}</span>
+                    <span>
+                      {data.language === "pt-BR"
+                        ? "Inscrições Encerradas"
+                        : "Registration Closed"}
+                    </span>
                   </span>
                 ) : registrationStatus === "Hold" ? (
                   <span className="bg-neutral-800 text-gray-500 font-black py-2 px-4 md:px-10 rounded-none flex items-center gap-3 uppercase tracking-widest cursor-not-allowed opacity-60 border border-white/10 select-none">
-                    <span>{data.language === "pt-BR" ? "Inscrições em Breve" : "Coming Soon"}</span>
+                    <span>
+                      {data.language === "pt-BR"
+                        ? "Inscrições em Breve"
+                        : "Coming Soon"}
+                    </span>
                   </span>
                 ) : (
                   <a
@@ -121,7 +149,9 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
                     rel="noopener noreferrer"
                     className="bg-triton-red hover:bg-white text-white hover:text-black font-black py-2 px-4 md:px-10 rounded-none flex items-center gap-3 uppercase tracking-widest transition-all duration-300"
                   >
-                    <span>{data.language === "pt-BR" ? "Inscreva-se" : "Register"}</span>
+                    <span>
+                      {data.language === "pt-BR" ? "Inscreva-se" : "Register"}
+                    </span>
                     <ArrowRight size={18} />
                   </a>
                 )}
@@ -155,22 +185,30 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
                   {isCompleted ? (
                     data.language === "pt-BR" ? (
                       <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase leading-tight tracking-tight text-white mb-2">
-                        PARABÉNS <span className="text-triton-red italic">ATLETAS</span>
+                        PARABÉNS{" "}
+                        <span className="text-triton-red italic">ATLETAS</span>
                       </h3>
                     ) : (
                       <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase leading-tight tracking-tight text-white mb-2">
-                        CONGRATULATIONS <span className="text-triton-red italic">ATHLETES</span>
+                        CONGRATULATIONS{" "}
+                        <span className="text-triton-red italic">ATHLETES</span>
                       </h3>
                     )
                   ) : data.language === "pt-BR" ? (
                     <h3 className="text-base sm:text-lg md:text-xl font-bold uppercase leading-relaxed tracking-normal text-white mb-2 max-w-md sm:max-w-lg">
-                      Dê o seu melhor, mantenha o foco e nos vemos na linha de chegada.{" "}
-                      <span className="text-triton-red italic font-black block mt-2 text-base sm:text-xl">Boa sorte a todos os atletas!</span>
+                      Dê o seu melhor, mantenha o foco e nos vemos na linha de
+                      chegada.{" "}
+                      <span className="text-triton-red italic font-black block mt-2 text-base sm:text-xl">
+                        Boa sorte a todos os atletas!
+                      </span>
                     </h3>
                   ) : (
                     <h3 className="text-base sm:text-lg md:text-xl font-bold uppercase leading-relaxed tracking-normal text-white mb-2 max-w-md sm:max-w-lg">
-                      Give it your all, stay strong, and see you at the finish line.{" "}
-                      <span className="text-triton-red italic font-black block mt-2 text-base sm:text-xl">Good luck to all athletes! </span>
+                      Give it your all, stay strong, and see you at the finish
+                      line.{" "}
+                      <span className="text-triton-red italic font-black block mt-2 text-base sm:text-xl">
+                        Good luck to all athletes!{" "}
+                      </span>
                     </h3>
                   )}
                 </div>
@@ -193,4 +231,3 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ data }) => {
 };
 
 export default CountdownSection;
-

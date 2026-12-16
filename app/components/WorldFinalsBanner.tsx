@@ -59,8 +59,10 @@ export default function WorldFinalsBanner() {
                   </span>
                 </h2>
                 <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans">
-                  The crowning moment of the season. The world&apos;s top triathletes converge to contest world titles,
-                  earn <strong className="text-white">3× ranking points</strong>, and battle for the ultimate glory.
+                  The crowning moment of the season. The world&apos;s top
+                  triathletes converge to contest world titles, earn{" "}
+                  <strong className="text-white">3× ranking points</strong>, and
+                  battle for the ultimate glory.
                 </p>
               </div>
 
@@ -69,24 +71,36 @@ export default function WorldFinalsBanner() {
                 <div className="flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
                   <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-triton-red shrink-0" />
                   <div>
-                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400">Points</div>
-                    <div className="text-xs sm:text-sm font-black text-white uppercase">3× Multiplier</div>
+                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400">
+                      Points
+                    </div>
+                    <div className="text-xs sm:text-sm font-black text-white uppercase">
+                      3× Multiplier
+                    </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
                   <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 shrink-0" />
                   <div>
-                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400">Crown</div>
-                    <div className="text-xs sm:text-sm font-black text-white uppercase">World Champions</div>
+                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400">
+                      Crown
+                    </div>
+                    <div className="text-xs sm:text-sm font-black text-white uppercase">
+                      World Champions
+                    </div>
                   </div>
                 </div>
 
                 <div className="col-span-2 sm:col-span-1 flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
                   <Award className="w-4 h-4 sm:w-5 sm:h-5 text-triton-red shrink-0" />
                   <div>
-                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400">Divisions</div>
-                    <div className="text-xs sm:text-sm font-black text-white uppercase">Solo, Relays & Corporate</div>
+                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400">
+                      Divisions
+                    </div>
+                    <div className="text-xs sm:text-sm font-black text-white uppercase">
+                      Solo, Relays & Corporate
+                    </div>
                   </div>
                 </div>
               </div>

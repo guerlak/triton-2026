@@ -6,20 +6,15 @@ import NavButton from "../ui/NavButton";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Radio, Compass } from "lucide-react";
-import { EVENT_DATA_MAP, EventData } from "@/eventdata";
 import { getHomeDict } from "@/dictionaries";
 
 interface NavbarProps {
-  events?: EventData[];
+  isLiveEventOn?: boolean;
   language?: string;
 }
 
-const Navbar = ({ events, language = "en" }: NavbarProps) => {
+const Navbar = ({ isLiveEventOn = false, language = "en" }: NavbarProps) => {
   const t = getHomeDict(language).navbar;
-  const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
-  const isLiveEventOn = sourceEvents.some(
-    (event) => Boolean(event.isEventOn)
-  );
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -27,11 +22,11 @@ const Navbar = ({ events, language = "en" }: NavbarProps) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 0);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const toggleMenu = () => setIsOpen((prev) => !prev);
 
   const navLinks = [
     { name: t.about, href: "#formats" },
@@ -42,8 +37,11 @@ const Navbar = ({ events, language = "en" }: NavbarProps) => {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled || isOpen ? "bg-black/95 backdrop-blur-md" : "bg-transparent md:bg-black/80"
-        } border-b border-white/10`}
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled || isOpen
+          ? "bg-black/95 backdrop-blur-md"
+          : "bg-transparent md:bg-black/80"
+      } border-b border-white/10`}
     >
       <div className="flex justify-between items-center mx-auto px-4 sm:px-6 lg:px-30 h-20 max-w-[1600px]">
         {/* Logo */}
@@ -117,7 +115,12 @@ const Navbar = ({ events, language = "en" }: NavbarProps) => {
                 stroke="currentColor"
                 aria-hidden="true"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2.5"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
             ) : (
               <svg
@@ -128,7 +131,12 @@ const Navbar = ({ events, language = "en" }: NavbarProps) => {
                 stroke="currentColor"
                 aria-hidden="true"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2.5"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             )}
           </button>
@@ -137,8 +145,11 @@ const Navbar = ({ events, language = "en" }: NavbarProps) => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`md:hidden fixed inset-x-0 top-20 bg-neutral-950/95 backdrop-blur-2xl border-b border-white/10 transition-all duration-500 ease-in-out overflow-y-auto ${isOpen ? "h-[calc(100vh-80px)] opacity-100 translate-y-0" : "h-0 opacity-0 -translate-y-10 pointer-events-none"
-          }`}
+        className={`md:hidden fixed inset-x-0 top-20 bg-neutral-950/95 backdrop-blur-2xl border-b border-white/10 transition-all duration-500 ease-in-out overflow-y-auto ${
+          isOpen
+            ? "h-[calc(100vh-80px)] opacity-100 translate-y-0"
+            : "h-0 opacity-0 -translate-y-10 pointer-events-none"
+        }`}
       >
         <div className="px-6 py-10 flex flex-col items-center gap-6 min-h-full">
           {navLinks.map((link) => (
@@ -181,5 +192,3 @@ const Navbar = ({ events, language = "en" }: NavbarProps) => {
 };
 
 export default Navbar;
-
-

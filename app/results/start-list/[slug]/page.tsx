@@ -16,8 +16,12 @@ export default async function StartListPage({
   if (!event) {
     return (
       <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center">
-        <h1 className="text-2xl font-black uppercase text-triton-red mb-4">Event Not Found</h1>
-        <Link href="/results" className="text-sm underline">Back to Results</Link>
+        <h1 className="text-2xl font-black uppercase text-triton-red mb-4">
+          Event Not Found
+        </h1>
+        <Link href="/results" className="text-sm underline">
+          Back to Results
+        </Link>
       </div>
     );
   }
@@ -65,14 +69,17 @@ export default async function StartListPage({
           </h1>
 
           <p className="text-neutral-400 text-sm md:text-base font-medium mt-2">
-            Check the official entry list and bibs for {event.name} {event.year}.
+            Check the official entry list and bibs for {event.name} {event.year}
+            .
           </p>
         </header>
 
         {/* Content */}
         {errorMsg ? (
           <div className="bg-neutral-900 border border-triton-red/20 rounded-2xl p-8 text-center">
-            <p className="text-triton-red font-bold mb-2">Error Loading Start List</p>
+            <p className="text-triton-red font-bold mb-2">
+              Error Loading Start List
+            </p>
             <p className="text-sm text-neutral-400">{errorMsg}</p>
           </div>
         ) : (

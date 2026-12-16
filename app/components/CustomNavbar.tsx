@@ -60,7 +60,7 @@ export default function CustomNavbar({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -79,7 +79,6 @@ export default function CustomNavbar({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-          
           {/* Lado Esquerdo: Logo + Badge opcional */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <Link
@@ -108,7 +107,8 @@ export default function CustomNavbar({
           {links.length > 0 && (
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
               {links.map((item) => {
-                const isExternal = item.external || item.href.startsWith("http");
+                const isExternal =
+                  item.external || item.href.startsWith("http");
                 if (isExternal) {
                   return (
                     <a
@@ -154,9 +154,7 @@ export default function CustomNavbar({
 
             {/* Ações customizadas passadas via props */}
             {actions && (
-              <div className="flex items-center gap-2 sm:gap-3">
-                {actions}
-              </div>
+              <div className="flex items-center gap-2 sm:gap-3">{actions}</div>
             )}
 
             {/* Botão Hamburger (Mobile) se houver links */}
@@ -166,11 +164,14 @@ export default function CustomNavbar({
                 aria-label="Toggle menu"
                 className="lg:hidden text-gray-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
               >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
               </button>
             )}
           </div>
-
         </div>
       </div>
 
@@ -178,7 +179,9 @@ export default function CustomNavbar({
       {links.length > 0 && (
         <div
           className={`lg:hidden fixed inset-0 top-[65px] bg-black/98 backdrop-blur-2xl transition-all duration-300 overflow-y-auto ${
-            isOpen ? "opacity-100 pointer-events-auto h-screen" : "opacity-0 pointer-events-none h-0"
+            isOpen
+              ? "opacity-100 pointer-events-auto h-screen"
+              : "opacity-0 pointer-events-none h-0"
           }`}
         >
           <div className="px-6 py-8 flex flex-col gap-5 items-center text-center">
@@ -188,7 +191,9 @@ export default function CustomNavbar({
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={`text-xl font-black uppercase tracking-wider py-2 transition-colors ${
-                  item.active ? "text-triton-red" : "text-white hover:text-triton-red"
+                  item.active
+                    ? "text-triton-red"
+                    : "text-white hover:text-triton-red"
                 }`}
               >
                 {item.name}

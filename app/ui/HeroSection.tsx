@@ -1,9 +1,6 @@
-"use client";
-
 import React from "react";
 import { ChevronDown } from "lucide-react";
 import Image, { StaticImageData } from "next/image";
-import RedLine from "./RedLine";
 
 interface HeroSectionProps {
   backgroundImage: string | StaticImageData;
@@ -29,7 +26,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   children,
 }) => {
   return (
-    <section className={`relative ${heightClass} w-full flex items-center justify-center overflow-hidden`}>
+    <section
+      className={`relative ${heightClass} w-full flex items-center justify-center overflow-hidden`}
+    >
       {/* Background Image acting as video placeholder */}
       <div className="absolute inset-0 z-0">
         {backgroundImage && (
@@ -49,8 +48,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
       <div className="relative z-30 text-center px-2 max-w-6xl mx-auto">
         {/* Logo Mark */}
-        {logoImage && (
-          typeof logoImage === "string" ? (
+        {logoImage &&
+          (typeof logoImage === "string" ? (
             <img
               src={logoImage}
               alt={logoImageAlt}
@@ -60,10 +59,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             <Image
               src={logoImage}
               alt={logoImageAlt}
+              sizes="(max-width: 768px) 160px, 480px"
               className="w-40 md:w-120 mx-auto"
             />
-          )
-        )}
+          ))}
         {children}
       </div>
 
@@ -72,7 +71,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           <ChevronDown className="w-6 h-6 sm:w-8 sm:h-8" />
         </div>
       )}
-
     </section>
   );
 };

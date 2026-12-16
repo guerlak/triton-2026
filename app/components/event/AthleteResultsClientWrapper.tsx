@@ -46,7 +46,8 @@ const getDistanceBadgeClass = (distanceName?: string) => {
   const d = distanceName?.toLowerCase() || "";
   if (d.includes("sprint")) return "border-white/20 text-black bg-white/75";
   if (d.includes("middle")) return "border-red-500/30 text-white bg-red-500/30";
-  if (d.includes("long") || d.includes("full")) return "border-white/30 text-white bg-gray-800";
+  if (d.includes("long") || d.includes("full"))
+    return "border-white/30 text-white bg-gray-800";
   return "border-white/10 text-white bg-white/5";
 };
 
@@ -66,36 +67,36 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
         new Set(
           list
             .map((a) => a.Race)
-            .filter((r): r is string => Boolean(r && r.trim()))
-        )
+            .filter((r): r is string => Boolean(r && r.trim())),
+        ),
       ).sort(),
       distances: Array.from(
         new Set(
           list
             .map((a) => a.Distance || a.Contest)
-            .filter((d): d is string => Boolean(d && d.trim()))
-        )
+            .filter((d): d is string => Boolean(d && d.trim())),
+        ),
       ).sort(),
       genders: Array.from(
         new Set(
           list
             .map((a) => a.Gender)
-            .filter((g): g is string => Boolean(g && g.trim()))
-        )
+            .filter((g): g is string => Boolean(g && g.trim())),
+        ),
       ).sort(),
       ageGroups: Array.from(
         new Set(
           list
             .map((a) => a.AgeGroup)
-            .filter((ag): ag is string => Boolean(ag && ag.trim()))
-        )
+            .filter((ag): ag is string => Boolean(ag && ag.trim())),
+        ),
       ).sort(),
       clubs: Array.from(
         new Set(
           list
             .map((a) => a.Club)
-            .filter((c): c is string => Boolean(c && c.trim()))
-        )
+            .filter((c): c is string => Boolean(c && c.trim())),
+        ),
       ).sort(),
     };
   }, [initialAthletes]);
@@ -107,23 +108,47 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
       const nameMatch =
         query === "" ||
         (athlete.Name && athlete.Name.toLowerCase().includes(query)) ||
-        (athlete.Bib != null && athlete.Bib.toString().toLowerCase().includes(query)) ||
+        (athlete.Bib != null &&
+          athlete.Bib.toString().toLowerCase().includes(query)) ||
         (athlete.Club && athlete.Club.toLowerCase().includes(query)) ||
         (athlete.Race && athlete.Race.toLowerCase().includes(query));
 
       const raceMatch = selectedRace === "" || athlete.Race === selectedRace;
       const athleteDistance = athlete.Distance || athlete.Contest || "";
-      const distanceMatch = selectedDistance === "" || athleteDistance === selectedDistance;
-      const genderMatch = selectedGender === "" || athlete.Gender === selectedGender;
-      const ageGroupMatch = selectedAgeGroup === "" || athlete.AgeGroup === selectedAgeGroup;
+      const distanceMatch =
+        selectedDistance === "" || athleteDistance === selectedDistance;
+      const genderMatch =
+        selectedGender === "" || athlete.Gender === selectedGender;
+      const ageGroupMatch =
+        selectedAgeGroup === "" || athlete.AgeGroup === selectedAgeGroup;
       const clubMatch = selectedClub === "" || athlete.Club === selectedClub;
 
-      return nameMatch && raceMatch && distanceMatch && genderMatch && ageGroupMatch && clubMatch;
+      return (
+        nameMatch &&
+        raceMatch &&
+        distanceMatch &&
+        genderMatch &&
+        ageGroupMatch &&
+        clubMatch
+      );
     });
-  }, [initialAthletes, searchQuery, selectedRace, selectedDistance, selectedGender, selectedAgeGroup, selectedClub]);
+  }, [
+    initialAthletes,
+    searchQuery,
+    selectedRace,
+    selectedDistance,
+    selectedGender,
+    selectedAgeGroup,
+    selectedClub,
+  ]);
 
   const hasActiveFilters = Boolean(
-    searchQuery || selectedRace || selectedDistance || selectedGender || selectedAgeGroup || selectedClub
+    searchQuery ||
+    selectedRace ||
+    selectedDistance ||
+    selectedGender ||
+    selectedAgeGroup ||
+    selectedClub,
   );
 
   return (
@@ -171,11 +196,18 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 onChange={(e) => setSelectedRace(e.target.value)}
                 className="w-full bg-neutral-900 border border-white/10 rounded-xl py-2 sm:py-2.5 lg:py-3 pl-2 sm:pl-3 pr-5 sm:pr-7 text-[9px] sm:text-xs font-bold text-white uppercase tracking-wider appearance-none focus:outline-none focus:border-triton-red/50 transition-all cursor-pointer truncate"
               >
-                <option value="" className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                <option
+                  value=""
+                  className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                >
                   RACES
                 </option>
                 {filterOptions.races.map((r) => (
-                  <option key={r} value={r} className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                  <option
+                    key={r}
+                    value={r}
+                    className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                  >
                     {r}
                   </option>
                 ))}
@@ -192,11 +224,18 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 onChange={(e) => setSelectedDistance(e.target.value)}
                 className="w-full bg-neutral-900 border border-white/10 rounded-xl py-2 sm:py-2.5 lg:py-3 pl-2 sm:pl-3 pr-5 sm:pr-7 text-[9px] sm:text-xs font-bold text-white uppercase tracking-wider appearance-none focus:outline-none focus:border-triton-red/50 transition-all cursor-pointer truncate"
               >
-                <option value="" className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                <option
+                  value=""
+                  className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                >
                   DISTANCES
                 </option>
                 {filterOptions.distances.map((d) => (
-                  <option key={d} value={d} className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                  <option
+                    key={d}
+                    value={d}
+                    className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                  >
                     {d}
                   </option>
                 ))}
@@ -213,11 +252,18 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 onChange={(e) => setSelectedGender(e.target.value)}
                 className="w-full bg-neutral-900 border border-white/10 rounded-xl py-2 sm:py-2.5 lg:py-3 pl-2 sm:pl-3 pr-5 sm:pr-7 text-[9px] sm:text-xs font-bold text-white uppercase tracking-wider appearance-none focus:outline-none focus:border-triton-red/50 transition-all cursor-pointer truncate"
               >
-                <option value="" className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                <option
+                  value=""
+                  className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                >
                   GENDERS
                 </option>
                 {filterOptions.genders.map((g) => (
-                  <option key={g} value={g} className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                  <option
+                    key={g}
+                    value={g}
+                    className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                  >
                     {formatGender(g)}
                   </option>
                 ))}
@@ -234,11 +280,18 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 onChange={(e) => setSelectedAgeGroup(e.target.value)}
                 className="w-full bg-neutral-900 border border-white/10 rounded-xl py-2 sm:py-2.5 lg:py-3 pl-2 sm:pl-3 pr-5 sm:pr-7 text-[9px] sm:text-xs font-bold text-white uppercase tracking-wider appearance-none focus:outline-none focus:border-triton-red/50 transition-all cursor-pointer truncate"
               >
-                <option value="" className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                <option
+                  value=""
+                  className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                >
                   GROUPS
                 </option>
                 {filterOptions.ageGroups.map((ag) => (
-                  <option key={ag} value={ag} className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                  <option
+                    key={ag}
+                    value={ag}
+                    className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                  >
                     {ag}
                   </option>
                 ))}
@@ -255,11 +308,18 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 onChange={(e) => setSelectedClub(e.target.value)}
                 className="w-full bg-neutral-900 border border-white/10 rounded-xl py-2 sm:py-2.5 lg:py-3 pl-2 sm:pl-3 pr-5 sm:pr-7 text-[9px] sm:text-xs font-bold text-white uppercase tracking-wider appearance-none focus:outline-none focus:border-triton-red/50 transition-all cursor-pointer truncate"
               >
-                <option value="" className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                <option
+                  value=""
+                  className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                >
                   CLUBS
                 </option>
                 {filterOptions.clubs.map((c) => (
-                  <option key={c} value={c} className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs">
+                  <option
+                    key={c}
+                    value={c}
+                    className="bg-neutral-900 text-white uppercase text-[10px] sm:text-xs"
+                  >
                     {c}
                   </option>
                 ))}
@@ -307,13 +367,27 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
           <table className="w-full text-left border-collapse">
             <thead className="sticky top-0 z-10 bg-neutral-950/90 backdrop-blur-md">
               <tr className="bg-black/60 text-[10px] font-black uppercase text-gray-400 border-b border-white/10 tracking-wider whitespace-nowrap">
-                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center w-10 sm:w-12">Pos</th>
-                <th className="py-2.5 sm:py-3 px-1.5 sm:px-2 md:px-3">Athlete</th>
-                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">Race</th>
-                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">Distance</th>
-                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">Gender</th>
-                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">Age Group</th>
-                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">Club</th>
+                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center w-10 sm:w-12">
+                  Pos
+                </th>
+                <th className="py-2.5 sm:py-3 px-1.5 sm:px-2 md:px-3">
+                  Athlete
+                </th>
+                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">
+                  Race
+                </th>
+                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">
+                  Distance
+                </th>
+                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">
+                  Gender
+                </th>
+                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">
+                  Age Group
+                </th>
+                <th className="py-2.5 sm:py-3 px-1 sm:px-2 text-center">
+                  Club
+                </th>
                 <th className="py-2.5 sm:py-3 px-1.5 sm:px-2 md:px-3 text-right text-triton-red">
                   <div className="flex items-center justify-end gap-1 sm:gap-1.5 text-triton-red">
                     <Clock size={13} />
@@ -331,7 +405,9 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                   >
                     {/* POS */}
                     <td className="py-2 sm:py-2.5 px-1 sm:px-2 text-center font-mono font-bold text-[11px] sm:text-xs text-gray-400">
-                      {athlete.Pos != null && athlete.Pos !== "" ? `#${athlete.Pos}` : `#${i + 1}`}
+                      {athlete.Pos != null && athlete.Pos !== ""
+                        ? `#${athlete.Pos}`
+                        : `#${i + 1}`}
                     </td>
 
                     {/* ATHLETE */}
@@ -366,7 +442,7 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                     <td className="py-2 sm:py-2.5 px-1 sm:px-2 text-center">
                       <span
                         className={`text-[9px] sm:text-[10px] font-black uppercase px-1.5 py-0.5 sm:px-2 sm:py-0.5 rounded-md border shadow-xs ${getDistanceBadgeClass(
-                          athlete.Distance || athlete.Contest
+                          athlete.Distance || athlete.Contest,
                         )}`}
                       >
                         {athlete.Distance || athlete.Contest || "-"}
@@ -404,7 +480,10 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={8} className="py-16 text-center text-gray-500 font-bold uppercase tracking-widest text-xs sm:text-sm">
+                  <td
+                    colSpan={8}
+                    className="py-16 text-center text-gray-500 font-bold uppercase tracking-widest text-xs sm:text-sm"
+                  >
                     No athletes found matching your filters.
                   </td>
                 </tr>

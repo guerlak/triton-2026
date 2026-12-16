@@ -42,7 +42,10 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({
   };
 
   return (
-    <section id="schedule" className="py-8 sm:py-12 md:py-20 bg-black overflow-hidden">
+    <section
+      id="schedule"
+      className="py-8 sm:py-12 md:py-20 bg-black overflow-hidden"
+    >
       <div className="container mx-auto px-4 md:px-8 lg:px-16">
         <div className="text-center mb-8 sm:mb-12 md:mb-16">
           <h2 className="text-triton-red font-bold tracking-widest uppercase mb-2 text-xs sm:text-sm">
@@ -131,13 +134,19 @@ const ScheduleSection: React.FC<ScheduleSectionProps> = ({
                           {event.description && (
                             <p
                               className="text-gray-400 text-xs sm:text-sm"
-                              dangerouslySetInnerHTML={{ __html: event.description }}
+                              dangerouslySetInnerHTML={{
+                                __html: event.description,
+                              }}
                             />
                           )}
                           {event.location && (
                             <div className="flex items-center gap-2 text-gray-500 text-xs sm:text-sm">
                               <MapPin className="w-3 h-3 shrink-0" />
-                              <span dangerouslySetInnerHTML={{ __html: event.location }} />
+                              <span
+                                dangerouslySetInnerHTML={{
+                                  __html: event.location,
+                                }}
+                              />
                             </div>
                           )}
                         </div>

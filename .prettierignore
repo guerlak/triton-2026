@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.*
+
+# Next.js / build outputs
+.next
+out
+build
+coverage
+next-env.d.ts
+*.tsbuildinfo
+
+# Lockfiles
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Public assets & misc
+public
+.DS_Store
+.agents
+.claude
+data.old

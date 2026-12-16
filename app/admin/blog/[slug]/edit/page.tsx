@@ -36,7 +36,9 @@ export default function EditBlogPostPage() {
     return (
       <div className="py-24 text-center space-y-3">
         <AlertCircle className="w-10 h-10 text-red-400 mx-auto" />
-        <p className="text-sm text-gray-300">Article &apos;{slug}&apos; not found.</p>
+        <p className="text-sm text-gray-300">
+          Article &apos;{slug}&apos; not found.
+        </p>
       </div>
     );
   }

@@ -40,13 +40,18 @@ function formatEventLabel(key: string): string {
 
 interface Props {
   initialAthletes: Athlete[];
+  initialEventKeys?: string[];
 }
 
-const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
+const RankingClientWrapper: React.FC<Props> = ({
+  initialAthletes,
+  initialEventKeys,
+}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAthlete, setSelectedAthlete] = useState<Athlete | null>(null);
 
   const eventKeys = useMemo(() => {
+    if (initialEventKeys) return initialEventKeys;
     const keys = new Set<string>();
 
     initialAthletes.forEach((athlete) => {
@@ -54,7 +59,7 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
         const lower = key.toLowerCase();
         if (NON_EVENT_KEYS.has(lower)) return;
 
-        // Se for placeholder genérico sem dados (ex: "Event5"), ignora
+        // Ignore generic placeholder without data (e.g. "Event5")
         if (/^event\d+$/i.test(key)) {
           const val = athlete[key];
           if (!val || val === "-" || val === "") return;
@@ -65,19 +70,29 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
     });
 
     return Array.from(keys);
+  }, [initialAthletes, initialEventKeys]);
+
+  const groupedAthletes = useMemo(() => {
+    const map = new Map<string, Athlete[]>();
+    for (const athlete of initialAthletes) {
+      const key = `${athlete.Gender}::${athlete.Contest}`;
+      const list = map.get(key);
+      if (list) {
+        list.push(athlete);
+      } else {
+        map.set(key, [athlete]);
+      }
+    }
+    return map;
   }, [initialAthletes]);
 
-  const athleteFilter = (gender: string, distance: string) => {
-    return initialAthletes.filter(
-      (a) => a.Gender === gender && a.Contest === distance
-    );
-  };
+  const athleteFilter = (gender: string, distance: string) =>
+    groupedAthletes.get(`${gender}::${distance}`) ?? [];
 
   const handleEditClick = (athlete: Athlete) => {
     setSelectedAthlete(athlete);
     setIsModalOpen(true);
   };
-
 
   const renderTable = (athletes: Athlete[]) => {
     if (athletes.length === 0) return null;
@@ -102,9 +117,13 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-black/60 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 border-b border-white/10 whitespace-nowrap">
-                <th className="py-2.5 sm:py-3.5 px-2.5 sm:px-4 text-center w-12 sm:w-16">Pos</th>
+                <th className="py-2.5 sm:py-3.5 px-2.5 sm:px-4 text-center w-12 sm:w-16">
+                  Pos
+                </th>
                 <th className="py-2.5 sm:py-3.5 px-2.5 sm:px-4">Athlete</th>
-                <th className="py-2.5 sm:py-3.5 px-2.5 sm:px-4 text-center text-triton-red">Total</th>
+                <th className="py-2.5 sm:py-3.5 px-2.5 sm:px-4 text-center text-triton-red">
+                  Total
+                </th>
                 <th className="hidden sm:block py-2.5 sm:py-3.5 px-2 sm:px-4 text-right w-10 sm:w-12"></th>
               </tr>
             </thead>
@@ -119,21 +138,25 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                   >
                     <td className="py-2.5 sm:py-3.5 px-2.5 sm:px-4 text-center">
                       <span
-                        className={`inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs ${pos == 1
-                          ? "bg-amber-400 text-black shadow-md shadow-amber-500/20"
-                          : pos == 2
-                            ? "bg-slate-300 text-black shadow-sm"
-                            : pos == 3
-                              ? "bg-amber-700 text-white shadow-sm"
-                              : "text-gray-300 bg-white/10"
-                          }`}
+                        className={`inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs ${
+                          pos == 1
+                            ? "bg-amber-400 text-black shadow-md shadow-amber-500/20"
+                            : pos == 2
+                              ? "bg-slate-300 text-black shadow-sm"
+                              : pos == 3
+                                ? "bg-amber-700 text-white shadow-sm"
+                                : "text-gray-300 bg-white/10"
+                        }`}
                       >
                         {pos}
                       </span>
                     </td>
                     <td className="py-2.5 sm:py-3.5 px-2.5 sm:px-4">
                       <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                        <CountryFlag countryCode={athlete.Country} className="w-5 sm:w-6 h-3.5 sm:h-4 shadow-sm shrink-0" />
+                        <CountryFlag
+                          countryCode={athlete.Country}
+                          className="w-5 sm:w-6 h-3.5 sm:h-4 shadow-sm shrink-0"
+                        />
                         <span className="font-bold text-xs sm:text-sm text-white uppercase tracking-tight truncate group-hover:text-triton-red transition-colors">
                           {athlete.Name}
                         </span>
@@ -169,7 +192,6 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full max-w-full">
           {/* Women's Column */}
           <div className="flex flex-col gap-3 sm:gap-4">
-
             <div className="flex md:flex-col overflow-x-auto md:overflow-x-visible pb-4 md:pb-0 snap-x snap-mandatory gap-4 custom-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
               {renderTable(athleteFilter("Women", "Sprint"))}
               {renderTable(athleteFilter("Women", "Middle"))}
@@ -179,7 +201,6 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
 
           {/* Men's Column */}
           <div className="flex flex-col gap-3 sm:gap-4">
-
             <div className="flex md:flex-col overflow-x-auto md:overflow-x-visible pb-4 md:pb-0 snap-x snap-mandatory gap-4 custom-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
               {renderTable(athleteFilter("Men", "Sprint"))}
               {renderTable(athleteFilter("Men", "Middle"))}
@@ -187,11 +208,13 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
             </div>
           </div>
         </div>
-
       </motion.div>
 
-
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} maxWidth="max-w-5xl">
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        maxWidth="max-w-5xl"
+      >
         {selectedAthlete && (
           <div className="grid grid-cols-1 md:grid-cols-2 h-full max-h-[90vh] md:max-h-none overflow-y-auto md:overflow-hidden bg-neutral-950">
             {/* Left Column: Image & Profile Summary */}
@@ -199,14 +222,14 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
               <Image
                 src={fotoUrl}
                 alt="Athlete"
+                sizes="(max-width: 768px) 100vw, 512px"
                 className="w-full h-full object-cover"
-                priority
               />
               <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
 
               <div className="absolute bottom-0 left-0 p-8 w-full">
                 <div className="flex items-center gap-4 mb-3">
-                  {CountryFlag({ countryCode: selectedAthlete.Country })}
+                  <CountryFlag countryCode={selectedAthlete.Country} />
                   <span className="text-triton-red font-black uppercase tracking-widest text-sm">
                     {selectedAthlete.Country} Athlete
                   </span>
@@ -226,16 +249,31 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
               {/* Top Stats Cards */}
               <div className="grid grid-cols-3 gap-4">
                 <div className="bg-white/5 border border-white/10 p-3 rounded-2xl">
-                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">Global Standing</p>
-                  <p className="text-3xl font-black text-white text-center">#{selectedAthlete["Global Standings"]}</p>
+                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">
+                    Global Standing
+                  </p>
+                  <p className="text-3xl font-black text-white text-center">
+                    #{selectedAthlete["Global Standings"]}
+                  </p>
                 </div>
                 <div className="bg-white/5 border border-white/10 p-3 rounded-2xl">
-                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">National Ranking:</p>
-                  <p className="text-xl sm:text-2xl font-black text-white text-center">#{selectedAthlete["National Standings"]} <span className="text-gray-400 text-sm">({selectedAthlete.Country})</span></p>
+                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">
+                    National Ranking:
+                  </p>
+                  <p className="text-xl sm:text-2xl font-black text-white text-center">
+                    #{selectedAthlete["National Standings"]}{" "}
+                    <span className="text-gray-400 text-sm">
+                      ({selectedAthlete.Country})
+                    </span>
+                  </p>
                 </div>
                 <div className="bg-triton-red/10 border border-triton-red/20 p-3 rounded-2xl">
-                  <p className="text-[10px] text-triton-red font-black uppercase tracking-[0.2em] mb-1">Total Points</p>
-                  <p className="text-xl sm:text-3xl font-black text-white text-center">{selectedAthlete["Total Points"]}</p>
+                  <p className="text-[10px] text-triton-red font-black uppercase tracking-[0.2em] mb-1">
+                    Total Points
+                  </p>
+                  <p className="text-xl sm:text-3xl font-black text-white text-center">
+                    {selectedAthlete["Total Points"]}
+                  </p>
                 </div>
               </div>
 
@@ -248,13 +286,32 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: "Swim", rank: selectedAthlete["Swim Ranking"], color: "blue" },
-                    { label: "Bike", rank: selectedAthlete["Bike Ranking"], color: "emerald" },
-                    { label: "Run", rank: selectedAthlete["Run Ranking"], color: "amber" }
+                    {
+                      label: "Swim",
+                      rank: selectedAthlete["Swim Ranking"],
+                      color: "blue",
+                    },
+                    {
+                      label: "Bike",
+                      rank: selectedAthlete["Bike Ranking"],
+                      color: "emerald",
+                    },
+                    {
+                      label: "Run",
+                      rank: selectedAthlete["Run Ranking"],
+                      color: "amber",
+                    },
                   ].map((disc) => (
-                    <div key={disc.label} className="bg-black/40 p-4 rounded-2xl border border-white/5 text-center transition-transform hover:scale-105">
-                      <p className="text-[10px] text-gray-500 font-black uppercase mb-2 tracking-widest">{disc.label}</p>
-                      <p className="text-xl font-black text-white">#{disc.rank}</p>
+                    <div
+                      key={disc.label}
+                      className="bg-black/40 p-4 rounded-2xl border border-white/5 text-center transition-transform hover:scale-105"
+                    >
+                      <p className="text-[10px] text-gray-500 font-black uppercase mb-2 tracking-widest">
+                        {disc.label}
+                      </p>
+                      <p className="text-xl font-black text-white">
+                        #{disc.rank}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -297,12 +354,10 @@ const RankingClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                   })}
                 </div>
               </div>
-
             </div>
           </div>
         )}
       </Modal>
-
     </>
   );
 };

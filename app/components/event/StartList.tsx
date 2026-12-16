@@ -6,12 +6,16 @@ import { Clock, Users } from "lucide-react";
 export default async function StartList({ slug }: { slug: string }) {
   const eventData = await getEventData(slug);
   const url = eventData?.athleteArea?.startListApiUrl;
-  const tritonType = eventData?.eventFormat === "triton3" ? "TRITON 3" : "TRITON 1";
+  const tritonType =
+    eventData?.eventFormat === "triton3" ? "TRITON 3" : "TRITON 1";
   const thisEvent = eventData?.title || "TRITON Event";
 
   if (!url) {
     return (
-      <section className="bg-neutral-950 text-white py-8 sm:py-12 md:py-20 border-t border-white/5" id="start-list">
+      <section
+        className="bg-neutral-950 text-white py-8 sm:py-12 md:py-20 border-t border-white/5"
+        id="start-list"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="flex flex-col items-center text-center space-y-3 sm:space-y-4 px-2 mb-8 sm:mb-12">
@@ -24,7 +28,8 @@ export default async function StartList({ slug }: { slug: string }) {
               Start <span className="text-triton-red italic">List</span>
             </h2>
             <p className="text-xs sm:text-base md:text-lg text-gray-400 max-w-xl italic">
-              Check the start list of the <strong>{tritonType}</strong> {thisEvent}.
+              Check the start list of the <strong>{tritonType}</strong>{" "}
+              {thisEvent}.
             </p>
           </div>
 
@@ -55,7 +60,8 @@ export default async function StartList({ slug }: { slug: string }) {
                 Start List Coming Soon
               </h3>
               <p className="text-xs sm:text-base text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-                The official start list featuring athlete bib numbers and categories will be published closer to the event date.
+                The official start list featuring athlete bib numbers and
+                categories will be published closer to the event date.
               </p>
             </div>
           </div>
@@ -65,7 +71,7 @@ export default async function StartList({ slug }: { slug: string }) {
   }
 
   const res = await fetch(url, {
-    next: { revalidate: 60 } // Revalidate every 60 seconds
+    next: { revalidate: 60 }, // Revalidate every 60 seconds
   });
 
   if (!res.ok) {
@@ -75,7 +81,10 @@ export default async function StartList({ slug }: { slug: string }) {
   const data = await res.json();
 
   return (
-    <section className="bg-neutral-950 text-white py-8 sm:py-12 md:py-20 border-t border-white/5" id="start-list">
+    <section
+      className="bg-neutral-950 text-white py-8 sm:py-12 md:py-20 border-t border-white/5"
+      id="start-list"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center space-y-3 sm:space-y-4 px-2 mb-8 sm:mb-12">
           <div className="flex items-center gap-3 sm:gap-4 text-triton-red">
@@ -87,7 +96,8 @@ export default async function StartList({ slug }: { slug: string }) {
             Start <span className="text-triton-red italic">List</span>
           </h2>
           <p className="text-xs sm:text-base md:text-lg text-gray-400 max-w-xl italic">
-            Check the start list of the <strong>{tritonType}</strong> {thisEvent}.
+            Check the start list of the <strong>{tritonType}</strong>{" "}
+            {thisEvent}.
           </p>
         </div>
         <StartListClientWrapper initialAthletes={data} />
@@ -95,7 +105,3 @@ export default async function StartList({ slug }: { slug: string }) {
     </section>
   );
 }
-
-
-
-

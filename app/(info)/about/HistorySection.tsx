@@ -55,25 +55,36 @@ const HistorySection: React.FC = () => {
           <div className="absolute top-10 left-0 right-0 h-px bg-linear-to-r from-transparent via-triton-red/30 to-transparent"></div>
 
           {/* Timeline Items - Flexbox for mobile scroll, Grid for desktop */}
-          <div className="flex md:grid md:grid-cols-5 gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar
-           pb-8 -mx-4 px-4 md:mx-0 md:px-0">
+          <div
+            className="flex md:grid md:grid-cols-5 gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar
+           pb-8 -mx-4 px-4 md:mx-0 md:px-0"
+          >
             {milestones.map((item, index) => (
-              <div key={index} className="relative pt-20 shrink-0 w-[85vw] md:w-auto snap-center">
+              <div
+                key={index}
+                className="relative pt-20 shrink-0 w-[85vw] md:w-auto snap-center"
+              >
                 {/* Timeline Dot - Aligned with the horizontal line (top-8 = 32px + 8px radius = 40px center) */}
-                <div className="absolute top-8 left-1/2 -translate-x-1/2 w-4 h-4
-                 bg-triton-red rounded-full border-2 border-black box-content z-20 shadow-[0_0_15px_rgba(230,0,35,0.6)]"></div>
+                <div
+                  className="absolute top-8 left-1/2 -translate-x-1/2 w-4 h-4
+                 bg-triton-red rounded-full border-2 border-black box-content z-20 shadow-[0_0_15px_rgba(230,0,35,0.6)]"
+                ></div>
 
                 {/* Year Badge */}
                 <div className="text-center mb-4">
-                  <span className="inline-block px-3 py-1 rounded bg-triton-red/10 border border-triton-red/30 
-                  text-triton-red text-md font-black uppercase tracking-widest">
+                  <span
+                    className="inline-block px-3 py-1 rounded bg-triton-red/10 border border-triton-red/30 
+                  text-triton-red text-md font-black uppercase tracking-widest"
+                  >
                     {item.year}
                   </span>
                 </div>
 
                 {/* Content Card */}
-                <div className="bg-white/5 hover:bg-white/10 backdrop-blur-sm border
-                 border-white/10 hover:border-triton-red/50 rounded-lg p-4 transition-all duration-300 min-h-42">
+                <div
+                  className="bg-white/5 hover:bg-white/10 backdrop-blur-sm border
+                 border-white/10 hover:border-triton-red/50 rounded-lg p-4 transition-all duration-300 min-h-42"
+                >
                   <h3 className="text-lg md:text-xl font-black text-white uppercase mb-2 tracking-tight">
                     {item.title}
                   </h3>

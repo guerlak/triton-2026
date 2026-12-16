@@ -18,7 +18,9 @@ import {
   Globe,
 } from "lucide-react";
 import { createEventApi, uploadMediaApi } from "@/services/backendEventService";
-import ScheduleEditor, { ScheduleFormState } from "../_components/ScheduleEditor";
+import ScheduleEditor, {
+  ScheduleFormState,
+} from "../_components/ScheduleEditor";
 import FormatsEditor, {
   FormatsFormState,
   createEmptyFormatsState,
@@ -29,21 +31,32 @@ import LocationsEditor, {
   createEmptyLocationsState,
   serializeLocationsState,
 } from "../_components/LocationsEditor";
-import TranslationsEditor, { EnTranslationState } from "../_components/TranslationsEditor";
+import TranslationsEditor, {
+  EnTranslationState,
+} from "../_components/TranslationsEditor";
 
 export default function NewEventPage() {
   const router = useRouter();
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
-    "general" | "media" | "formats" | "schedule" | "athlete" | "locations" | "translations"
+    | "general"
+    | "media"
+    | "formats"
+    | "schedule"
+    | "athlete"
+    | "locations"
+    | "translations"
   >("general");
 
   // Loading & notification states
   const [submitting, setSubmitting] = useState(false);
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -89,8 +102,12 @@ export default function NewEventPage() {
     days: [],
   });
 
-  const [formats, setFormats] = useState<FormatsFormState>(createEmptyFormatsState);
-  const [locations, setLocations] = useState<LocationsFormState>(createEmptyLocationsState);
+  const [formats, setFormats] = useState<FormatsFormState>(
+    createEmptyFormatsState,
+  );
+  const [locations, setLocations] = useState<LocationsFormState>(
+    createEmptyLocationsState,
+  );
   const [enTranslation, setEnTranslation] = useState<EnTranslationState>({});
 
   // Auto-slug generator
@@ -105,7 +122,10 @@ export default function NewEventPage() {
     setFormData((prev) => ({
       ...prev,
       title: val,
-      slug: prev.slug === "" || prev.slug === autoSlug.slice(0, -1) ? `${autoSlug}-${prev.year}` : prev.slug,
+      slug:
+        prev.slug === "" || prev.slug === autoSlug.slice(0, -1)
+          ? `${autoSlug}-${prev.year}`
+          : prev.slug,
     }));
   };
 
@@ -123,9 +143,15 @@ export default function NewEventPage() {
     setUploadingHero(false);
     if (res.success && res.data) {
       setFormData((prev) => ({ ...prev, heroBackgroundImage: res.data!.url }));
-      setFeedback({ type: "success", message: "Cover image uploaded successfully to Cloudflare R2!" });
+      setFeedback({
+        type: "success",
+        message: "Cover image uploaded successfully to Cloudflare R2!",
+      });
     } else {
-      setFeedback({ type: "error", message: res.message || "Error uploading image." });
+      setFeedback({
+        type: "error",
+        message: res.message || "Error uploading image.",
+      });
     }
   };
 
@@ -143,16 +169,26 @@ export default function NewEventPage() {
     setUploadingLogo(false);
     if (res.success && res.data) {
       setFormData((prev) => ({ ...prev, heroLogoImage: res.data!.url }));
-      setFeedback({ type: "success", message: "Logo uploaded successfully to Cloudflare R2!" });
+      setFeedback({
+        type: "success",
+        message: "Logo uploaded successfully to Cloudflare R2!",
+      });
     } else {
-      setFeedback({ type: "error", message: res.message || "Error uploading logo." });
+      setFeedback({
+        type: "error",
+        message: res.message || "Error uploading logo.",
+      });
     }
   };
 
   // Submit Handler (Save Draft or Publish)
   const saveEvent = async (publish: boolean) => {
     if (!formData.title || !formData.slug || !formData.location) {
-      setFeedback({ type: "error", message: "Please fill in the required fields (Title, Slug, and Location)." });
+      setFeedback({
+        type: "error",
+        message:
+          "Please fill in the required fields (Title, Slug, and Location).",
+      });
       setActiveTab("general");
       return;
     }
@@ -201,7 +237,11 @@ export default function NewEventPage() {
       };
     }
 
-    if (formData.liveResultsUrl || formData.raceGuideLink || formData.startListApiUrl) {
+    if (
+      formData.liveResultsUrl ||
+      formData.raceGuideLink ||
+      formData.startListApiUrl
+    ) {
       payload.athleteArea = {
         liveResultsUrl: formData.liveResultsUrl,
         raceGuideLink: formData.raceGuideLink,
@@ -240,7 +280,10 @@ export default function NewEventPage() {
         router.push("/admin/events");
       }, 1200);
     } else {
-      setFeedback({ type: "error", message: result.message || "Error saving event." });
+      setFeedback({
+        type: "error",
+        message: result.message || "Error saving event.",
+      });
     }
   };
 
@@ -266,7 +309,8 @@ export default function NewEventPage() {
         <div className="p-6 border-b border-white/10">
           <h1 className="text-xl font-bold text-white">Create New Event</h1>
           <p className="text-xs text-gray-400 mt-1">
-            Fill in the event details and upload media assets. Images will be optimized and stored directly in Cloudflare R2.
+            Fill in the event details and upload media assets. Images will be
+            optimized and stored directly in Cloudflare R2.
           </p>
         </div>
 
@@ -392,7 +436,8 @@ export default function NewEventPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Event Title * <span className="text-zinc-500">(e.g. Florianópolis)</span>
+                    Event Title *{" "}
+                    <span className="text-zinc-500">(e.g. Florianópolis)</span>
                   </label>
                   <input
                     type="text"
@@ -406,13 +451,16 @@ export default function NewEventPage() {
 
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Slug (URL-friendly) * <span className="text-zinc-500">(e.g. floripa-2027)</span>
+                    Slug (URL-friendly) *{" "}
+                    <span className="text-zinc-500">(e.g. floripa-2027)</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.slug}
-                    onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, slug: e.target.value })
+                    }
                     placeholder="rio-2027"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm font-mono focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -426,10 +474,17 @@ export default function NewEventPage() {
                   </label>
                   <select
                     value={formData.eventFormat}
-                    onChange={(e) => setFormData({ ...formData, eventFormat: e.target.value as any })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        eventFormat: e.target.value as any,
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   >
-                    <option value="triton3">TRITON 3 (3 consecutive days)</option>
+                    <option value="triton3">
+                      TRITON 3 (3 consecutive days)
+                    </option>
                     <option value="triton1">TRITON 1 (1-day race)</option>
                   </select>
                 </div>
@@ -440,7 +495,12 @@ export default function NewEventPage() {
                   </label>
                   <select
                     value={formData.language}
-                    onChange={(e) => setFormData({ ...formData, language: e.target.value as "en" | "pt-BR" })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        language: e.target.value as "en" | "pt-BR",
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   >
                     <option value="en">English (en)</option>
@@ -455,7 +515,9 @@ export default function NewEventPage() {
                   <input
                     type="number"
                     value={formData.year}
-                    onChange={(e) => setFormData({ ...formData, year: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, year: Number(e.target.value) })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -466,7 +528,12 @@ export default function NewEventPage() {
                   </label>
                   <select
                     value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        status: e.target.value as any,
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   >
                     <option value="Confirmed">Confirmed</option>
@@ -479,13 +546,16 @@ export default function NewEventPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Location * <span className="text-zinc-500">(e.g. Portobello, RJ)</span>
+                    Location *{" "}
+                    <span className="text-zinc-500">(e.g. Portobello, RJ)</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, location: e.target.value })
+                    }
                     placeholder="Portobello, Mangaratiba"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -493,12 +563,17 @@ export default function NewEventPage() {
 
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Arena / Venue <span className="text-zinc-500">(e.g. Portobello Resort & Safari)</span>
+                    Arena / Venue{" "}
+                    <span className="text-zinc-500">
+                      (e.g. Portobello Resort & Safari)
+                    </span>
                   </label>
                   <input
                     type="text"
                     value={formData.venue}
-                    onChange={(e) => setFormData({ ...formData, venue: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, venue: e.target.value })
+                    }
                     placeholder="Portobello Resort"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -508,12 +583,17 @@ export default function NewEventPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Short Date Text <span className="text-zinc-500">(e.g. OCT 16 . 17 . 18)</span>
+                    Short Date Text{" "}
+                    <span className="text-zinc-500">
+                      (e.g. OCT 16 . 17 . 18)
+                    </span>
                   </label>
                   <input
                     type="text"
                     value={formData.dateText}
-                    onChange={(e) => setFormData({ ...formData, dateText: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, dateText: e.target.value })
+                    }
                     placeholder="OCT 16 . 17 . 18"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -521,12 +601,17 @@ export default function NewEventPage() {
 
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Full Date Text <span className="text-zinc-500">(e.g. October 16, 17 & 18, 2027)</span>
+                    Full Date Text{" "}
+                    <span className="text-zinc-500">
+                      (e.g. October 16, 17 & 18, 2027)
+                    </span>
                   </label>
                   <input
                     type="text"
                     value={formData.fullDateText}
-                    onChange={(e) => setFormData({ ...formData, fullDateText: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, fullDateText: e.target.value })
+                    }
                     placeholder="October 16, 17 & 18, 2027"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -539,7 +624,12 @@ export default function NewEventPage() {
                   <input
                     type="datetime-local"
                     value={formData.targetDate.slice(0, 16)}
-                    onChange={(e) => setFormData({ ...formData, targetDate: e.target.value + ":00" })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        targetDate: e.target.value + ":00",
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -547,31 +637,46 @@ export default function NewEventPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">Country</label>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Country
+                  </label>
                   <input
                     type="text"
                     value={formData.country}
-                    onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, country: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">Flag (Emoji)</label>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Flag (Emoji)
+                  </label>
                   <input
                     type="text"
                     value={formData.flag}
-                    onChange={(e) => setFormData({ ...formData, flag: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, flag: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">Registration Link</label>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Registration Link
+                  </label>
                   <input
                     type="url"
                     value={formData.registrationLink}
-                    onChange={(e) => setFormData({ ...formData, registrationLink: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        registrationLink: e.target.value,
+                      })
+                    }
                     placeholder="https://ticketsports.com.br/..."
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -587,7 +692,8 @@ export default function NewEventPage() {
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        registrationStatus: e.target.value as "Open" | "Closed" | "Hold",
+                        registrationStatus: e.target.value as
+                          "Open" | "Closed" | "Hold",
                       })
                     }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
@@ -602,7 +708,9 @@ export default function NewEventPage() {
                   <input
                     type="checkbox"
                     checked={formData.isEventOn}
-                    onChange={(e) => setFormData({ ...formData, isEventOn: e.target.checked })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, isEventOn: e.target.checked })
+                    }
                     className="rounded border-white/20 bg-[#1b1b1b] text-[#df1f26] focus:ring-0"
                   />
                   <span>Live Results Active (shows Live badge in Navbar)</span>
@@ -618,9 +726,12 @@ export default function NewEventPage() {
               <div className="p-5 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Cover Image (Hero Background)</h3>
+                    <h3 className="text-sm font-semibold text-white">
+                      Cover Image (Hero Background)
+                    </h3>
                     <p className="text-xs text-gray-400">
-                      Panoramic photo of the venue or discipline displayed at the top of the event page.
+                      Panoramic photo of the venue or discipline displayed at
+                      the top of the event page.
                     </p>
                   </div>
                   {uploadingHero && (
@@ -647,7 +758,11 @@ export default function NewEventPage() {
                 <div className="flex items-center space-x-3">
                   <label className="cursor-pointer inline-flex items-center space-x-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 px-4 py-2 rounded-xl text-xs font-medium transition">
                     <Upload className="w-4 h-4 text-[#df1f26]" />
-                    <span>{formData.heroBackgroundImage ? "Change Photo" : "Select Cover Photo"}</span>
+                    <span>
+                      {formData.heroBackgroundImage
+                        ? "Change Photo"
+                        : "Select Cover Photo"}
+                    </span>
                     <input
                       type="file"
                       accept="image/*"
@@ -659,7 +774,12 @@ export default function NewEventPage() {
                   <input
                     type="text"
                     value={formData.heroBackgroundImage}
-                    onChange={(e) => setFormData({ ...formData, heroBackgroundImage: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        heroBackgroundImage: e.target.value,
+                      })
+                    }
                     placeholder="Or paste the image URL directly..."
                     className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-xs font-mono focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -670,9 +790,12 @@ export default function NewEventPage() {
               <div className="p-5 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Event Logo</h3>
+                    <h3 className="text-sm font-semibold text-white">
+                      Event Logo
+                    </h3>
                     <p className="text-xs text-gray-400">
-                      Transparent PNG or SVG logo for this event (e.g. white logo).
+                      Transparent PNG or SVG logo for this event (e.g. white
+                      logo).
                     </p>
                   </div>
                   {uploadingLogo && (
@@ -696,7 +819,9 @@ export default function NewEventPage() {
                 <div className="flex items-center space-x-3">
                   <label className="cursor-pointer inline-flex items-center space-x-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 px-4 py-2 rounded-xl text-xs font-medium transition">
                     <Upload className="w-4 h-4 text-[#df1f26]" />
-                    <span>{formData.heroLogoImage ? "Change Logo" : "Select Logo"}</span>
+                    <span>
+                      {formData.heroLogoImage ? "Change Logo" : "Select Logo"}
+                    </span>
                     <input
                       type="file"
                       accept="image/*"
@@ -708,7 +833,12 @@ export default function NewEventPage() {
                   <input
                     type="text"
                     value={formData.heroLogoImage}
-                    onChange={(e) => setFormData({ ...formData, heroLogoImage: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        heroLogoImage: e.target.value,
+                      })
+                    }
                     placeholder="Or paste the logo URL..."
                     className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-xs font-mono focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -721,59 +851,89 @@ export default function NewEventPage() {
           {activeTab === "athlete" && (
             <div className="space-y-4">
               <p className="text-xs text-gray-400">
-                Dynamic links displayed in the Athlete Area (live results, start list, PDF race guide, and photo gallery).
+                Dynamic links displayed in the Athlete Area (live results, start
+                list, PDF race guide, and photo gallery).
               </p>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Live Results (URL)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Live Results (URL)
+                </label>
                 <input
                   type="url"
                   value={formData.liveResultsUrl}
-                  onChange={(e) => setFormData({ ...formData, liveResultsUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, liveResultsUrl: e.target.value })
+                  }
                   placeholder="https://resultscui.active.com/..."
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Start List API (RaceResult URL)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Start List API (RaceResult URL)
+                </label>
                 <input
                   type="url"
                   value={formData.startListApiUrl}
-                  onChange={(e) => setFormData({ ...formData, startListApiUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      startListApiUrl: e.target.value,
+                    })
+                  }
                   placeholder="https://api.raceresult.com/..."
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Athlete / Race Guide (PDF)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Athlete / Race Guide (PDF)
+                </label>
                 <input
                   type="text"
                   value={formData.raceGuideLink}
-                  onChange={(e) => setFormData({ ...formData, raceGuideLink: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, raceGuideLink: e.target.value })
+                  }
                   placeholder="/docs/race-guide/... or PDF URL"
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Photo Gallery (Foco Radical / Fotop)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Photo Gallery (Foco Radical / Fotop)
+                </label>
                 <input
                   type="url"
                   value={formData.mediaPictureUrl}
-                  onChange={(e) => setFormData({ ...formData, mediaPictureUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      mediaPictureUrl: e.target.value,
+                    })
+                  }
                   placeholder="https://www.focoradical.com.br/..."
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Video Briefing (YouTube)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Video Briefing (YouTube)
+                </label>
                 <input
                   type="url"
                   value={formData.videoBriefingUrl}
-                  onChange={(e) => setFormData({ ...formData, videoBriefingUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      videoBriefingUrl: e.target.value,
+                    })
+                  }
                   placeholder="https://youtu.be/..."
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />

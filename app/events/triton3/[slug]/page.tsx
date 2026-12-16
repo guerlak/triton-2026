@@ -51,7 +51,9 @@ export default async function Page({
   }
 
   const isPtEvent = data.language === "pt-BR";
-  const language = isPtEvent ? await getServerLanguage(data.language) : data.language;
+  const language = isPtEvent
+    ? await getServerLanguage(data.language)
+    : data.language;
   const localizedData = applyEventTranslation(data, language);
 
   return (
@@ -59,7 +61,10 @@ export default async function Page({
       <EventNavBar
         language={language}
         registerLink={localizedData.registrationLink}
-        isRegistrationClosed={localizedData.registrationStatus === "Closed" || localizedData.registrationStatus === "Hold"}
+        isRegistrationClosed={
+          localizedData.registrationStatus === "Closed" ||
+          localizedData.registrationStatus === "Hold"
+        }
         showLanguageSwitch={isPtEvent}
       />
       <main className="text-white bg-black/90">
@@ -72,9 +77,17 @@ export default async function Page({
           language={language}
         />
         <FormatsSection formats={localizedData.formats} language={language} />
-        {localizedData.extraEvent && <ExtraEvent {...localizedData.extraEvent} />}
-        <ScheduleSection schedule={localizedData.schedule} language={language} />
-        <LocationsSection locations={localizedData.locations} language={language} />
+        {localizedData.extraEvent && (
+          <ExtraEvent {...localizedData.extraEvent} />
+        )}
+        <ScheduleSection
+          schedule={localizedData.schedule}
+          language={language}
+        />
+        <LocationsSection
+          locations={localizedData.locations}
+          language={language}
+        />
         {localizedData.afterMovie && (
           <AfterMovie
             youtubeSrc={localizedData.afterMovie.youtubeSrc}
@@ -87,7 +100,9 @@ export default async function Page({
         />
         <ShopSection language={language} />
         <NewsletterSection language={language} />
-        {localizedData.partners && <PartnersSectionEvent partners={localizedData.partners} />}
+        {localizedData.partners && (
+          <PartnersSectionEvent partners={localizedData.partners} />
+        )}
       </main>
     </>
   );

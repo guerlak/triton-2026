@@ -38,7 +38,8 @@ function normalizeGender(gender?: string): "Men" | "Women" | string {
 }
 
 function formatResultValue(athlete: AthleteType): string {
-  const val = athlete.TotalPoints ?? athlete.Points ?? athlete.Total ?? athlete.TotalTime;
+  const val =
+    athlete.TotalPoints ?? athlete.Points ?? athlete.Total ?? athlete.TotalTime;
   if (val !== undefined && val !== null && val !== "") {
     const str = String(val).trim();
     if (str.toLowerCase().includes("pt")) return str;
@@ -52,7 +53,9 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
   const topGroups = useMemo(() => {
     const safeAthletes = initialAthletes || [];
 
-    let uniqueDistances = Array.from(new Set(safeAthletes.map((a) => a.Contest)))
+    let uniqueDistances = Array.from(
+      new Set(safeAthletes.map((a) => a.Contest)),
+    )
       .filter(Boolean)
       .sort((a, b) => {
         const order = ["Sprint Distance", "Middle Distance", "Long Distance"];
@@ -69,19 +72,28 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
     }
 
     const genders: ("Women" | "Men")[] = ["Women", "Men"];
-    const result: { gender: "Women" | "Men"; contest: string; athletes: AthleteType[] }[] = [];
+    const result: {
+      gender: "Women" | "Men";
+      contest: string;
+      athletes: AthleteType[];
+    }[] = [];
 
     genders.forEach((gender) => {
       uniqueDistances.forEach((distance) => {
         const filtered = safeAthletes
           .filter(
             (a) =>
-              normalizeGender(a.Gender) === gender &&
-              a.Contest === distance
+              normalizeGender(a.Gender) === gender && a.Contest === distance,
           )
           .sort((a, b) => {
-            const posA = typeof a.Pos === "number" ? a.Pos : parseInt(String(a.Pos || 999), 10);
-            const posB = typeof b.Pos === "number" ? b.Pos : parseInt(String(b.Pos || 999), 10);
+            const posA =
+              typeof a.Pos === "number"
+                ? a.Pos
+                : parseInt(String(a.Pos || 999), 10);
+            const posB =
+              typeof b.Pos === "number"
+                ? b.Pos
+                : parseInt(String(b.Pos || 999), 10);
             if (!isNaN(posA) && !isNaN(posB) && posA !== posB) {
               return posA - posB;
             }
@@ -103,12 +115,12 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
 
   const womenGroups = useMemo(
     () => topGroups.filter((g) => g.gender === "Women"),
-    [topGroups]
+    [topGroups],
   );
 
   const menGroups = useMemo(
     () => topGroups.filter((g) => g.gender === "Men"),
-    [topGroups]
+    [topGroups],
   );
 
   const renderPosBadge = (pos: number) => {
@@ -140,7 +152,11 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
     );
   };
 
-  const renderTopTable = (item: { gender: "Women" | "Men"; contest: string; athletes: AthleteType[] }) => {
+  const renderTopTable = (item: {
+    gender: "Women" | "Men";
+    contest: string;
+    athletes: AthleteType[];
+  }) => {
     const isSprint = item.contest === "Sprint Distance";
     const isMiddle = item.contest === "Middle Distance";
 
@@ -153,12 +169,13 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
         className="bg-neutral-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col transition-all hover:border-white/20 shrink-0 w-[85vw] max-w-[360px] sm:w-[350px] lg:w-full lg:max-w-none snap-start"
       >
         <div
-          className={`px-3.5 sm:px-6 py-3.5 sm:py-5 border-b border-white/10 flex items-center justify-between ${isSprint
-            ? "bg-white/80 text-black"
-            : isMiddle
-              ? "bg-red-500/20 text-white"
-              : "bg-white/5 text-white"
-            }`}
+          className={`px-3.5 sm:px-6 py-3.5 sm:py-5 border-b border-white/10 flex items-center justify-between ${
+            isSprint
+              ? "bg-white/80 text-black"
+              : isMiddle
+                ? "bg-red-500/20 text-white"
+                : "bg-white/5 text-white"
+          }`}
         >
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <h3 className="font-black uppercase tracking-widest text-xs sm:text-sm truncate">
@@ -168,7 +185,9 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
           </div>
           <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 shrink-0">
             <Star className="w-3 h-3 text-yellow-400 fill-yellow-400 animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-wider text-white">Top 5</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-white">
+              Top 5
+            </span>
           </div>
         </div>
 
@@ -180,70 +199,75 @@ const TopFiveAthletes: React.FC<Props> = ({ initialAthletes = [] }) => {
               <col className="w-20 sm:w-24" />
             </colgroup>
             <tbody>
-              {item.athletes.length > 0 ? (
-                item.athletes.map((athlete, idx) => {
-                  const posDisplay =
-                    typeof athlete.Pos === "number"
-                      ? athlete.Pos
-                      : parseInt(String(athlete.Pos), 10) || idx + 1;
+              {item.athletes.length > 0
+                ? item.athletes.map((athlete, idx) => {
+                    const posDisplay =
+                      typeof athlete.Pos === "number"
+                        ? athlete.Pos
+                        : parseInt(String(athlete.Pos), 10) || idx + 1;
 
-                  return (
+                    return (
+                      <tr
+                        key={athlete.Bib || athlete.TritonID || idx}
+                        className="border-b border-white/5 hover:bg-white/5 transition-colors group"
+                      >
+                        <td className="py-3 px-2 sm:px-3 text-center align-middle">
+                          <div className="flex items-center justify-center">
+                            {renderPosBadge(posDisplay)}
+                          </div>
+                        </td>
+                        <td className="py-3 px-2 sm:px-3 align-middle min-w-0">
+                          <div className="flex items-center gap-2 min-w-0">
+                            {athlete.Flag && (
+                              <img
+                                src={athlete.Flag}
+                                alt=""
+                                className="w-4 sm:w-5 h-2.5 sm:h-3.5 object-contain rounded-xs opacity-80 shrink-0"
+                                onError={(e) => {
+                                  (
+                                    e.currentTarget as HTMLImageElement
+                                  ).style.display = "none";
+                                }}
+                              />
+                            )}
+                            <div className="flex flex-col min-w-0 grow">
+                              <span className="font-bold text-xs sm:text-sm text-white uppercase truncate block group-hover:text-triton-red transition-colors">
+                                {athlete.Name}
+                              </span>
+                              {athlete.Bib && (
+                                <span className="text-[9px] font-mono font-bold text-gray-500 truncate block">
+                                  BIB #{athlete.Bib}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-3 px-2 sm:px-3 text-right font-mono font-black text-xs sm:text-sm text-gray-300 tabular-nums align-middle whitespace-nowrap">
+                          {formatResultValue(athlete)}
+                        </td>
+                      </tr>
+                    );
+                  })
+                : [1, 2, 3, 4, 5].map((pos) => (
                     <tr
-                      key={athlete.Bib || athlete.TritonID || idx}
-                      className="border-b border-white/5 hover:bg-white/5 transition-colors group"
+                      key={pos}
+                      className="border-b border-white/5 opacity-40"
                     >
                       <td className="py-3 px-2 sm:px-3 text-center align-middle">
-                        <div className="flex items-center justify-center">
-                          {renderPosBadge(posDisplay)}
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center font-black text-[10px] text-gray-600 bg-white/5 mx-auto">
+                          {pos}
                         </div>
                       </td>
                       <td className="py-3 px-2 sm:px-3 align-middle min-w-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          {athlete.Flag && (
-                            <img
-                              src={athlete.Flag}
-                              alt=""
-                              className="w-4 sm:w-5 h-2.5 sm:h-3.5 object-contain rounded-xs opacity-80 shrink-0"
-                              onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).style.display = "none";
-                              }}
-                            />
-                          )}
-                          <div className="flex flex-col min-w-0 grow">
-                            <span className="font-bold text-xs sm:text-sm text-white uppercase truncate block group-hover:text-triton-red transition-colors">
-                              {athlete.Name}
-                            </span>
-                            {athlete.Bib && (
-                              <span className="text-[9px] font-mono font-bold text-gray-500 truncate block">
-                                BIB #{athlete.Bib}
-                              </span>
-                            )}
-                          </div>
-                        </div>
+                        <span className="font-bold text-xs text-gray-600 uppercase">
+                          --
+                        </span>
                       </td>
-                      <td className="py-3 px-2 sm:px-3 text-right font-mono font-black text-xs sm:text-sm text-gray-300 tabular-nums align-middle whitespace-nowrap">
-                        {formatResultValue(athlete)}
+                      <td className="py-3 px-2 sm:px-3 text-right font-mono font-black text-xs text-gray-600 tabular-nums align-middle whitespace-nowrap">
+                        --
                       </td>
                     </tr>
-                  );
-                })
-              ) : (
-                [1, 2, 3, 4, 5].map((pos) => (
-                  <tr key={pos} className="border-b border-white/5 opacity-40">
-                    <td className="py-3 px-2 sm:px-3 text-center align-middle">
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center font-black text-[10px] text-gray-600 bg-white/5 mx-auto">
-                        {pos}
-                      </div>
-                    </td>
-                    <td className="py-3 px-2 sm:px-3 align-middle min-w-0">
-                      <span className="font-bold text-xs text-gray-600 uppercase">--</span>
-                    </td>
-                    <td className="py-3 px-2 sm:px-3 text-right font-mono font-black text-xs text-gray-600 tabular-nums align-middle whitespace-nowrap">
-                      --
-                    </td>
-                  </tr>
-                ))
-              )}
+                  ))}
             </tbody>
           </table>
         </div>

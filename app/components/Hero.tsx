@@ -1,10 +1,8 @@
-"use client";
 import React from "react";
 import { ChevronDown } from "lucide-react";
 import heroImg from "@/public/images/evento_start.jpg";
 import logoHero from "@/public/images/triton-ws-branco.png";
 import Image from "next/image";
-import { motion, delay } from "framer-motion";
 import RedLine from "../ui/RedLine";
 import { getHomeDict } from "@/dictionaries";
 
@@ -32,6 +30,7 @@ const Hero: React.FC<{ language?: string }> = ({ language = "en" }) => {
           src={logoHero}
           alt="TRITON World Series Logo"
           priority
+          sizes="(max-width: 768px) 280px, 480px"
           className="w-70 md:w-120 mx-auto"
         />
 
@@ -48,7 +47,7 @@ const Hero: React.FC<{ language?: string }> = ({ language = "en" }) => {
         <ChevronDown size={32} />
       </div>
       <RedLine />
-    </section >
+    </section>
   );
 };
 

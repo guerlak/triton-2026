@@ -11,20 +11,19 @@ const EventsPage = async () => {
   const allEvents = await getAllEvents();
   const eventsList: CalendarEvent[] = allEvents
     .filter((event) => event.status !== "Planned")
-    .map(
-      (event) => ({
-        date: event.dateText,
-        location: event.title,
-        image: event.locations?.experience?.image || event.hero?.backgroundImage || "",
-        country: event.country,
-        flag: event.flag,
-        status: event.status,
-        year: event.year,
-        format: event.subtitle,
-        eventFormat: event.eventFormat,
-        slug: event.slug,
-      }),
-    )
+    .map((event) => ({
+      date: event.dateText,
+      location: event.title,
+      image:
+        event.locations?.experience?.image || event.hero?.backgroundImage || "",
+      country: event.country,
+      flag: event.flag,
+      status: event.status,
+      year: event.year,
+      format: event.subtitle,
+      eventFormat: event.eventFormat,
+      slug: event.slug,
+    }))
     .sort((a, b) => {
       if (a.status === "Confirmed" && b.status === "Completed") return -1;
       if (a.status === "Completed" && b.status === "Confirmed") return 1;
@@ -90,10 +89,11 @@ const EventsPage = async () => {
                     href={`/events/${event.eventFormat}/${event.slug}`}
                     key={`${event.location}-${event.date}-${event.year}`}
                     className={`group relative h-[450px] rounded-3xl overflow-hidden bg-neutral-900 border
-                     transition-all duration-500 shadow-2xl block ${isCompleted
-                        ? "border-white/5  hover:opacity-90  hover:grayscale-0 hover:border-white/20"
-                        : "border-white/5 hover:border-triton-red/30"
-                      }`}
+                     transition-all duration-500 shadow-2xl block ${
+                       isCompleted
+                         ? "border-white/5  hover:opacity-90  hover:grayscale-0 hover:border-white/20"
+                         : "border-white/5 hover:border-triton-red/30"
+                     }`}
                   >
                     {/* Card Background Image */}
                     {event.image && (
@@ -111,10 +111,11 @@ const EventsPage = async () => {
                     {/* Year Badge on Top Left */}
                     <div className="absolute top-8 left-8 z-10">
                       <div
-                        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-xl border transition-all duration-500 ${isCompleted
-                          ? "bg-neutral-900/90 text-gray-500 border-white/10 shadow-md"
-                          : "bg-linear-to-r from-triton-red/30 via-neutral-950/80 to-black/90 text-white border-triton-red/50 shadow-[0_0_20px_rgba(235,0,40,0.35)] group-hover:border-triton-red group-hover:shadow-[0_0_30px_rgba(235,0,40,0.6)]"
-                          }`}
+                        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-xl border transition-all duration-500 ${
+                          isCompleted
+                            ? "bg-neutral-900/90 text-gray-500 border-white/10 shadow-md"
+                            : "bg-linear-to-r from-triton-red/30 via-neutral-950/80 to-black/90 text-white border-triton-red/50 shadow-[0_0_20px_rgba(235,0,40,0.35)] group-hover:border-triton-red group-hover:shadow-[0_0_30px_rgba(235,0,40,0.6)]"
+                        }`}
                       >
                         {!isCompleted && (
                           <span className="relative flex h-2 w-2">
@@ -131,19 +132,22 @@ const EventsPage = async () => {
                     {/* Triton Format Badge on Top Right */}
                     <div className="absolute top-8 right-8 z-10">
                       <span className="px-4 py-1.5 rounded-md text-[10px] font-black uppercase tracking-[0.2em] bg-triton-red text-white shadow-lg">
-                        {event.eventFormat === "triton3" ? "Triton 3" : "Triton 1"}
+                        {event.eventFormat === "triton3"
+                          ? "Triton 3"
+                          : "Triton 1"}
                       </span>
                     </div>
 
                     <div className="absolute inset-0 z-10 p-10 flex flex-col justify-end">
                       <div className="mb-6">
                         <span
-                          className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] ${event.status === "Confirmed"
-                            ? "bg-green-500/10 text-green-400 border border-green-500/20"
-                            : isCompleted
-                              ? "bg-white/10 text-white border border-white/10"
-                              : "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20"
-                            }`}
+                          className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] ${
+                            event.status === "Confirmed"
+                              ? "bg-green-500/10 text-green-400 border border-green-500/20"
+                              : isCompleted
+                                ? "bg-white/10 text-white border border-white/10"
+                                : "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20"
+                          }`}
                         >
                           {event.status}
                         </span>

@@ -1,8 +1,11 @@
 import React from "react";
 import Link from "next/link";
-import { ShoppingBag, ArrowUpRight, TabletSmartphone, Sparkles } from "lucide-react";
+import {
+  ShoppingBag,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
 import Image from "next/image";
-import atletaMobile from "@/public/images/atleta-mobile.png";
 import atletaShop from "@/public/images/atleta-shop.png";
 import tritonPassImage from "@/public/images/triton-pass/triton-pass-image.jpg";
 
@@ -22,6 +25,7 @@ const ShopSection: React.FC<{ language: string }> = ({ language }) => {
                 src={atletaShop}
                 alt="Atleta Triton com Equipamento de Elite"
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20"></div>
@@ -72,6 +76,7 @@ const ShopSection: React.FC<{ language: string }> = ({ language }) => {
                 src={atletaMobile}
                 alt="TRITON Web App"
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20"></div>
@@ -125,6 +130,7 @@ const ShopSection: React.FC<{ language: string }> = ({ language }) => {
                   src={tritonPassImage}
                   alt="TRITON Pass & Club Pass"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
               </div>
@@ -156,7 +162,9 @@ const ShopSection: React.FC<{ language: string }> = ({ language }) => {
                 className="bg-white hover:bg-triton-red text-black hover:text-white font-black py-2.5 px-5 rounded-none inline-flex items-center justify-center gap-3 uppercase tracking-widest transition-all duration-300 active:scale-95"
               >
                 <span className="text-xs sm:text-sm">
-                  {language === "pt" ? "Conhecer Triton Pass" : "Explore Triton Pass"}
+                  {language === "pt"
+                    ? "Conhecer Triton Pass"
+                    : "Explore Triton Pass"}
                 </span>
                 <ArrowUpRight
                   size={18}

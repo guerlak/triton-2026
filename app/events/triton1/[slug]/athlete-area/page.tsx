@@ -1,6 +1,6 @@
-import AthleteResults from "@/app/components/event/AthleteResults";
+import { Suspense } from "react";
 import StartList from "@/app/components/event/StartList";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import AthleteNavBar from "@/app/components/event/AthleteNavBar";
 import { getEventData } from "@/services/EventService";
 import RaceGuide from "@/app/components/event/RaceGuide";
@@ -61,7 +61,10 @@ export default async function AthleteArePage({
       </section>
 
       {data?.athleteArea?.clubRankingAPIUrl && (
-        <section id="club-ranking" className="py-8 sm:py-12 md:py-20 bg-black relative border-t border-white/5">
+        <section
+          id="club-ranking"
+          className="py-8 sm:py-12 md:py-20 bg-black relative border-t border-white/5"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <ClubRankingPageClient initialClubs={clubsData ?? []} />
           </div>
@@ -70,7 +73,9 @@ export default async function AthleteArePage({
 
       <EventVideo videoBriefingUrl={data.athleteArea?.videoBriefingUrl} />
 
-      <StartList slug={slug} />
+      <Suspense fallback={null}>
+        <StartList slug={slug} />
+      </Suspense>
     </main>
   );
 }

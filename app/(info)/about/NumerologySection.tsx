@@ -32,8 +32,10 @@ const NumerologySection: React.FC = () => {
                   <span className="absolute top-0 right-0 text-7xl md:text-9xl font-black text-triton-red drop-shadow-[0_0_15px_rgba(230,0,35,0.3)]">
                     6
                   </span>
-                  <span className="absolute bottom-10 left-42 md:left-46 text-7xl md:text-9xl font-black text-white/90
-                   drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                  <span
+                    className="absolute bottom-10 left-42 md:left-46 text-7xl md:text-9xl font-black text-white/90
+                   drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+                  >
                     9
                   </span>
                 </div>
@@ -87,17 +89,19 @@ const NumerologySection: React.FC = () => {
             <div className=" flex gap-4 p-6 mt-4 bg-neutral-900/50 border-l-4 border-triton-red">
               <Sigma className="text-triton-red shrink-0" size={32} />
               <p className="text-sm md:text-base italic text-gray-400">
-                Everything in <strong>TRITON</strong> falls under the mathematical trifecta
-                that manifests in the magnificence of Nikola Tesla's 3, 6, 9
-                theory.
+                Everything in <strong>TRITON</strong> falls under the
+                mathematical trifecta that manifests in the magnificence of
+                Nikola Tesla's 3, 6, 9 theory.
               </p>
             </div>
           </div>
 
           {/* Text Side */}
           <div className="order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border
-             border-white/10 text-gray-400 text-[10px] font-black uppercase tracking-widest mb-6">
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border
+             border-white/10 text-gray-400 text-[10px] font-black uppercase tracking-widest mb-6"
+            >
               TRITON DNA
             </div>
 
@@ -107,23 +111,29 @@ const NumerologySection: React.FC = () => {
 
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
               <p>
-                <strong>TRITON</strong> reflects a structured progression that connects logic, performance, and human potential.
-                This philosophy is embedded into every race through a simple but meaningful system: athletes racing
-                the <strong>SPRINT  </strong> distance carry bib numbers starting with <strong>3</strong>, the <strong>MIDDLE</strong> distance with <strong>6</strong>,
-                and the <strong>LONG</strong> distance with <strong>9</strong>.
+                <strong>TRITON</strong> reflects a structured progression that
+                connects logic, performance, and human potential. This
+                philosophy is embedded into every race through a simple but
+                meaningful system: athletes racing the <strong>SPRINT </strong>{" "}
+                distance carry bib numbers starting with <strong>3</strong>, the{" "}
+                <strong>MIDDLE</strong> distance with <strong>6</strong>, and
+                the <strong>LONG</strong> distance with <strong>9</strong>.
               </p>
               <p>
-                In numerology, <strong>3</strong> represents creation, energy, and the beginning of a journey—mirroring
-                the entry point into the sport. The number <strong>6</strong> symbolizes balance, development, and
-                commitment—reflecting the athlete’s progression and growing connection with endurance.
-                The number <strong>9</strong> represents mastery, completion, and achievement—the culmination of effort
-                and experience.
+                In numerology, <strong>3</strong> represents creation, energy,
+                and the beginning of a journey—mirroring the entry point into
+                the sport. The number <strong>6</strong> symbolizes balance,
+                development, and commitment—reflecting the athlete’s progression
+                and growing connection with endurance. The number{" "}
+                <strong>9</strong> represents mastery, completion, and
+                achievement—the culmination of effort and experience.
               </p>
               <p>
-                Together, these numbers form a natural pathway within <strong>TRITON</strong>: from entry, to progression,
-                to fulfillment—connecting every athlete to a deeper structure that exists both in sport and in nature.
+                Together, these numbers form a natural pathway within{" "}
+                <strong>TRITON</strong>: from entry, to progression, to
+                fulfillment—connecting every athlete to a deeper structure that
+                exists both in sport and in nature.
               </p>
-
             </div>
           </div>
         </div>

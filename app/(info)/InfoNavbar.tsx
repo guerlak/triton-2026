@@ -14,7 +14,7 @@ const InfoNavbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -28,14 +28,20 @@ const InfoNavbar = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 border-b ${isScrolled || isOpen
-      ? "bg-black/95 backdrop-blur-md border-white/10 py-3"
-      : "bg-black/60 backdrop-blur-sm border-white/5 py-5"
-      }`}>
+    <nav
+      className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 border-b ${
+        isScrolled || isOpen
+          ? "bg-black/95 backdrop-blur-md border-white/10 py-3"
+          : "bg-black/60 backdrop-blur-sm border-white/5 py-5"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="shrink-0 transition-transform active:scale-95">
+          <Link
+            href="/"
+            className="shrink-0 transition-transform active:scale-95"
+          >
             <Image
               src={tritonLogo}
               alt="Triton World Series"
@@ -69,8 +75,11 @@ const InfoNavbar = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      <div className={`md:hidden fixed inset-0 top-[60px] bg-black/98 backdrop-blur-2xl transition-all duration-500 overflow-hidden ${isOpen ? "h-screen opacity-100" : "h-0 opacity-0 pointer-events-none"
-        }`}>
+      <div
+        className={`md:hidden fixed inset-0 top-[60px] bg-black/98 backdrop-blur-2xl transition-all duration-500 overflow-hidden ${
+          isOpen ? "h-screen opacity-100" : "h-0 opacity-0 pointer-events-none"
+        }`}
+      >
         <div className="px-6 py-12 flex flex-col gap-6 items-center">
           {navItems.map((item) => (
             <Link

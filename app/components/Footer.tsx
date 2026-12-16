@@ -1,10 +1,10 @@
 import React from "react";
 import { Instagram, Facebook, Youtube, Mail } from "lucide-react";
 import Link from "next/link";
-import { getAllEvents } from "@/services/EventService";
+import { getCachedAllEvents } from "@/services/EventService";
 
 const Footer = async () => {
-  const allEvents = await getAllEvents();
+  const allEvents = await getCachedAllEvents();
   const confirmedEvents = [...allEvents]
     .filter((event) => event.status === "Confirmed")
     .sort((a, b) => (a.targetDate || "").localeCompare(b.targetDate || ""))
@@ -67,27 +67,35 @@ const Footer = async () => {
             <h4 className="text-white font-bold uppercase mb-4">Info</h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <a href="/terms-and-conditions" className="hover:text-white transition-colors">
-                  Terms&Conditions
-                </a>
+                <Link
+                  href="/terms-and-conditions"
+                  className="hover:text-white transition-colors"
+                >
+                  Terms&amp;Conditions
+                </Link>
               </li>
               <li>
-                <a href="/social-responsibility" className="hover:text-white transition-colors">
+                <Link
+                  href="/social-responsibility"
+                  className="hover:text-white transition-colors"
+                >
                   Social Responsibility
-                </a>
+                </Link>
               </li>
 
               <li>
-                <a href="/scoring-system" className="hover:text-white transition-colors">
+                <Link
+                  href="/scoring-system"
+                  className="hover:text-white transition-colors"
+                >
                   Scoring System
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/faq" className="hover:text-white transition-colors">
+                <Link href="/faq" className="hover:text-white transition-colors">
                   FAQ
-                </a>
+                </Link>
               </li>
-
             </ul>
           </div>
 
@@ -95,7 +103,10 @@ const Footer = async () => {
             <h4 className="text-white font-bold uppercase mb-4">Contact Us</h4>
             <div className="flex items-center text-gray-400 text-sm mb-2">
               <Mail size={16} className="mr-2" />
-              <a href="mailto:info@tritonworldseries.com" className="text-white hover:text-triton-red transition-colors font-medium">
+              <a
+                href="mailto:info@tritonworldseries.com"
+                className="text-white hover:text-triton-red transition-colors font-medium"
+              >
                 info@tritonworldseries.com
               </a>
             </div>
@@ -107,24 +118,33 @@ const Footer = async () => {
                 <li>Sugestions & Complaints</li>
               </ul>
             </div>
-
           </div>
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-600 text-xs">
-            © {new Date().getFullYear()} TRITON World Series. All rights reserved.
+            © {new Date().getFullYear()} TRITON World Series. All rights
+            reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="/privacy-policy" className="text-gray-600 text-xs hover:text-white">
+            <Link
+              href="/privacy-policy"
+              className="text-gray-600 text-xs hover:text-white"
+            >
               Privacy Policy
-            </a>
-            <a href="/terms-of-use" className="text-gray-600 text-xs hover:text-white">
+            </Link>
+            <Link
+              href="/terms-of-use"
+              className="text-gray-600 text-xs hover:text-white"
+            >
               Terms of use
-            </a>
-            <a href="/intellectual-property" className="text-gray-600 text-xs hover:text-white">
+            </Link>
+            <Link
+              href="/intellectual-property"
+              className="text-gray-600 text-xs hover:text-white"
+            >
               Intellectual Property
-            </a>
+            </Link>
           </div>
         </div>
       </div>

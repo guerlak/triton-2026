@@ -11,7 +11,9 @@ export interface UploadResponse {
   mimeType: string;
 }
 
-export async function getEventsFromApi(params?: Record<string, string>): Promise<EventData[]> {
+export async function getEventsFromApi(
+  params?: Record<string, string>,
+): Promise<EventData[]> {
   try {
     const query = params ? "?" + new URLSearchParams(params).toString() : "";
     const res = await fetch(`${API_BASE_URL}/events${query}`, {
@@ -30,7 +32,28 @@ export async function getEventsFromApi(params?: Record<string, string>): Promise
   }
 }
 
-export async function getEventBySlugFromApi(slug: string): Promise<EventData | null> {
+export async function getCachedEventsFromApi(
+  revalidateSeconds = 300,
+): Promise<EventData[]> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/events`, {
+      next: { revalidate: revalidateSeconds },
+    });
+
+    if (!res.ok) {
+      throw new Error(`Failed to fetch cached events: ${res.statusText}`);
+    }
+
+    const json = await res.json();
+    return json.data || [];
+  } catch {
+    return [];
+  }
+}
+
+export async function getEventBySlugFromApi(
+  slug: string,
+): Promise<EventData | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/events/${slug}`, {
       cache: "no-store",
@@ -70,7 +93,9 @@ export async function getAdminEventsFromApi(): Promise<EventData[]> {
   }
 }
 
-export async function getAdminEventBySlugFromApi(slug: string): Promise<EventData | null> {
+export async function getAdminEventBySlugFromApi(
+  slug: string,
+): Promise<EventData | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/events/admin/${slug}`, {
       cache: "no-store",
@@ -81,24 +106,31 @@ export async function getAdminEventBySlugFromApi(slug: string): Promise<EventDat
 
     if (!res.ok) {
       if (res.status === 404) return null;
-      throw new Error(`Falha ao buscar evento '${slug}' no admin: ${res.statusText}`);
+      throw new Error(
+        `Falha ao buscar evento '${slug}' no admin: ${res.statusText}`,
+      );
     }
 
     const json = await res.json();
     return json.data || null;
   } catch (error) {
-    console.error(`[getAdminEventBySlugFromApi] Erro ao buscar '${slug}':`, error);
+    console.error(
+      `[getAdminEventBySlugFromApi] Erro ao buscar '${slug}':`,
+      error,
+    );
     return null;
   }
 }
 
-export async function createEventApi(eventData: Partial<EventData>): Promise<{ success: boolean; data?: EventData; message?: string }> {
+export async function createEventApi(
+  eventData: Partial<EventData>,
+): Promise<{ success: boolean; data?: EventData; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/events`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${getAuthToken()}`,
+        Authorization: `Bearer ${getAuthToken()}`,
       },
       body: JSON.stringify(eventData),
     });
@@ -106,22 +138,31 @@ export async function createEventApi(eventData: Partial<EventData>): Promise<{ s
     const json = await res.json();
 
     if (!res.ok) {
-      return { success: false, message: json.message || "Erro ao criar evento." };
+      return {
+        success: false,
+        message: json.message || "Erro ao criar evento.",
+      };
     }
 
     return { success: true, data: json.data };
   } catch (error: any) {
-    return { success: false, message: error.message || "Erro de conexão com o servidor." };
+    return {
+      success: false,
+      message: error.message || "Erro de conexão com o servidor.",
+    };
   }
 }
 
-export async function updateEventApi(idOrSlug: string, eventData: Partial<EventData>): Promise<{ success: boolean; data?: EventData; message?: string }> {
+export async function updateEventApi(
+  idOrSlug: string,
+  eventData: Partial<EventData>,
+): Promise<{ success: boolean; data?: EventData; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/events/${idOrSlug}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${getAuthToken()}`,
+        Authorization: `Bearer ${getAuthToken()}`,
       },
       body: JSON.stringify(eventData),
     });
@@ -129,16 +170,25 @@ export async function updateEventApi(idOrSlug: string, eventData: Partial<EventD
     const json = await res.json();
 
     if (!res.ok) {
-      return { success: false, message: json.message || "Erro ao atualizar evento." };
+      return {
+        success: false,
+        message: json.message || "Erro ao atualizar evento.",
+      };
     }
 
     return { success: true, data: json.data };
   } catch (error: any) {
-    return { success: false, message: error.message || "Erro de conexão ao atualizar evento." };
+    return {
+      success: false,
+      message: error.message || "Erro de conexão ao atualizar evento.",
+    };
   }
 }
 
-export async function uploadMediaApi(file: File, folder: string = "events"): Promise<{ success: boolean; data?: UploadResponse; message?: string }> {
+export async function uploadMediaApi(
+  file: File,
+  folder: string = "events",
+): Promise<{ success: boolean; data?: UploadResponse; message?: string }> {
   try {
     const formData = new FormData();
     formData.append("file", file);
@@ -154,34 +204,48 @@ export async function uploadMediaApi(file: File, folder: string = "events"): Pro
     const json = await res.json();
 
     if (!res.ok) {
-      return { success: false, message: json.message || "Erro no upload do arquivo." };
+      return {
+        success: false,
+        message: json.message || "Erro no upload do arquivo.",
+      };
     }
 
     return { success: true, data: json.data };
   } catch (error: any) {
-    return { success: false, message: error.message || "Erro de conexão ao enviar arquivo." };
+    return {
+      success: false,
+      message: error.message || "Erro de conexão ao enviar arquivo.",
+    };
   }
 }
 
-export async function deleteEventApi(idOrSlug: string): Promise<{ success: boolean; message?: string }> {
+export async function deleteEventApi(
+  idOrSlug: string,
+): Promise<{ success: boolean; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/events/${idOrSlug}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${getAuthToken()}`,
-  }
+        Authorization: `Bearer ${getAuthToken()}`,
+      },
     });
 
     const json = await res.json();
 
     if (!res.ok) {
-      return { success: false, message: json.message || "Erro ao excluir evento." };
+      return {
+        success: false,
+        message: json.message || "Erro ao excluir evento.",
+      };
     }
 
     return { success: true, message: json.message };
   } catch (error: any) {
-    return { success: false, message: error.message || "Erro ao conectar com o servidor." };
+    return {
+      success: false,
+      message: error.message || "Erro ao conectar com o servidor.",
+    };
   }
 }
 // Helper para pegar o token armazenado
@@ -216,6 +280,9 @@ export async function loginApi(email: string, password: string) {
     setAuthToken(json.data.token);
     return { success: true, data: json.data };
   } catch (err: any) {
-    return { success: false, message: err.message || "Erro de conexão com o servidor." };
+    return {
+      success: false,
+      message: err.message || "Erro de conexão com o servidor.",
+    };
   }
 }

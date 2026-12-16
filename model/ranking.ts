@@ -29,5 +29,3 @@ export interface ClubRanking {
   Country?: string;
   [key: string]: any;
 }
-
-

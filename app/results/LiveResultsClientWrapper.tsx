@@ -34,7 +34,10 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
       {/* Search Bar */}
       <div className="relative max-w-md group">
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <Search size={18} className="text-gray-500 group-focus-within:text-triton-red transition-colors" />
+          <Search
+            size={18}
+            className="text-gray-500 group-focus-within:text-triton-red transition-colors"
+          />
         </div>
         <input
           type="text"
@@ -86,13 +89,16 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                       </div>
                     </td>
                     <td className="py-5 px-6 text-xs font-bold text-gray-400 uppercase tracking-wider">
-                      <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-md border 
-                        ${athlete.Contest === "Sprint Distance"
-                          ? "border-white/20 text-black bg-white/75"
-                          : athlete.Contest === "Middle Distance"
-                            ? "border-red-500/30 text-white bg-red-500/30"
-                            : "border-black/20 text-white bg-white/5"
-                        }`}>
+                      <span
+                        className={`text-[10px] font-black uppercase px-2 py-1 rounded-md border 
+                        ${
+                          athlete.Contest === "Sprint Distance"
+                            ? "border-white/20 text-black bg-white/75"
+                            : athlete.Contest === "Middle Distance"
+                              ? "border-red-500/30 text-white bg-red-500/30"
+                              : "border-black/20 text-white bg-white/5"
+                        }`}
+                      >
                         {athlete.Contest}
                       </span>
                     </td>
@@ -110,7 +116,10 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest">
+                  <td
+                    colSpan={5}
+                    className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest"
+                  >
                     No athletes found matching your search.
                   </td>
                 </tr>

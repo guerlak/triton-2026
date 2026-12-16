@@ -7,7 +7,9 @@ const API_BASE_URL =
 
 const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -32,7 +34,7 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
           json.message ||
             (language === "pt-BR"
               ? "Não foi possível realizar a inscrição."
-              : "Could not complete your subscription.")
+              : "Could not complete your subscription."),
         );
         return;
       }
@@ -44,7 +46,7 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
       setErrorMessage(
         language === "pt-BR"
           ? "Erro de conexão. Tente novamente."
-          : "Connection error. Please try again."
+          : "Connection error. Please try again.",
       );
     }
   };
@@ -64,10 +66,14 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
               <h2 className="text-2xl sm:text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 sm:mb-6 leading-tight">
                 {language === "pt-BR" ? "Junte-se ao" : "Join the"}
                 <br />
-                <span className="text-triton-red">{language === "pt-BR" ? "Movimento" : "Movement"}</span>
+                <span className="text-triton-red">
+                  {language === "pt-BR" ? "Movimento" : "Movement"}
+                </span>
               </h2>
               <p className="text-xs sm:text-base text-gray-400 max-w-md leading-relaxed">
-                {language === "pt-BR" ? "Seja o primeiro a receber as datas dos eventos, dicas de treinamento de especialistas e ofertas exclusivas da TRITON World Series." : "Be the first to receive event dates, expert training tips, and exclusive TRITON World Series offers."}
+                {language === "pt-BR"
+                  ? "Seja o primeiro a receber as datas dos eventos, dicas de treinamento de especialistas e ofertas exclusivas da TRITON World Series."
+                  : "Be the first to receive event dates, expert training tips, and exclusive TRITON World Series offers."}
               </p>
             </div>
             <div className="relative">
@@ -92,7 +98,11 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder={language === "pt-BR" ? "Seu melhor e-mail" : "Your best e-mail"}
+                    placeholder={
+                      language === "pt-BR"
+                        ? "Seu melhor e-mail"
+                        : "Your best e-mail"
+                    }
                     className="w-full bg-black border-2 border-white/10 rounded-2xl px-8 py-6 text-lg focus:outline-none focus:border-triton-red transition-all"
                   />
                   {status === "error" && errorMessage && (
@@ -106,7 +116,11 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
                     disabled={status === "loading"}
                     className="w-full bg-white text-black font-black uppercase py-6 rounded-2xl tracking-[0.2em] hover:bg-triton-red hover:text-white transition-all disabled:opacity-60"
                   >
-                    {status === "loading" ? "Sending..." : language === "pt-BR" ? "Inscreva-se agora" : "Subscribe Now"}
+                    {status === "loading"
+                      ? "Sending..."
+                      : language === "pt-BR"
+                        ? "Inscreva-se agora"
+                        : "Subscribe Now"}
                   </button>
                 </form>
               )}

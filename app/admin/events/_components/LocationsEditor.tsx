@@ -64,13 +64,19 @@ export function hydrateLocationsState(locations?: any): LocationsFormState {
   return {
     description: locations.description || "",
     experienceImage:
-      typeof locations.experience?.image === "string" ? locations.experience.image : "",
-    pois: Array.isArray(locations.experience?.pois) ? locations.experience.pois : [],
+      typeof locations.experience?.image === "string"
+        ? locations.experience.image
+        : "",
+    pois: Array.isArray(locations.experience?.pois)
+      ? locations.experience.pois
+      : [],
     logistics: Array.isArray(locations.logistics) ? locations.logistics : [],
     resort: locations.resort
       ? {
           image:
-            typeof locations.resort.image === "string" ? locations.resort.image : "",
+            typeof locations.resort.image === "string"
+              ? locations.resort.image
+              : "",
           title: locations.resort.title || "",
           description: locations.resort.description || "",
           benefits: Array.isArray(locations.resort.benefits)
@@ -109,7 +115,10 @@ interface LocationsEditorProps {
   locations: LocationsFormState;
   eventSlug: string;
   onChange: (next: LocationsFormState) => void;
-  onFeedback?: (feedback: { type: "success" | "error"; message: string }) => void;
+  onFeedback?: (feedback: {
+    type: "success" | "error";
+    message: string;
+  }) => void;
 }
 
 export default function LocationsEditor({
@@ -118,11 +127,13 @@ export default function LocationsEditor({
   onChange,
   onFeedback,
 }: LocationsEditorProps) {
-  const [uploadingField, setUploadingField] = useState<"experience" | "resort" | null>(null);
+  const [uploadingField, setUploadingField] = useState<
+    "experience" | "resort" | null
+  >(null);
 
   const handleUpload = async (
     target: "experience" | "resort",
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -179,7 +190,13 @@ export default function LocationsEditor({
       ...locations,
       logistics: [
         ...locations.logistics,
-        { icon: "Plane", title: "", detail: "", sub: "", color: "from-blue-500/20" },
+        {
+          icon: "Plane",
+          title: "",
+          detail: "",
+          sub: "",
+          color: "from-blue-500/20",
+        },
       ],
     });
   };
@@ -187,7 +204,9 @@ export default function LocationsEditor({
   const updateLogistic = (idx: number, patch: Partial<LogisticItem>) => {
     onChange({
       ...locations,
-      logistics: locations.logistics.map((l, i) => (i === idx ? { ...l, ...patch } : l)),
+      logistics: locations.logistics.map((l, i) =>
+        i === idx ? { ...l, ...patch } : l,
+      ),
     });
   };
 
@@ -213,7 +232,9 @@ export default function LocationsEditor({
       ...locations,
       resort: {
         ...locations.resort,
-        benefits: locations.resort.benefits.map((b, i) => (i === idx ? value : b)),
+        benefits: locations.resort.benefits.map((b, i) =>
+          i === idx ? value : b,
+        ),
       },
     });
   };
@@ -235,7 +256,9 @@ export default function LocationsEditor({
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center space-x-2">
             <Compass className="w-4 h-4 text-[#df1f26]" />
-            <h3 className="text-sm font-semibold text-white">Experience &amp; Points of Interest</h3>
+            <h3 className="text-sm font-semibold text-white">
+              Experience &amp; Points of Interest
+            </h3>
           </div>
           <button
             type="button"
@@ -255,7 +278,9 @@ export default function LocationsEditor({
             <input
               type="text"
               value={locations.experienceImage}
-              onChange={(e) => onChange({ ...locations, experienceImage: e.target.value })}
+              onChange={(e) =>
+                onChange({ ...locations, experienceImage: e.target.value })
+              }
               placeholder="https://..."
               className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26]"
             />
@@ -287,7 +312,10 @@ export default function LocationsEditor({
         </div>
 
         {locations.pois.map((poi, idx) => (
-          <div key={idx} className="p-3 bg-[#1b1b1b] border border-white/10 rounded-xl space-y-2">
+          <div
+            key={idx}
+            className="p-3 bg-[#1b1b1b] border border-white/10 rounded-xl space-y-2"
+          >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
               <select
                 value={poi.icon}
@@ -331,7 +359,9 @@ export default function LocationsEditor({
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center space-x-2">
             <Plane className="w-4 h-4 text-[#df1f26]" />
-            <h3 className="text-sm font-semibold text-white">Travel Logistics</h3>
+            <h3 className="text-sm font-semibold text-white">
+              Travel Logistics
+            </h3>
           </div>
           <button
             type="button"
@@ -344,7 +374,10 @@ export default function LocationsEditor({
         </div>
 
         {locations.logistics.map((item, idx) => (
-          <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center bg-[#1b1b1b] p-3 rounded-xl border border-white/10">
+          <div
+            key={idx}
+            className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center bg-[#1b1b1b] p-3 rounded-xl border border-white/10"
+          >
             <select
               value={item.icon}
               onChange={(e) => updateLogistic(idx, { icon: e.target.value })}
@@ -403,12 +436,16 @@ export default function LocationsEditor({
       <div className="p-5 bg-[#171717] border border-white/10 rounded-2xl space-y-4">
         <div className="flex items-center space-x-2 border-b border-white/10 pb-3">
           <Hotel className="w-4 h-4 text-[#df1f26]" />
-          <h3 className="text-sm font-semibold text-white">Official Hotel / Resort</h3>
+          <h3 className="text-sm font-semibold text-white">
+            Official Hotel / Resort
+          </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">Hotel Title</label>
+            <label className="block text-xs font-medium text-gray-300 mb-1">
+              Hotel Title
+            </label>
             <input
               type="text"
               value={locations.resort.title}
@@ -470,7 +507,9 @@ export default function LocationsEditor({
         )}
 
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">Description</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">
+            Description
+          </label>
           <textarea
             rows={3}
             value={locations.resort.description}
@@ -487,7 +526,9 @@ export default function LocationsEditor({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">Button Text</label>
+            <label className="block text-xs font-medium text-gray-300 mb-1">
+              Button Text
+            </label>
             <input
               type="text"
               value={locations.resort.buttonText}

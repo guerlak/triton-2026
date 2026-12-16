@@ -1,14 +1,20 @@
 import TopFiveAthletes from "@/app/components/event/TopFIveAthletes";
 import AthleteResultsClientWrapper from "@/app/components/event/AthleteResultsClientWrapper";
 
-export default async function AthleteResultsPage({ url, urlTop5 }: { url?: string, urlTop5?: string }) {
+export default async function AthleteResultsPage({
+  url,
+  urlTop5,
+}: {
+  url?: string;
+  urlTop5?: string;
+}) {
   let data = [];
   let dataTop5 = [];
 
   if (url) {
     try {
       const res = await fetch(url, {
-        next: { revalidate: 120 }
+        next: { revalidate: 120 },
       });
       if (res.ok) {
         data = await res.json();
@@ -21,7 +27,7 @@ export default async function AthleteResultsPage({ url, urlTop5 }: { url?: strin
   if (urlTop5) {
     try {
       const res = await fetch(urlTop5, {
-        next: { revalidate: 120 }
+        next: { revalidate: 120 },
       });
       if (res.ok) {
         dataTop5 = await res.json();

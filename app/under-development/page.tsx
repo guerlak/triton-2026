@@ -19,7 +19,10 @@ export default function UnderDevelopmentPage() {
 
       {/* Header */}
       <header className="relative z-10 w-full px-6 py-6 flex justify-between items-center max-w-7xl mx-auto">
-        <Link href="/" className="transition-transform duration-300 hover:scale-105 active:scale-95">
+        <Link
+          href="/"
+          className="transition-transform duration-300 hover:scale-105 active:scale-95"
+        >
           <Image
             src={tritonLogo}
             width={75}
@@ -54,7 +57,10 @@ export default function UnderDevelopmentPage() {
           <div className="absolute inset-0 rounded-full border-2 border-dashed border-triton-red/30 animate-[spin_20s_linear_infinite]" />
 
           <div className="w-20 h-20 rounded-full bg-neutral-900 border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(223,31,38,0.2)]">
-            <Wrench className="text-triton-red animate-[bounce_2s_infinite]" size={32} />
+            <Wrench
+              className="text-triton-red animate-[bounce_2s_infinite]"
+              size={32}
+            />
           </div>
         </div>
 
@@ -70,7 +76,9 @@ export default function UnderDevelopmentPage() {
             <span className="text-triton-red italic">Development</span>
           </h2>
           <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-10">
-            We are currently setting up the track and transitions for this section. The premium experience for this Triton feature is coming soon.
+            We are currently setting up the track and transitions for this
+            section. The premium experience for this Triton feature is coming
+            soon.
           </p>
         </motion.div>
 
@@ -101,7 +109,9 @@ export default function UnderDevelopmentPage() {
 
       {/* Footer / Copyright */}
       <footer className="relative z-10 w-full px-6 py-6 text-center text-xs text-gray-600 max-w-7xl mx-auto">
-        <p>© {new Date().getFullYear()} Triton World Series. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} Triton World Series. All rights reserved.
+        </p>
       </footer>
     </div>
   );

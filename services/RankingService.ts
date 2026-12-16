@@ -1,7 +1,9 @@
 import { IRankingRepo } from "@/repositories/IRankingRepo";
 import { Athlete, ClubRanking } from "@/model/ranking";
 
-export async function fetchGeneralRanking(repo: IRankingRepo): Promise<Athlete[] | null> {
+export async function fetchGeneralRanking(
+  repo: IRankingRepo,
+): Promise<Athlete[] | null> {
   try {
     return await repo.getGeneralRankings();
   } catch (error) {
@@ -10,7 +12,9 @@ export async function fetchGeneralRanking(repo: IRankingRepo): Promise<Athlete[]
   }
 }
 
-export async function fetchLeaderboard(repo: IRankingRepo): Promise<Athlete[] | null> {
+export async function fetchLeaderboard(
+  repo: IRankingRepo,
+): Promise<Athlete[] | null> {
   try {
     return await repo.getLeaderboard();
   } catch (error) {
@@ -19,7 +23,9 @@ export async function fetchLeaderboard(repo: IRankingRepo): Promise<Athlete[] | 
   }
 }
 
-export async function fetchDetails(repo: IRankingRepo): Promise<Athlete[] | null> {
+export async function fetchDetails(
+  repo: IRankingRepo,
+): Promise<Athlete[] | null> {
   try {
     return await repo.getDetails();
   } catch (error) {
@@ -28,7 +34,9 @@ export async function fetchDetails(repo: IRankingRepo): Promise<Athlete[] | null
   }
 }
 
-export async function fetchClubRanking(repo: IRankingRepo): Promise<ClubRanking[] | null> {
+export async function fetchClubRanking(
+  repo: IRankingRepo,
+): Promise<ClubRanking[] | null> {
   try {
     return await repo.getClubRankings();
   } catch (error) {
@@ -36,4 +44,3 @@ export async function fetchClubRanking(repo: IRankingRepo): Promise<ClubRanking[
     return null;
   }
 }
-

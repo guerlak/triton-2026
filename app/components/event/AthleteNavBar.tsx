@@ -29,17 +29,18 @@ const Navbar = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const effectiveClubRanking = clubRankingUrl || clubRankingAPIUrl || rankingClubsUrl;
+  const effectiveClubRanking =
+    clubRankingUrl || clubRankingAPIUrl || rankingClubsUrl;
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 0);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const toggleMenu = () => setIsOpen((prev) => !prev);
 
   const navLinks = [
     { name: "Race Guide", href: "#race-guide" },
@@ -71,9 +72,12 @@ const Navbar = ({
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300
-                ${isScrolled || isOpen ? "bg-black/95 backdrop-blur-md" : "bg-transparent md:bg-black/80"
-        } border-b border-white/10`}>
-
+                ${
+                  isScrolled || isOpen
+                    ? "bg-black/95 backdrop-blur-md"
+                    : "bg-transparent md:bg-black/80"
+                } border-b border-white/10`}
+    >
       <div className="flex justify-between items-center mx-auto px-4 sm:px-6 lg:px-30 h-20 max-w-[1600px]">
         {/* Logo */}
         <Link
@@ -105,12 +109,10 @@ const Navbar = ({
               {link.name}
             </a>
           ))}
-
         </div>
 
         {/* Desktop Buttons */}
         <div className="hidden lg:flex items-center gap-4">
-
           {activeEvent ? (
             <a
               href={liveResultsUrl}
@@ -149,7 +151,6 @@ const Navbar = ({
               <span>Pictures</span>
             </a>
           )}
-
         </div>
 
         {/* Mobile menu button */}
@@ -169,7 +170,12 @@ const Navbar = ({
                 stroke="currentColor"
                 aria-hidden="true"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
             ) : (
               <svg
@@ -180,7 +186,12 @@ const Navbar = ({
                 stroke="currentColor"
                 aria-hidden="true"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             )}
           </button>
@@ -189,8 +200,11 @@ const Navbar = ({
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`md:hidden fixed inset-x-0 top-20 bg-black transition-all duration-500 ease-in-out overflow-y-auto ${isOpen ? "h-[calc(100vh-80px)] opacity-100 translate-y-0" : "h-0 opacity-0 -translate-y-10 pointer-events-none"
-          }`}
+        className={`md:hidden fixed inset-x-0 top-20 bg-black transition-all duration-500 ease-in-out overflow-y-auto ${
+          isOpen
+            ? "h-[calc(100vh-80px)] opacity-100 translate-y-0"
+            : "h-0 opacity-0 -translate-y-10 pointer-events-none"
+        }`}
       >
         <div className="px-6 py-12 flex flex-col items-center gap-8 min-h-full">
           <div className="flex flex-col items-center gap-6 w-full max-w-xs border-b border-white/10 pb-6">
@@ -232,7 +246,6 @@ const Navbar = ({
               <ExternalLink className="w-4 h-4" />
             </a>
           )}
-
         </div>
       </div>
     </nav>
@@ -240,4 +253,3 @@ const Navbar = ({
 };
 
 export default Navbar;
-

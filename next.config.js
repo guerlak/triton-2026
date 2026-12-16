@@ -19,7 +19,11 @@ const nextConfig = {
 
   // Production source maps
   productionBrowserSourceMaps: false,
+
+  // Optimize barrel file imports (lucide-react, framer-motion)
+  experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
 };
 
 module.exports = nextConfig;
-    

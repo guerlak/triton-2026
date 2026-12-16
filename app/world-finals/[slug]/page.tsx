@@ -34,14 +34,15 @@ export async function generateMetadata({
   }
 
   const title = `TRITON World Finals ${data.year} | ${data.location}, ${data.country}`;
-  const description = `The official TRITON World Championship Finals ${data.year} in ${data.venue || data.location
-    }, ${data.country}. The season climax awarding 3× ranking points to crown the world champions across all distances.`;
+  const description = `The official TRITON World Championship Finals ${data.year} in ${
+    data.venue || data.location
+  }, ${data.country}. The season climax awarding 3× ranking points to crown the world champions across all distances.`;
 
   const ogImage =
     typeof data.hero?.backgroundImage === "string"
       ? data.hero.backgroundImage
       : (data.hero?.backgroundImage as { src?: string })?.src ||
-      "/images/og-image.jpg";
+        "/images/og-image.jpg";
 
   return {
     title,
@@ -58,7 +59,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt: `${data.title} ${data.year}`,
-        }
+        },
       ],
     },
     twitter: {
@@ -69,8 +70,11 @@ export async function generateMetadata({
     },
   };
 }
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
 
   const data = WORLDFINALS_DATA_MAP[slug];
@@ -85,13 +89,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     { name: "Schedule", href: "#schedule" },
     { name: "Location", href: "#locations" },
     { name: "Global Ranking", href: "/ranking" },
-
   ];
 
   return (
     <>
       <CustomNavbar
-
         links={navLinks}
         actions={
           <>
@@ -101,7 +103,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             >
               Athlete Area
             </Link> */}
-            {data.registrationLink && data.registrationStatus !== "Closed" && data.registrationStatus !== "Hold" ? (
+            {data.registrationLink &&
+            data.registrationStatus !== "Closed" &&
+            data.registrationStatus !== "Hold" ? (
               <a
                 href={data.registrationLink}
                 target="_blank"
@@ -110,7 +114,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               >
                 Register Now
               </a>
-            ) : ""}
+            ) : (
+              ""
+            )}
           </>
         }
       />
@@ -119,12 +125,26 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <CountdownSectionEvent data={data} />
         <WorldFinalsJourneySection language={data.language} />
         {/* <InfoSectionTriton1 eventFormat={data.eventFormat} language={data.language} /> */}
-        <FormatsSectionTriton1 formats={data.formats} language={data.language} />
+        <FormatsSectionTriton1
+          formats={data.formats}
+          language={data.language}
+        />
         {data.extraEvent && <ExtraEvent {...data.extraEvent} />}
         <ScheduleSection schedule={data.schedule} language={data.language} />
         <LocationsSection locations={data.locations} language={data.language} />
-        {data.afterMovie?.youtubeSrc && <AfterMovie youtubeSrc={data.afterMovie.youtubeSrc} language={data.language} />}
-        {data.testimonial && <Testimonials testimonials={data.testimonial.testimonials} youtubeSrc={data.testimonial.youtubeSrc} language={data.language} />}
+        {data.afterMovie?.youtubeSrc && (
+          <AfterMovie
+            youtubeSrc={data.afterMovie.youtubeSrc}
+            language={data.language}
+          />
+        )}
+        {data.testimonial && (
+          <Testimonials
+            testimonials={data.testimonial.testimonials}
+            youtubeSrc={data.testimonial.youtubeSrc}
+            language={data.language}
+          />
+        )}
         <ShopSection language={data.language} />
         <NewsletterSection language={data.language} />
         {data.partners && <PartnersSectionEvent partners={data.partners} />}

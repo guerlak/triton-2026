@@ -13,7 +13,10 @@ import {
   RefreshCw,
   AlertCircle,
 } from "lucide-react";
-import { getAdminEventsFromApi, deleteEventApi } from "@/services/backendEventService";
+import {
+  getAdminEventsFromApi,
+  deleteEventApi,
+} from "@/services/backendEventService";
 import CountryFlag from "@/app/ui/CountryFlag";
 import { EventData } from "@/eventdata";
 
@@ -43,7 +46,7 @@ export default function AdminEventsListPage() {
 
   const handleDelete = async (event: EventData) => {
     const confirmDelete = window.confirm(
-      `Are you sure you want to delete the event "${event.title}" (${event.slug})? This action cannot be undone in the database.`
+      `Are you sure you want to delete the event "${event.title}" (${event.slug})? This action cannot be undone in the database.`,
     );
     if (!confirmDelete) return;
 
@@ -75,7 +78,6 @@ export default function AdminEventsListPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white flex items-center space-x-2">
             <span>Event Management</span>
-
           </h1>
           <p className="text-sm text-gray-400 mt-1">
             Create, view, and manage official TRITON World Series events.
@@ -89,7 +91,9 @@ export default function AdminEventsListPage() {
             className="p-2.5 rounded-lg border border-white/10 hover:border-white/20 text-gray-300 hover:text-white transition disabled:opacity-50"
             title="Reload events"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[#df1f26]" : ""}`} />
+            <RefreshCw
+              className={`w-4 h-4 ${loading ? "animate-spin text-[#df1f26]" : ""}`}
+            />
           </button>
 
           <Link
@@ -126,12 +130,16 @@ export default function AdminEventsListPage() {
       {loading ? (
         <div className="py-20 text-center">
           <RefreshCw className="w-8 h-8 text-[#df1f26] animate-spin mx-auto mb-3" />
-          <p className="text-sm text-gray-400">Loading events from PostgreSQL...</p>
+          <p className="text-sm text-gray-400">
+            Loading events from PostgreSQL...
+          </p>
         </div>
       ) : filteredEvents.length === 0 ? (
         <div className="py-20 text-center border border-dashed border-white/10 rounded-2xl bg-[#121212]/50">
           <Calendar className="w-12 h-12 text-gray-600 mx-auto mb-3" />
-          <h3 className="text-base font-semibold text-white">No events found</h3>
+          <h3 className="text-base font-semibold text-white">
+            No events found
+          </h3>
           <p className="text-sm text-gray-400 max-w-sm mx-auto mt-1 mb-5">
             {searchTerm
               ? "No results match your search."
@@ -179,27 +187,33 @@ export default function AdminEventsListPage() {
                       {event.eventFormat}
                     </span>
                     <span
-                      className={`text-[11px] font-semibold px-2 py-0.5 rounded shadow backdrop-blur-md ${event.status === "Confirmed"
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded shadow backdrop-blur-md ${
+                        event.status === "Confirmed"
                           ? "bg-emerald-500/80 text-white"
                           : event.status === "Completed"
                             ? "bg-blue-500/80 text-white"
                             : "bg-amber-500/80 text-white"
-                        }`}
+                      }`}
                     >
                       {event.status}
                     </span>
                     <span
-                      className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded shadow backdrop-blur-md ${event.isPublished === false
+                      className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded shadow backdrop-blur-md ${
+                        event.isPublished === false
                           ? "bg-zinc-800/90 text-amber-300 border border-amber-400/40"
                           : "bg-emerald-950/90 text-emerald-300 border border-emerald-400/40"
-                        }`}
+                      }`}
                     >
                       {event.isPublished === false ? "Draft" : "Published"}
                     </span>
                   </div>
 
                   <div className="absolute top-3 right-3 drop-shadow">
-                    <CountryFlag flag={event.flag} country={event.country} className="w-6 h-4" />
+                    <CountryFlag
+                      flag={event.flag}
+                      country={event.country}
+                      className="w-6 h-4"
+                    />
                   </div>
 
                   {/* Title overlay */}
@@ -218,12 +232,16 @@ export default function AdminEventsListPage() {
                   <div className="space-y-2 text-xs text-gray-400">
                     <div className="flex items-center space-x-2">
                       <Calendar className="w-3.5 h-3.5 text-[#df1f26]" />
-                      <span className="text-gray-200">{event.fullDateText || event.dateText} ({event.year})</span>
+                      <span className="text-gray-200">
+                        {event.fullDateText || event.dateText} ({event.year})
+                      </span>
                     </div>
 
                     <div className="flex items-center space-x-2">
                       <MapPin className="w-3.5 h-3.5 text-gray-400" />
-                      <span>{event.location}, {event.country}</span>
+                      <span>
+                        {event.location}, {event.country}
+                      </span>
                     </div>
 
                     <div className="text-[11px] text-zinc-500 font-mono">
@@ -259,7 +277,9 @@ export default function AdminEventsListPage() {
                         title="Delete event"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>{deletingId === event.id ? "Deleting..." : "Delete"}</span>
+                        <span>
+                          {deletingId === event.id ? "Deleting..." : "Delete"}
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -272,4 +292,3 @@ export default function AdminEventsListPage() {
     </div>
   );
 }
-

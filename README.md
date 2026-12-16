@@ -39,17 +39,20 @@
 ### Installation
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/your-username/triton-landing-page-2026.git
    cd triton-landing-page-2026
    ```
 
 2. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 3. **Run the development server:**
+
    ```bash
    npm run dev
    ```
@@ -76,12 +79,14 @@
 ## ⚙️ Data Fetching Strategy
 
 The project utilizes **Next.js Server Components** for efficient data handling:
+
 - **Global Ranking**: Fetched server-side with a 1-hour revalidation window (`revalidate: 3600`) to ensure fresh data while optimizing performance and respecting API rate limits.
 - **Client Interactivity**: Components like `RankingClientWrapper` use React's client-side hooks to handle modals, animations, and detailed athlete views.
 
 ## 🎨 Design Philosophy
 
 The project follows the **Triton Brand Identity**:
+
 - **Black Background**: Representing strength and depth.
 - **Triton Red (#E11D48)**: Symbolizing passion, energy, and the "Red Zone" of endurance.
 - **Glassmorphism**: Using `backdrop-blur` and subtle borders to create a layered, modern architectural feel.

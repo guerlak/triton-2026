@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
 import Link from "next/link";
@@ -11,14 +10,23 @@ interface CalendarSectionProps {
   language?: string;
 }
 
-const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "en" }) => {
+const CalendarSection: React.FC<CalendarSectionProps> = ({
+  events,
+  language = "en",
+}) => {
   const t = getHomeDict(language).calendar;
-  const sourceEvents = events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
+  const sourceEvents =
+    events && events.length > 0 ? events : Object.values(EVENT_DATA_MAP);
   const calendarEvents = [...sourceEvents]
     .sort((a, b) => (a.targetDate || "").localeCompare(b.targetDate || ""))
     .map((event) => ({
       date: event.dateText,
-      location: event.title === "Rio de Janeiro" ? "Rio de Janeiro, RJ" : event.title === "Salvador" ? "Salvador, BA" : event.title,
+      location:
+        event.title === "Rio de Janeiro"
+          ? "Rio de Janeiro, RJ"
+          : event.title === "Salvador"
+            ? "Salvador, BA"
+            : event.title,
       country: event.country,
       flag: event.flag,
       status: event.status,
@@ -32,11 +40,14 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "e
 
   const events2026 = calendarEvents.filter((e) => e.year === currentYear);
   const eventsFuture = calendarEvents.filter(
-    (e) => e.year > currentYear || e.status === "Planned"
+    (e) => e.year > currentYear || e.status === "Planned",
   );
 
   return (
-    <section id="calendar" className="py-10 sm:py-16 md:py-24 bg-triton-gray relative">
+    <section
+      id="calendar"
+      className="py-10 sm:py-16 md:py-24 bg-triton-gray relative"
+    >
       <div className="absolute top-0 left-0 w-full h-20 bg-linear-to-b from-black to-transparent"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,8 +64,13 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "e
             <p className="text-lg sm:text-xl font-bold text-white">
               {t.getReady}
             </p>
-            <p className="text-gray-400 text-xs sm:text-sm mb-2">{t.nationalities}</p>
-            <Link href="/events" className="text-triton-red text-sm sm:text-base font-bold uppercase hover:opacity-75">
+            <p className="text-gray-400 text-xs sm:text-sm mb-2">
+              {t.nationalities}
+            </p>
+            <Link
+              href="/events"
+              className="text-triton-red text-sm sm:text-base font-bold uppercase hover:opacity-75"
+            >
               {t.checkGlobalCalendar} &rarr;
             </Link>
           </div>
@@ -76,7 +92,11 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "e
               >
                 <div>
                   <div className="flex justify-between items-start mb-3 sm:mb-4">
-                    <CountryFlag flag={event.flag} country={event.country} className="w-8 h-6" />
+                    <CountryFlag
+                      flag={event.flag}
+                      country={event.country}
+                      className="w-8 h-6"
+                    />
                     <div className="flex gap-1.5">
                       {event.status === "Completed" && (
                         <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 sm:py-1 rounded uppercase">
@@ -98,18 +118,22 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "e
                   <h5 className="text-lg sm:text-xl font-black text-white uppercase mb-1">
                     {event.location}
                   </h5>
-                  <p className="text-gray-500 text-xs sm:text-sm">{event.country}</p>
+                  <p className="text-gray-500 text-xs sm:text-sm">
+                    {event.country}
+                  </p>
                   <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 mt-3 sm:mt-4 rounded uppercase">
                     {event.format}
                   </span>
                 </div>
 
                 <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-white/5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                  <Link href={`/events/${event.eventFormat}/${event.slug}`} className="text-triton-red sm:text-white text-xs font-bold uppercase hover:text-triton-red flex items-center gap-1">
+                  <Link
+                    href={`/events/${event.eventFormat}/${event.slug}`}
+                    className="text-triton-red sm:text-white text-xs font-bold uppercase hover:text-triton-red flex items-center gap-1"
+                  >
                     {t.moreInfo} &rarr;
                   </Link>
                 </div>
-
               </div>
             ))}
           </div>
@@ -125,7 +149,11 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({ events, language = "e
                 key={idx}
                 className="flex items-center bg-white/5 px-2.5 py-1 sm:px-6 sm:py-3 rounded-full border border-white/5 hover:border-white/20 transition-colors"
               >
-                <CountryFlag flag={event.flag} country={event.country} className="mr-1.5 sm:mr-3 w-5 h-3.5 sm:w-8 sm:h-6" />
+                <CountryFlag
+                  flag={event.flag}
+                  country={event.country}
+                  className="mr-1.5 sm:mr-3 w-5 h-3.5 sm:w-8 sm:h-6"
+                />
                 <p className="font-bold text-white uppercase text-[10px] sm:text-sm tracking-wide">
                   {event.location}
                 </p>

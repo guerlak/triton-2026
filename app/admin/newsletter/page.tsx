@@ -68,7 +68,8 @@ export default function AdminNewsletterPage() {
             <span>Newsletter Subscribers</span>
           </h1>
           <p className="text-xs text-gray-400 mt-1">
-            {subscribers.length} total subscriber{subscribers.length === 1 ? "" : "s"}
+            {subscribers.length} total subscriber
+            {subscribers.length === 1 ? "" : "s"}
           </p>
         </div>
 
@@ -114,8 +115,12 @@ export default function AdminNewsletterPage() {
                   key={sub.id}
                   className="border-b border-white/5 hover:bg-white/5 transition-colors text-sm"
                 >
-                  <td className="py-3.5 px-5 text-white font-medium">{sub.email}</td>
-                  <td className="py-3.5 px-5 text-gray-400 font-mono text-xs">{sub.language}</td>
+                  <td className="py-3.5 px-5 text-white font-medium">
+                    {sub.email}
+                  </td>
+                  <td className="py-3.5 px-5 text-gray-400 font-mono text-xs">
+                    {sub.language}
+                  </td>
                   <td className="py-3.5 px-5 text-gray-400 text-xs">
                     {new Date(sub.createdAt).toLocaleString()}
                   </td>

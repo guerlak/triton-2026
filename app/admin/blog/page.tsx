@@ -22,7 +22,9 @@ export default function AdminBlogListPage() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"All" | "Published" | "Draft">("All");
+  const [statusFilter, setStatusFilter] = useState<
+    "All" | "Published" | "Draft"
+  >("All");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,7 +47,7 @@ export default function AdminBlogListPage() {
 
   const handleDelete = async (post: BlogPost) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${post.title}" (${post.slug})? This action cannot be undone.`
+      `Are you sure you want to delete "${post.title}" (${post.slug})? This action cannot be undone.`,
     );
     if (!confirmed) return;
 
@@ -61,7 +63,8 @@ export default function AdminBlogListPage() {
   };
 
   const filteredPosts = posts.filter((post) => {
-    const matchesStatus = statusFilter === "All" || post.status === statusFilter;
+    const matchesStatus =
+      statusFilter === "All" || post.status === statusFilter;
     const q = searchTerm.toLowerCase();
     const matchesQuery =
       post.title.toLowerCase().includes(q) ||
@@ -93,7 +96,9 @@ export default function AdminBlogListPage() {
             className="p-2.5 rounded-lg border border-white/10 hover:border-white/20 text-gray-300 hover:text-white transition disabled:opacity-50"
             title="Reload articles"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[#df1f26]" : ""}`} />
+            <RefreshCw
+              className={`w-4 h-4 ${loading ? "animate-spin text-[#df1f26]" : ""}`}
+            />
           </button>
 
           <Link
@@ -152,7 +157,9 @@ export default function AdminBlogListPage() {
       ) : filteredPosts.length === 0 ? (
         <div className="py-20 text-center border border-dashed border-white/10 rounded-2xl bg-[#121212]/50">
           <FileText className="w-12 h-12 text-gray-600 mx-auto mb-3" />
-          <h3 className="text-base font-semibold text-white">No articles found</h3>
+          <h3 className="text-base font-semibold text-white">
+            No articles found
+          </h3>
           <p className="text-sm text-gray-400 max-w-sm mx-auto mt-1 mb-5">
             {searchTerm || statusFilter !== "All"
               ? "No articles match your current filters."
@@ -208,11 +215,15 @@ export default function AdminBlogListPage() {
                     {post.title}
                   </h3>
                   {post.excerpt && (
-                    <p className="text-xs text-gray-400 line-clamp-2">{post.excerpt}</p>
+                    <p className="text-xs text-gray-400 line-clamp-2">
+                      {post.excerpt}
+                    </p>
                   )}
                   <div className="text-[11px] text-zinc-500">
                     By {post.authorName} ·{" "}
-                    {new Date(post.publishedAt || post.createdAt).toLocaleDateString("en-US", {
+                    {new Date(
+                      post.publishedAt || post.createdAt,
+                    ).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
                       year: "numeric",
@@ -249,7 +260,9 @@ export default function AdminBlogListPage() {
                       className="text-xs text-red-400 hover:text-red-300 flex items-center space-x-1 p-1.5 rounded hover:bg-red-500/10 transition disabled:opacity-50"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      <span>{deletingId === post.id ? "Deleting..." : "Delete"}</span>
+                      <span>
+                        {deletingId === post.id ? "Deleting..." : "Delete"}
+                      </span>
                     </button>
                   </div>
                 </div>

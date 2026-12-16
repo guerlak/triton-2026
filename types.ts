@@ -1,6 +1,6 @@
 export enum EventFormat {
-  TRITON_1 = 'TRITON 1',
-  TRITON_3 = 'TRITON 3'
+  TRITON_1 = "TRITON 1",
+  TRITON_3 = "TRITON 3",
 }
 
 export interface Distance {
@@ -15,7 +15,7 @@ export interface CalendarEvent {
   location: string;
   country: string;
   flag: string; // Emoji or code
-  status: 'Confirmed' | 'Planned' | 'Completed';
+  status: "Confirmed" | "Planned" | "Completed";
   year: number;
   format: string;
   eventFormat?: string;

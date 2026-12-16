@@ -19,7 +19,10 @@ export default function NotFound() {
 
       {/* Header */}
       <header className="relative z-10 w-full px-6 py-6 flex justify-between items-center max-w-7xl mx-auto">
-        <Link href="/" className="transition-transform duration-300 hover:scale-105 active:scale-95">
+        <Link
+          href="/"
+          className="transition-transform duration-300 hover:scale-105 active:scale-95"
+        >
           <Image
             src={tritonLogo}
             width={75}
@@ -80,7 +83,9 @@ export default function NotFound() {
             You've gone off track
           </h2>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-10">
-            Looks like you took a wrong turn at the transition zone. The page you are looking for does not exist or has been relocated to another course.
+            Looks like you took a wrong turn at the transition zone. The page
+            you are looking for does not exist or has been relocated to another
+            course.
           </p>
         </motion.div>
 
@@ -111,7 +116,9 @@ export default function NotFound() {
 
       {/* Footer / Copyright */}
       <footer className="relative z-10 w-full px-6 py-6 text-center text-xs text-gray-600 max-w-7xl mx-auto">
-        <p>© {new Date().getFullYear()} Triton World Series. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} Triton World Series. All rights reserved.
+        </p>
       </footer>
     </div>
   );

@@ -39,7 +39,8 @@ export default async function BlogIndexPage() {
             Stories &amp; <span className="text-triton-red">Insights</span>
           </h1>
           <p className="text-xs sm:text-base md:text-lg text-gray-400">
-            Athlete stories, race previews, and official updates from the TRITON World Series.
+            Athlete stories, race previews, and official updates from the TRITON
+            World Series.
           </p>
         </div>
         <RedLine />
@@ -49,7 +50,9 @@ export default async function BlogIndexPage() {
         {posts.length === 0 ? (
           <div className="py-20 text-center border border-dashed border-white/10 rounded-3xl bg-[#141414]">
             <FileText className="w-12 h-12 text-gray-600 mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-white uppercase">No articles published yet</h2>
+            <h2 className="text-xl font-bold text-white uppercase">
+              No articles published yet
+            </h2>
             <p className="text-xs sm:text-sm text-gray-400 mt-2">
               Check back soon for new stories and training articles.
             </p>
@@ -67,6 +70,7 @@ export default async function BlogIndexPage() {
                     <img
                       src={featuredPost.coverImage}
                       alt={featuredPost.title}
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   ) : (
@@ -103,7 +107,7 @@ export default async function BlogIndexPage() {
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-triton-red" />
                         {new Date(
-                          featuredPost.publishedAt || featuredPost.createdAt
+                          featuredPost.publishedAt || featuredPost.createdAt,
                         ).toLocaleDateString("en-US", {
                           month: "short",
                           day: "numeric",
@@ -135,6 +139,8 @@ export default async function BlogIndexPage() {
                         <img
                           src={post.coverImage}
                           alt={post.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                       ) : (
@@ -162,7 +168,7 @@ export default async function BlogIndexPage() {
                       <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
                         <span>
                           {new Date(
-                            post.publishedAt || post.createdAt
+                            post.publishedAt || post.createdAt,
                           ).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",

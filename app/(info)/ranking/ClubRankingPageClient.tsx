@@ -32,24 +32,29 @@ export interface NormalizedClub {
   rank: number;
 }
 
-// Extrai o código do país (ex: BR, PT, ES, US) a partir de strings como "[img:/graphics/flags/BR.svg]" ou "BR"
+const TWO_LETTER_ISO_RE = /^[A-Za-z]{2}$/;
+const FLAG_PATH_ISO_RE = /\/([A-Za-z]{2})\.(?:svg|png|webp|jpg)/i;
+const ISOLATED_ISO_RE = /\b([A-Z]{2})\b/;
+const REGION_DISPLAY_NAMES =
+  typeof Intl !== "undefined" && typeof Intl.DisplayNames !== "undefined"
+    ? new Intl.DisplayNames(["en"], { type: "region" })
+    : null;
+
+// Extract 2-letter ISO country code from strings like "[img:/graphics/flags/BR.svg]" or "BR"
 export function extractCountryCode(rawFlag?: string | null): string {
   if (!rawFlag) return "";
   const cleaned = rawFlag.trim();
 
-  // Se já for código ISO de 2 letras
-  if (/^[A-Za-z]{2}$/.test(cleaned)) {
+  if (TWO_LETTER_ISO_RE.test(cleaned)) {
     return cleaned.toUpperCase();
   }
 
-  // Se estiver no formato de imagem "[img:/graphics/flags/BR.svg]" ou "/flags/BR.svg"
-  const match = cleaned.match(/\/([A-Za-z]{2})\.(?:svg|png|webp|jpg)/i);
+  const match = cleaned.match(FLAG_PATH_ISO_RE);
   if (match) {
     return match[1].toUpperCase();
   }
 
-  // Tenta capturar duas letras maiúsculas isoladas
-  const isoMatch = cleaned.match(/\b([A-Z]{2})\b/);
+  const isoMatch = cleaned.match(ISOLATED_ISO_RE);
   if (isoMatch) {
     return isoMatch[1].toUpperCase();
   }
@@ -57,38 +62,53 @@ export function extractCountryCode(rawFlag?: string | null): string {
   return "";
 }
 
-// Obtém nome legível do país em inglês
+// Resolve English country display name using hoisted Intl.DisplayNames instance
 function getCountryName(countryCode: string): string {
   if (!countryCode) return "Global";
   try {
-    const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-    return regionNames.of(countryCode) || countryCode;
+    return REGION_DISPLAY_NAMES?.of(countryCode) || countryCode;
   } catch {
     return countryCode;
   }
 }
 
-export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClientProps) {
+export function ClubRankingPageClient({
+  initialClubs = [],
+}: ClubRankingPageClientProps) {
   const [search, setSearch] = useState("");
   const [countryFilter, setCountryFilter] = useState("All");
-  const [sortOrder, setSortOrder] = useState<"points-desc" | "points-asc" | "name-asc">("points-desc");
+  const [sortOrder, setSortOrder] = useState<
+    "points-desc" | "points-asc" | "name-asc"
+  >("points-desc");
   const [selectedClub, setSelectedClub] = useState<NormalizedClub | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Normalização e cálculo de ranking sequencial
   const normalizedClubs = useMemo<NormalizedClub[]>(() => {
-
     const list = Array.isArray(initialClubs) ? initialClubs : [];
 
     const mapped = list.map((item, idx) => {
-      const name = item.Club || item.club || item.name || item.Nome || `Club #${idx + 1}`;
-      const pointsRaw = item["Total Points"] ?? item.TotalPoints ?? item.total_points ?? item.points ?? item.Points ?? 0;
+      const name =
+        item.Club || item.club || item.name || item.Nome || `Club #${idx + 1}`;
+      const pointsRaw =
+        item["Total Points"] ??
+        item.TotalPoints ??
+        item.total_points ??
+        item.points ??
+        item.Points ??
+        0;
       const numPoints =
         typeof pointsRaw === "number"
           ? pointsRaw
           : parseFloat(String(pointsRaw).replace(/[^\d.-]/g, "")) || 0;
 
-      const rawFlag = item.NationFlag || item.Flag || item.Nation || item.Country || item.bandeira || "";
+      const rawFlag =
+        item.NationFlag ||
+        item.Flag ||
+        item.Nation ||
+        item.Country ||
+        item.bandeira ||
+        "";
       const countryCode = extractCountryCode(rawFlag);
       const countryName = getCountryName(countryCode);
 
@@ -105,15 +125,15 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
     });
 
     // Ordenar primeiro por pontos decrescente para atribuir posições oficiais (Rank)
-    const rankedList = [...mapped].sort((a, b) => b.totalPoints - a.totalPoints);
+    const rankedList = [...mapped].sort(
+      (a, b) => b.totalPoints - a.totalPoints,
+    );
     rankedList.forEach((club, index) => {
       club.rank = index + 1;
     });
 
     return rankedList;
   }, [initialClubs]);
-
-
 
   // Filtragem e ordenação na visualização
   const filteredClubs = useMemo(() => {
@@ -124,7 +144,8 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
           club.countryName.toLowerCase().includes(search.toLowerCase()) ||
           club.countryCode.toLowerCase().includes(search.toLowerCase());
 
-        const matchesCountry = countryFilter === "All" || club.countryName === countryFilter;
+        const matchesCountry =
+          countryFilter === "All" || club.countryName === countryFilter;
 
         return matchesSearch && matchesCountry;
       })
@@ -158,8 +179,8 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
           Club <span className="text-triton-red italic">Ranking</span>
         </h2>
         <p className="text-xs sm:text-base md:text-lg text-gray-400 max-w-2xl italic">
-          Official club standings for this Stage. Track which triathlon
-          teams and clubs lead the scoreboard.
+          Official club standings for this Stage. Track which triathlon teams
+          and clubs lead the scoreboard.
         </p>
       </div>
 
@@ -185,30 +206,35 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
                   key={club.id}
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className={`shrink-0 w-[60vw] sm:w-auto max-w-[320px] sm:max-w-none min-w-[240px] sm:min-w-0 snap-start relative p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border transition-all ${isFirst
-                    ? "bg-linear-to-b from-triton-red/20 via-neutral-900/90 to-neutral-900 border-triton-red/40 shadow-xl shadow-triton-red/10"
-                    : isSecond
-                      ? "bg-linear-to-b from-white/10 via-neutral-900/90 to-neutral-900 border-white/20 shadow-lg"
-                      : "bg-linear-to-b from-amber-500/10 via-neutral-900/90 to-neutral-900 border-amber-500/20 shadow-lg"
-                    }`}
+                  className={`shrink-0 w-[60vw] sm:w-auto max-w-[320px] sm:max-w-none min-w-[240px] sm:min-w-0 snap-start relative p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border transition-all ${
+                    isFirst
+                      ? "bg-linear-to-b from-triton-red/20 via-neutral-900/90 to-neutral-900 border-triton-red/40 shadow-xl shadow-triton-red/10"
+                      : isSecond
+                        ? "bg-linear-to-b from-white/10 via-neutral-900/90 to-neutral-900 border-white/20 shadow-lg"
+                        : "bg-linear-to-b from-amber-500/10 via-neutral-900/90 to-neutral-900 border-amber-500/20 shadow-lg"
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
                     <span
-                      className={`inline-flex items-center justify-center w-7 h-7 sm:w-10 sm:h-10 rounded-full font-black text-xs sm:text-sm ${isFirst
-                        ? "bg-amber-400 text-black shadow-md shadow-amber-500/20"
-                        : isSecond
-                          ? "bg-slate-300 text-black shadow-sm"
-                          : club.rank === 3
-                            ? "bg-amber-700 text-white shadow-sm"
-                            : "text-gray-300 bg-white/10"
-                        }`}
+                      className={`inline-flex items-center justify-center w-7 h-7 sm:w-10 sm:h-10 rounded-full font-black text-xs sm:text-sm ${
+                        isFirst
+                          ? "bg-amber-400 text-black shadow-md shadow-amber-500/20"
+                          : isSecond
+                            ? "bg-slate-300 text-black shadow-sm"
+                            : club.rank === 3
+                              ? "bg-amber-700 text-white shadow-sm"
+                              : "text-gray-300 bg-white/10"
+                      }`}
                     >
                       {club.rank}
                     </span>
 
                     <div className="flex items-center gap-1.5 sm:gap-2">
                       {club.countryCode ? (
-                        <CountryFlag countryCode={club.countryCode} className="w-5 sm:w-6 h-3.5 sm:h-4 shadow-sm" />
+                        <CountryFlag
+                          countryCode={club.countryCode}
+                          className="w-5 sm:w-6 h-3.5 sm:h-4 shadow-sm"
+                        />
                       ) : (
                         <Globe className="w-4 h-4 text-gray-500" />
                       )}
@@ -247,9 +273,13 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-black/60 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 border-b border-white/10">
-                <th className="py-3 sm:py-3.5 md:py-5 px-2.5 sm:px-4 md:px-6 text-center w-12 sm:w-14 md:w-20">POS</th>
+                <th className="py-3 sm:py-3.5 md:py-5 px-2.5 sm:px-4 md:px-6 text-center w-12 sm:w-14 md:w-20">
+                  POS
+                </th>
                 <th className="py-3 sm:py-3.5 md:py-5 px-2.5 sm:px-4">Club</th>
-                <th className="py-3 sm:py-3.5 md:py-5 px-2.5 sm:px-4 hidden sm:table-cell">Country</th>
+                <th className="py-3 sm:py-3.5 md:py-5 px-2.5 sm:px-4 hidden sm:table-cell">
+                  Country
+                </th>
                 <th className="py-3 sm:py-3.5 md:py-5 px-2.5 sm:px-4 text-center text-triton-red">
                   Total Points
                 </th>
@@ -265,14 +295,15 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
                     {/* Posição no Ranking */}
                     <td className="py-2.5 sm:py-3 md:py-4 px-2 sm:px-3 md:px-6 text-center whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full font-black text-[10px] sm:text-xs ${club.rank === 1
-                          ? "bg-amber-400 text-black shadow-md shadow-amber-500/20"
-                          : club.rank === 2
-                            ? "bg-slate-300 text-black shadow-sm"
-                            : club.rank === 3
-                              ? "bg-amber-700 text-white shadow-sm"
-                              : "border border-white/10 text-gray-400 bg-white/5"
-                          }`}
+                        className={`inline-flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full font-black text-[10px] sm:text-xs ${
+                          club.rank === 1
+                            ? "bg-amber-400 text-black shadow-md shadow-amber-500/20"
+                            : club.rank === 2
+                              ? "bg-slate-300 text-black shadow-sm"
+                              : club.rank === 3
+                                ? "bg-amber-700 text-white shadow-sm"
+                                : "border border-white/10 text-gray-400 bg-white/5"
+                        }`}
                       >
                         {club.rank}
                       </span>
@@ -282,7 +313,10 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
                     <td className="py-2.5 sm:py-3 md:py-4 px-2.5 sm:px-4">
                       <div className="flex items-center gap-2 sm:gap-3">
                         {club.countryCode ? (
-                          <CountryFlag countryCode={club.countryCode} className="w-5 sm:w-6 h-3.5 sm:h-4 shadow-sm shrink-0" />
+                          <CountryFlag
+                            countryCode={club.countryCode}
+                            className="w-5 sm:w-6 h-3.5 sm:h-4 shadow-sm shrink-0"
+                          />
                         ) : (
                           <Globe className="w-4 h-4 text-gray-500 shrink-0" />
                         )}
@@ -314,7 +348,10 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
                 ))
               ) : (
                 <tr>
-                  <td colSpan={4} className="py-12 sm:py-16 text-center text-gray-500 font-bold uppercase tracking-widest text-xs sm:text-sm">
+                  <td
+                    colSpan={4}
+                    className="py-12 sm:py-16 text-center text-gray-500 font-bold uppercase tracking-widest text-xs sm:text-sm"
+                  >
                     <div className="flex flex-col items-center justify-center gap-3">
                       <Users className="w-8 h-8 text-gray-600" />
                       <p>No clubs found matching the criteria.</p>
@@ -326,7 +363,6 @@ export function ClubRankingPageClient({ initialClubs = [] }: ClubRankingPageClie
           </table>
         </div>
       </div>
-
     </div>
   );
 }

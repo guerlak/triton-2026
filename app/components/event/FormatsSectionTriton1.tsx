@@ -1,7 +1,16 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import { Waves, Bike, PersonStanding, Users, User, Shuffle, MapPin, Trophy } from "lucide-react";
+import {
+  Waves,
+  Bike,
+  PersonStanding,
+  Users,
+  User,
+  Shuffle,
+  MapPin,
+  Trophy,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import Script from "next/script";
 import DistanceTable from "./DistanceTable";
@@ -57,6 +66,8 @@ const renderDisciplineImage = (img: any, alt: string) => {
       <img
         src={img}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
     );
@@ -65,21 +76,32 @@ const renderDisciplineImage = (img: any, alt: string) => {
     <Image
       src={img}
       alt={alt}
+      sizes="(max-width: 1024px) 100vw, 50vw"
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
     />
   );
 };
 
-const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language, formats }) => {
+const FormatsSection: React.FC<{ language: string; formats: any }> = ({
+  language,
+  formats,
+}) => {
   const [activeTab, setActiveTab] = useState<"1" | "2" | "3">("1");
-  const [selectedDistance, setSelectedDistance] = useState<"sprint" | "middle" | "long">("sprint");
+  const [selectedDistance, setSelectedDistance] = useState<
+    "sprint" | "middle" | "long"
+  >("sprint");
 
   if (!formats) return null;
 
   const getActiveStravaId = (category: any) => {
     if (!category) return null;
     if (category.stravaIds) {
-      return category.stravaIds[selectedDistance] || category.stravaIds.sprint || category.stravaIds.middle || category.stravaIds.long;
+      return (
+        category.stravaIds[selectedDistance] ||
+        category.stravaIds.sprint ||
+        category.stravaIds.middle ||
+        category.stravaIds.long
+      );
     }
     return category.stravaId || null;
   };
@@ -117,8 +139,11 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                   <button
                     key={dist}
                     onClick={() => setSelectedDistance(dist)}
-                    className={`relative px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-widest transition-all duration-300 z-10 ${isSelected ? "text-white" : "text-gray-500 hover:text-white"
-                      }`}
+                    className={`relative px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-widest transition-all duration-300 z-10 ${
+                      isSelected
+                        ? "text-white"
+                        : "text-gray-500 hover:text-white"
+                    }`}
                   >
                     {isSelected && (
                       <motion.div
@@ -207,8 +232,11 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab as "1" | "2" | "3")}
-                className={`relative px-3 md:px-10 py-2 md:py-4 rounded-xl text-[10px] md:text-sm font-black uppercase tracking-widest transition-all duration-300 z-10 ${activeTab === tab ? "text-white" : "text-gray-500 hover:text-white"
-                  }`}
+                className={`relative px-3 md:px-10 py-2 md:py-4 rounded-xl text-[10px] md:text-sm font-black uppercase tracking-widest transition-all duration-300 z-10 ${
+                  activeTab === tab
+                    ? "text-white"
+                    : "text-gray-500 hover:text-white"
+                }`}
               >
                 {activeTab === tab && (
                   <motion.div
@@ -219,12 +247,20 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                 )}
                 {language === "pt-BR" && (
                   <span className="relative z-20">
-                    {tab === "1" ? "Natação" : tab === "2" ? "Ciclismo" : "Corrida"}
+                    {tab === "1"
+                      ? "Natação"
+                      : tab === "2"
+                        ? "Ciclismo"
+                        : "Corrida"}
                   </span>
                 )}
                 {language === "en" && (
                   <span className="relative z-20">
-                    {tab === "1" ? "Swimming" : tab === "2" ? "Cycling" : "Running"}
+                    {tab === "1"
+                      ? "Swimming"
+                      : tab === "2"
+                        ? "Cycling"
+                        : "Running"}
                   </span>
                 )}
               </button>
@@ -234,8 +270,9 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
 
         <div className="relative min-h-[500px]">
           <div
-            className={`bg-white/5 text-white p-4 sm:p-6 block w-full h-full rounded-2xl border border-white/10 backdrop-blur-md ${activeTab === "1" ? "block" : "hidden"
-              }`}
+            className={`bg-white/5 text-white p-4 sm:p-6 block w-full h-full rounded-2xl border border-white/10 backdrop-blur-md ${
+              activeTab === "1" ? "block" : "hidden"
+            }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 sm:mb-8">
               <div className="space-y-4 sm:space-y-6">
@@ -248,6 +285,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                         height="100%"
                         src={formats.swim.video}
                         title="Swimming"
+                        loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -261,13 +299,18 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                   <div className="flex items-center gap-2 mb-2">
                     <Trophy className="text-triton-red" size={18} />
                     <span className="text-xs font-black uppercase tracking-widest text-gray-300">
-                      {language === "pt-BR" ? "Distâncias disponíveis" : "Available Distances"}
+                      {language === "pt-BR"
+                        ? "Distâncias disponíveis"
+                        : "Available Distances"}
                     </span>
                   </div>
 
                   <div className="space-y-4 sm:space-y-5">
                     {formats.swim.distances.map(
-                      (d: { label: string; val: string; p: number }, i: number) => (
+                      (
+                        d: { label: string; val: string; p: number },
+                        i: number,
+                      ) => (
                         <div key={i} className="space-y-2">
                           <div className="flex justify-between items-end">
                             <span className="text-[10px] font-bold text-gray-500 uppercase italic tracking-tighter">
@@ -286,7 +329,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                             />
                           </div>
                         </div>
-                      )
+                      ),
                     )}
                   </div>
                 </div>
@@ -302,19 +345,21 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                   </div>
                   <div
                     className="text-gray-400 text-xs sm:text-base leading-relaxed mb-6"
-                    dangerouslySetInnerHTML={{ __html: formats.swim.description }}
+                    dangerouslySetInnerHTML={{
+                      __html: formats.swim.description,
+                    }}
                   />
                 </div>
               </div>
             </div>
 
             {renderStravaSection(formats.swim, "swim")}
-            <Script id="strava-script-swim" src="https://strava-embeds.com/embed.js" />
           </div>
 
           <div
-            className={`bg-white/5 text-white p-4 sm:p-6 block w-full h-full rounded-2xl border border-white/10 backdrop-blur-md ${activeTab === "2" ? "block" : "hidden"
-              }`}
+            className={`bg-white/5 text-white p-4 sm:p-6 block w-full h-full rounded-2xl border border-white/10 backdrop-blur-md ${
+              activeTab === "2" ? "block" : "hidden"
+            }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 sm:mb-8">
               <div className="space-y-4 sm:space-y-6">
@@ -327,6 +372,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                         height="100%"
                         src={formats.bike.video}
                         title="Cycling"
+                        loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -340,13 +386,18 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                   <div className="flex items-center gap-2 mb-2">
                     <Trophy className="text-triton-red" size={18} />
                     <span className="text-xs font-black uppercase tracking-widest text-gray-300">
-                      {language === "pt-BR" ? "Distâncias disponíveis" : "Available Distances"}
+                      {language === "pt-BR"
+                        ? "Distâncias disponíveis"
+                        : "Available Distances"}
                     </span>
                   </div>
 
                   <div className="space-y-4 sm:space-y-5">
                     {formats.bike.distances.map(
-                      (d: { label: string; val: string; p: number }, i: number) => (
+                      (
+                        d: { label: string; val: string; p: number },
+                        i: number,
+                      ) => (
                         <div key={i} className="space-y-2">
                           <div className="flex justify-between items-end">
                             <span className="text-[10px] font-bold text-gray-500 uppercase italic tracking-tighter">
@@ -365,7 +416,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                             />
                           </div>
                         </div>
-                      )
+                      ),
                     )}
                   </div>
                 </div>
@@ -382,19 +433,21 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
 
                   <div
                     className="text-gray-400 text-xs sm:text-base leading-relaxed mb-6"
-                    dangerouslySetInnerHTML={{ __html: formats.bike.description }}
+                    dangerouslySetInnerHTML={{
+                      __html: formats.bike.description,
+                    }}
                   />
                 </div>
               </div>
             </div>
 
             {renderStravaSection(formats.bike, "bike")}
-            <Script id="strava-script-bike" src="https://strava-embeds.com/embed.js" />
           </div>
 
           <div
-            className={`bg-white/5 text-white p-4 sm:p-6 block w-full h-full rounded-2xl border border-white/10 backdrop-blur-md ${activeTab === "3" ? "block" : "hidden"
-              }`}
+            className={`bg-white/5 text-white p-4 sm:p-6 block w-full h-full rounded-2xl border border-white/10 backdrop-blur-md ${
+              activeTab === "3" ? "block" : "hidden"
+            }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 sm:mb-8">
               <div className="space-y-4 sm:space-y-6">
@@ -407,6 +460,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                         height="100%"
                         src={formats.run.video}
                         title="Running"
+                        loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                         className="w-full h-full object-cover transition-transform duration-700"
@@ -420,13 +474,18 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                   <div className="flex items-center gap-2 mb-2">
                     <Trophy className="text-triton-red" size={18} />
                     <span className="text-xs font-black uppercase tracking-widest text-gray-300">
-                      {language === "pt-BR" ? "Distâncias disponíveis" : "Available Distances"}
+                      {language === "pt-BR"
+                        ? "Distâncias disponíveis"
+                        : "Available Distances"}
                     </span>
                   </div>
 
                   <div className="space-y-4 sm:space-y-5">
                     {formats.run.distances.map(
-                      (d: { label: string; val: string; p: number }, i: number) => (
+                      (
+                        d: { label: string; val: string; p: number },
+                        i: number,
+                      ) => (
                         <div key={i} className="space-y-2">
                           <div className="flex justify-between items-end">
                             <span className="text-[10px] font-bold text-gray-500 uppercase italic tracking-tighter">
@@ -445,7 +504,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                             />
                           </div>
                         </div>
-                      )
+                      ),
                     )}
                   </div>
                 </div>
@@ -461,31 +520,44 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
                   </div>
                   <div
                     className="text-gray-400 text-xs sm:text-base leading-relaxed mb-6"
-                    dangerouslySetInnerHTML={{ __html: formats.run.description }}
+                    dangerouslySetInnerHTML={{
+                      __html: formats.run.description,
+                    }}
                   />
                 </div>
               </div>
             </div>
 
             {renderStravaSection(formats.run, "run")}
-            <Script id="strava-script-run" src="https://strava-embeds.com/embed.js" />
           </div>
+          <Script
+            id="strava-script-triton1"
+            src="https://strava-embeds.com/embed.js"
+            strategy="lazyOnload"
+          />
         </div>
 
         <h4 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 uppercase border-l-4 border-triton-red pl-4 mt-12 sm:mt-20">
-          {language === "pt-BR" ? "Escolha a sua distância" : "Choose your distance"}
+          {language === "pt-BR"
+            ? "Escolha a sua distância"
+            : "Choose your distance"}
         </h4>
 
         <DistanceTable distances={formats.distanceTable} />
 
         <div className="mt-8 pt-8 sm:pt-12">
           <h4 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 uppercase border-l-4 border-triton-red pl-4">
-            {language === "pt-BR" ? "Opções de competição" : "Competition Options"}
+            {language === "pt-BR"
+              ? "Opções de competição"
+              : "Competition Options"}
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             <div className="bg-white/5 p-4 sm:p-6 rounded-xl border border-white/10 hover:border-triton-red/50 transition-all group">
               <div className="bg-triton-red/10 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-triton-red transition-colors">
-                <User className="text-triton-red group-hover:text-white" size={24} />
+                <User
+                  className="text-triton-red group-hover:text-white"
+                  size={24}
+                />
               </div>
               <h5 className="text-white font-black uppercase mb-2 text-base sm:text-lg">
                 Triathlon
@@ -508,7 +580,10 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
 
             <div className="bg-white/5 p-4 sm:p-6 rounded-xl border border-white/10 hover:border-triton-red/50 transition-all group">
               <div className="bg-triton-red/10 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-triton-red transition-colors">
-                <Users className="text-triton-red group-hover:text-white" size={24} />
+                <Users
+                  className="text-triton-red group-hover:text-white"
+                  size={24}
+                />
               </div>
               <h5 className="text-white font-black uppercase mb-2 text-base sm:text-lg">
                 {language === "pt-BR" ? "Revezamento" : "Corporate Relay"}
@@ -524,10 +599,11 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
             </div>
 
             <div
-              className={`p-4 sm:p-6 rounded-xl border transition-all group relative ${formats.disableMixMatch === true
-                ? "bg-white/5 border-white/5 opacity-50"
-                : "bg-white/5 border-white/10 hover:border-triton-red/50"
-                }`}
+              className={`p-4 sm:p-6 rounded-xl border transition-all group relative ${
+                formats.disableMixMatch === true
+                  ? "bg-white/5 border-white/5 opacity-50"
+                  : "bg-white/5 border-white/10 hover:border-triton-red/50"
+              }`}
             >
               {formats.disableMixMatch === true && (
                 <span className="absolute top-4 right-4 bg-triton-red/20 text-triton-red border border-triton-red/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -536,7 +612,10 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({ language
               )}
 
               <div className="bg-triton-red/10 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-triton-red transition-colors">
-                <Shuffle className="text-triton-red group-hover:text-white" size={24} />
+                <Shuffle
+                  className="text-triton-red group-hover:text-white"
+                  size={24}
+                />
               </div>
               <h5 className="text-white font-black uppercase mb-2 text-base sm:text-lg">
                 MIX&MATCH

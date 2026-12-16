@@ -34,16 +34,34 @@ export default function TritonPassPage() {
     { id: "club-benefits", label: "3. Membership Benefits" },
     { id: "change-of-heart", label: "4. Change of Heart" },
     { id: "free-deferral", label: "5. Free Race Deferral" },
-    { id: "qualification-eligibility", label: "6. Qualification & Eligibility" },
+    {
+      id: "qualification-eligibility",
+      label: "6. Qualification & Eligibility",
+    },
     { id: "calculation-payment", label: "7. Calculation & Payment of Refund" },
     { id: "individual-cancellation", label: "8. Individual Race Cancellation" },
     { id: "lrh-relationship", label: "9. Relationship with LRH" },
-    { id: "requests-process", label: "10. Change of Heart & Deferral Requests" },
+    {
+      id: "requests-process",
+      label: "10. Change of Heart & Deferral Requests",
+    },
     { id: "membership-fee", label: "11. Membership Fee & Payment" },
-    { id: "membership-period", label: "12. Membership Period, Expiry & Renewal" },
-    { id: "priority-pricing", label: "13. Priority Registration & Club Pricing" },
-    { id: "store-partner-privileges", label: "14. Store, Partner & Promotional Privileges" },
-    { id: "personal-non-transferable", label: "15. Personal & Non-Transferable" },
+    {
+      id: "membership-period",
+      label: "12. Membership Period, Expiry & Renewal",
+    },
+    {
+      id: "priority-pricing",
+      label: "13. Priority Registration & Club Pricing",
+    },
+    {
+      id: "store-partner-privileges",
+      label: "14. Store, Partner & Promotional Privileges",
+    },
+    {
+      id: "personal-non-transferable",
+      label: "15. Personal & Non-Transferable",
+    },
     { id: "fair-use-misuse", label: "16. Fair Use and Misuse" },
     { id: "wallet-functionality", label: "17. Digital Wallet Functionality" },
     { id: "communications", label: "18. Communications" },
@@ -53,7 +71,10 @@ export default function TritonPassPage() {
     { id: "force-majeure", label: "22. Event Cancellation & Force Majeure" },
     { id: "liability", label: "23. Liability" },
     { id: "interpretation", label: "24. Interpretation" },
-    { id: "governing-law-contact", label: "25. Governing Entity, Law and Contact" },
+    {
+      id: "governing-law-contact",
+      label: "25. Governing Entity, Law and Contact",
+    },
   ];
 
   return (
@@ -123,21 +144,22 @@ export default function TritonPassPage() {
                   programmes operated by TRITON World Series (“TRITON”).
                 </p>
                 <p>
-                  By activating a TRITON Pass or purchasing a TRITON Club Pass, the
-                  athlete accepts the applicable Terms &amp; Conditions, subject to
-                  mandatory consumer rights.
+                  By activating a TRITON Pass or purchasing a TRITON Club Pass,
+                  the athlete accepts the applicable Terms &amp; Conditions,
+                  subject to mandatory consumer rights.
                 </p>
                 <p>
-                  Individual TRITON events are organized by authorized Local Rights
-                  Holders (“LRHs”) or event organizers. Their applicable race
-                  registration terms and event regulations also apply.
+                  Individual TRITON events are organized by authorized Local
+                  Rights Holders (“LRHs”) or event organizers. Their applicable
+                  race registration terms and event regulations also apply.
                 </p>
                 <p>
-                  The <strong className="text-white">TRITON Club Pass</strong> is an
-                  annual athlete membership offering digital identity, registration
-                  privileges, preferred prices and other participation benefits. At
-                  participating events, membership also provides access to contractual
-                  race-entry cancellation and deferral conditions.
+                  The <strong className="text-white">TRITON Club Pass</strong>{" "}
+                  is an annual athlete membership offering digital identity,
+                  registration privileges, preferred prices and other
+                  participation benefits. At participating events, membership
+                  also provides access to contractual race-entry cancellation
+                  and deferral conditions.
                 </p>
                 <p>
                   TRITON administers these Club privileges and arranges eligible
@@ -156,12 +178,12 @@ export default function TritonPassPage() {
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
                     The TRITON Pass is TRITON's free digital athlete credential,
-                    available to athletes registered for eligible TRITON World Series
-                    events.
+                    available to athletes registered for eligible TRITON World
+                    Series events.
                   </p>
                   <p>
-                    The Pass may be delivered through email or supported digital-wallet
-                    platforms, including{" "}
+                    The Pass may be delivered through email or supported
+                    digital-wallet platforms, including{" "}
                     <strong className="text-white">Apple Wallet</strong> and{" "}
                     <strong className="text-white">Google Wallet</strong>.
                   </p>
@@ -174,8 +196,8 @@ export default function TritonPassPage() {
                       1.1 TRITON Athlete Status
                     </h3>
                     <p>
-                      The TRITON Pass identifies the holder as a TRITON athlete and may
-                      display:
+                      The TRITON Pass identifies the holder as a TRITON athlete
+                      and may display:
                     </p>
                     <ul className="space-y-1.5 list-disc list-inside text-gray-300 pl-2">
                       <li>Athlete name;</li>
@@ -194,29 +216,30 @@ export default function TritonPassPage() {
                       1.2 Direct Information
                     </h3>
                     <p>
-                      TRITON Pass holders may receive communications necessary to
-                      administer their Pass and participation in TRITON events,
-                      including race information, operational updates, reminders and
-                      registration information.
+                      TRITON Pass holders may receive communications necessary
+                      to administer their Pass and participation in TRITON
+                      events, including race information, operational updates,
+                      reminders and registration information.
                     </p>
                     <p>
-                      TRITON may also provide information about new events, TRITON
-                      news, selected promotions and partner offers where permitted by
-                      applicable law and the athlete's communication preferences.
+                      TRITON may also provide information about new events,
+                      TRITON news, selected promotions and partner offers where
+                      permitted by applicable law and the athlete's
+                      communication preferences.
                     </p>
                     <p>
-                      Marketing communications requiring consent will only be sent where
-                      valid consent or another lawful basis exists.
+                      Marketing communications requiring consent will only be
+                      sent where valid consent or another lawful basis exists.
                     </p>
                     <p className="text-xs sm:text-sm text-gray-500 pt-1">
-                      The availability of digital-wallet communications depends on the
-                      athlete's device, wallet provider, notification settings and
-                      supporting technology.
+                      The availability of digital-wallet communications depends
+                      on the athlete's device, wallet provider, notification
+                      settings and supporting technology.
                     </p>
                     <p className="text-xs sm:text-sm text-gray-500">
-                      TRITON may suspend or deactivate a free Pass for legitimate
-                      operational, technical or security reasons, subject to applicable
-                      law.
+                      TRITON may suspend or deactivate a free Pass for
+                      legitimate operational, technical or security reasons,
+                      subject to applicable law.
                     </p>
                   </div>
                 </div>
@@ -241,31 +264,32 @@ export default function TritonPassPage() {
                   </div>
 
                   <p>
-                    The TRITON Club Pass is TRITON's premium annual athlete membership,
-                    operating on a calendar-year basis.
+                    The TRITON Club Pass is TRITON's premium annual athlete
+                    membership, operating on a calendar-year basis.
                   </p>
                   <p>
-                    Membership is valid from successful purchase and activation until{" "}
-                    <strong className="text-white">31 December</strong> of the same
-                    calendar year, regardless of the purchase date.
+                    Membership is valid from successful purchase and activation
+                    until <strong className="text-white">31 December</strong> of
+                    the same calendar year, regardless of the purchase date.
                   </p>
                   <p>
                     The annual fee is fixed at{" "}
-                    <strong className="text-white">€19</strong> and is not prorated
-                    according to the purchase date.
+                    <strong className="text-white">€19</strong> and is not
+                    prorated according to the purchase date.
                   </p>
                   <p>
-                    Membership provides additional privileges beyond the free TRITON
-                    Pass, including selected registration conditions, member offers and
-                    access to participating event cancellation and deferral privileges.
+                    Membership provides additional privileges beyond the free
+                    TRITON Pass, including selected registration conditions,
+                    member offers and access to participating event cancellation
+                    and deferral privileges.
                   </p>
                   <p>
-                    The TRITON Club Pass is an additional digital membership credential
-                    and does not replace the standard TRITON Pass.
+                    The TRITON Club Pass is an additional digital membership
+                    credential and does not replace the standard TRITON Pass.
                   </p>
                   <p>
-                    Membership does not constitute registration for a particular race or
-                    guarantee entry into any event.
+                    Membership does not constitute registration for a particular
+                    race or guarantee entry into any event.
                   </p>
                 </div>
               </section>
@@ -277,8 +301,8 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    During an active membership period, eligible Club members may access
-                    the following privileges:
+                    During an active membership period, eligible Club members
+                    may access the following privileges:
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
@@ -288,13 +312,14 @@ export default function TritonPassPage() {
                         3.1 CHANGE OF HEART — RACE ENTRY FLEXIBILITY
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-400">
-                        At participating TRITON events, eligible Club members have access
-                        to a contractual race-entry cancellation option provided under
-                        the event organizer's registration conditions. This allows a
-                        member to cancel one eligible race registration per calendar
-                        year up to 48 hours before the scheduled race start without
-                        providing any explanation, receiving a refund of 80% of the
-                        eligible registration fee actually paid. Available after the
+                        At participating TRITON events, eligible Club members
+                        have access to a contractual race-entry cancellation
+                        option provided under the event organizer's registration
+                        conditions. This allows a member to cancel one eligible
+                        race registration per calendar year up to 48 hours
+                        before the scheduled race start without providing any
+                        explanation, receiving a refund of 80% of the eligible
+                        registration fee actually paid. Available after the
                         60-day qualification period.
                       </p>
                     </div>
@@ -305,10 +330,11 @@ export default function TritonPassPage() {
                         3.2 FREE RACE DEFERRAL
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-400">
-                        Eligible Club members may request to transfer a race registration
-                        to the next edition of the same TRITON event, without a TRITON
-                        deferral fee, up to 48 hours before the scheduled race start,
-                        subject to applicable conditions.
+                        Eligible Club members may request to transfer a race
+                        registration to the next edition of the same TRITON
+                        event, without a TRITON deferral fee, up to 48 hours
+                        before the scheduled race start, subject to applicable
+                        conditions.
                       </p>
                     </div>
 
@@ -318,9 +344,9 @@ export default function TritonPassPage() {
                         3.3 PREMIUM ATHLETE STATUS
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-400">
-                        TRITON Club premium membership status displayed through the
-                        athlete's TRITON Club digital Wallet Pass, in addition to the
-                        free TRITON Pass.
+                        TRITON Club premium membership status displayed through
+                        the athlete's TRITON Club digital Wallet Pass, in
+                        addition to the free TRITON Pass.
                       </p>
                     </div>
 
@@ -340,8 +366,8 @@ export default function TritonPassPage() {
                         3.5 PRIVILEGED DIRECT INFORMATION
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-400">
-                        Access to selected TRITON communications, announcements and
-                        member opportunities.
+                        Access to selected TRITON communications, announcements
+                        and member opportunities.
                       </p>
                     </div>
 
@@ -361,8 +387,8 @@ export default function TritonPassPage() {
                         3.7 PRIVILEGED REGISTRATION PRICES
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-400">
-                        Access to selected preferred opening prices and Club registration
-                        conditions.
+                        Access to selected preferred opening prices and Club
+                        registration conditions.
                       </p>
                     </div>
 
@@ -382,16 +408,16 @@ export default function TritonPassPage() {
                         3.9 RACE-TO-RACE OFFERS
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-400">
-                        Access to selected promotions, experiences and partner benefits
-                        across participating TRITON events.
+                        Access to selected promotions, experiences and partner
+                        benefits across participating TRITON events.
                       </p>
                     </div>
                   </div>
 
                   <p className="text-xs sm:text-sm text-gray-500 pt-2">
-                    Benefits may vary by event, country and participating partner.
-                    Event-specific and promotional privileges are subject to their
-                    published conditions.
+                    Benefits may vary by event, country and participating
+                    partner. Event-specific and promotional privileges are
+                    subject to their published conditions.
                   </p>
                 </div>
               </section>
@@ -403,17 +429,19 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Change of Heart is a contractual race-entry cancellation privilege
-                    available to eligible TRITON Club members at participating events.
+                    Change of Heart is a contractual race-entry cancellation
+                    privilege available to eligible TRITON Club members at
+                    participating events.
                   </p>
                   <p>
-                    The privilege forms part of the participating event's registration
-                    conditions and permits an eligible member to voluntarily cancel one
-                    qualifying race registration per calendar year.
+                    The privilege forms part of the participating event's
+                    registration conditions and permits an eligible member to
+                    voluntarily cancel one qualifying race registration per
+                    calendar year.
                   </p>
                   <p>
-                    TRITON administers the privilege, verifies eligibility and arranges
-                    the agreed refund directly to the athlete.
+                    TRITON administers the privilege, verifies eligibility and
+                    arranges the agreed refund directly to the athlete.
                   </p>
                   <p>
                     <strong className="text-white">
@@ -421,10 +449,10 @@ export default function TritonPassPage() {
                     </strong>
                   </p>
                   <p>
-                    The privilege concerns the cancellation conditions of the race
-                    registration itself. It does not provide compensation for personal
-                    circumstances, financial losses or expenses unrelated to the race
-                    registration.
+                    The privilege concerns the cancellation conditions of the
+                    race registration itself. It does not provide compensation
+                    for personal circumstances, financial losses or expenses
+                    unrelated to the race registration.
                   </p>
 
                   <div className="space-y-3 pt-2">
@@ -433,13 +461,13 @@ export default function TritonPassPage() {
                     </h3>
                     <p>
                       The member's request must be received at least{" "}
-                      <strong className="text-white">48 hours</strong> before the
-                      officially scheduled start of the registered race, calculated in
-                      the event's local time.
+                      <strong className="text-white">48 hours</strong> before
+                      the officially scheduled start of the registered race,
+                      calculated in the event's local time.
                     </p>
                     <p className="text-xs sm:text-sm text-gray-300 italic pl-3 border-l-2 border-triton-red/50">
-                      For example, where a race starts on Sunday at 08:00, the request
-                      must be received by Friday at 08:00.
+                      For example, where a race starts on Sunday at 08:00, the
+                      request must be received by Friday at 08:00.
                     </p>
                     <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-1 font-mono text-xs sm:text-sm">
                       <p>
@@ -456,8 +484,8 @@ export default function TritonPassPage() {
                       </p>
                     </div>
                     <p className="text-xs sm:text-sm text-gray-500">
-                      Requests received after the applicable deadline are not eligible
-                      for this privilege.
+                      Requests received after the applicable deadline are not
+                      eligible for this privilege.
                     </p>
                   </div>
 
@@ -466,35 +494,37 @@ export default function TritonPassPage() {
                       4.2 ANNUAL RACE REGISTRATION FLEXIBILITY
                     </h3>
                     <p>
-                      Each eligible TRITON Club member may exercise the Change of Heart
-                      privilege <strong className="text-white">once</strong> during the
+                      Each eligible TRITON Club member may exercise the Change
+                      of Heart privilege{" "}
+                      <strong className="text-white">once</strong> during the
                       calendar year for which membership has been purchased.
                     </p>
                     <p>
-                      For participating events, this privilege allows the member to
-                      terminate one eligible race registration under the event
-                      organizer's published cancellation conditions and receive{" "}
+                      For participating events, this privilege allows the member
+                      to terminate one eligible race registration under the
+                      event organizer's published cancellation conditions and
+                      receive{" "}
                       <strong className="text-white">
                         80% of the eligible registration fee actually paid
                       </strong>
                       .
                     </p>
                     <p>
-                      The request must be received at least 48 hours before the scheduled
-                      race start and may only be submitted after completion of the
-                      60-day membership qualification period.
+                      The request must be received at least 48 hours before the
+                      scheduled race start and may only be submitted after
+                      completion of the 60-day membership qualification period.
                     </p>
                     <p>
                       Once exercised, this privilege is considered used for that
                       calendar year.
                     </p>
                     <p>
-                      Unused privileges expire on 31 December and cannot be accumulated
-                      or transferred to subsequent years.
+                      Unused privileges expire on 31 December and cannot be
+                      accumulated or transferred to subsequent years.
                     </p>
                     <p>
-                      The privilege constitutes an agreed cancellation condition of the
-                      participating event's registration contract.
+                      The privilege constitutes an agreed cancellation condition
+                      of the participating event's registration contract.
                     </p>
                   </div>
 
@@ -503,13 +533,13 @@ export default function TritonPassPage() {
                       4.3 EFFECT OF EXERCISING THE OPTION
                     </h3>
                     <p>
-                      An accepted Change of Heart request terminates the athlete's
-                      registration for the relevant event.
+                      An accepted Change of Heart request terminates the
+                      athlete's registration for the relevant event.
                     </p>
                     <p>
-                      The athlete may not use the cancelled registration to participate,
-                      transfer the entry, defer it or obtain another refund for the same
-                      registration.
+                      The athlete may not use the cancelled registration to
+                      participate, transfer the entry, defer it or obtain
+                      another refund for the same registration.
                     </p>
                   </div>
 
@@ -518,13 +548,13 @@ export default function TritonPassPage() {
                       4.4 NO EXPLANATION REQUIRED
                     </h3>
                     <p>
-                      The athlete may exercise the Change of Heart privilege for any
-                      personal reason or without stating a reason.
+                      The athlete may exercise the Change of Heart privilege for
+                      any personal reason or without stating a reason.
                     </p>
                     <p>
-                      Eligibility depends on membership status, registration eligibility
-                      and compliance with the published deadlines, rather than the
-                      circumstances motivating cancellation.
+                      Eligibility depends on membership status, registration
+                      eligibility and compliance with the published deadlines,
+                      rather than the circumstances motivating cancellation.
                     </p>
                   </div>
                 </div>
@@ -537,33 +567,40 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Eligible Club members may request to defer a race registration up to{" "}
+                    Eligible Club members may request to defer a race
+                    registration up to{" "}
                     <strong className="text-white">48 hours</strong> before the
                     scheduled race start.
                   </p>
                   <p>
-                    A qualifying deferral transfers the registration to the next edition
-                    of the same TRITON event, provided that edition takes place and the
-                    relevant registration category remains available.
+                    A qualifying deferral transfers the registration to the next
+                    edition of the same TRITON event, provided that edition
+                    takes place and the relevant registration category remains
+                    available.
                   </p>
                   <p>The following conditions apply:</p>
                   <ol className="space-y-2 list-decimal list-inside text-gray-300 pl-2">
                     <li>No TRITON deferral fee is charged.</li>
-                    <li>The request must be received before the applicable deadline.</li>
+                    <li>
+                      The request must be received before the applicable
+                      deadline.
+                    </li>
                     <li>
                       The next edition must take place and accept the relevant
                       registration category.
                     </li>
                     <li>
-                      Where the new registration category or price is higher, the
-                      athlete may be required to pay the difference.
+                      Where the new registration category or price is higher,
+                      the athlete may be required to pay the difference.
                     </li>
                     <li>
-                      Transfer to another TRITON event requires express authorization.
+                      Transfer to another TRITON event requires express
+                      authorization.
                     </li>
                     <li>Deferral does not generate a cash refund.</li>
                     <li>
-                      Repeated deferrals are not permitted unless expressly authorized.
+                      Repeated deferrals are not permitted unless expressly
+                      authorized.
                     </li>
                   </ol>
                   <p>
@@ -571,18 +608,22 @@ export default function TritonPassPage() {
                     deferral for the same registration.
                   </p>
                   <p>
-                    The 60-day qualification period also applies to Free Race Deferral.
+                    The 60-day qualification period also applies to Free Race
+                    Deferral.
                   </p>
                   <p className="text-xs sm:text-sm text-gray-500">
-                    If the next edition does not take place, the athlete's rights will be
-                    determined by the applicable registration terms, any specific
-                    deferral agreement and mandatory law.
+                    If the next edition does not take place, the athlete's
+                    rights will be determined by the applicable registration
+                    terms, any specific deferral agreement and mandatory law.
                   </p>
                 </div>
               </section>
 
               {/* Section 6: MEMBERSHIP QUALIFICATION AND ELIGIBILITY */}
-              <section id="qualification-eligibility" className="space-y-6 scroll-mt-32">
+              <section
+                id="qualification-eligibility"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   6. MEMBERSHIP QUALIFICATION AND ELIGIBILITY
                 </h2>
@@ -592,8 +633,9 @@ export default function TritonPassPage() {
                       6.1 ACTIVE MEMBERSHIP
                     </h3>
                     <p>
-                      The athlete must hold an active TRITON Club membership when
-                      submitting a Change of Heart or Free Race Deferral request.
+                      The athlete must hold an active TRITON Club membership
+                      when submitting a Change of Heart or Free Race Deferral
+                      request.
                     </p>
                   </div>
 
@@ -602,32 +644,36 @@ export default function TritonPassPage() {
                       6.2 SIXTY-DAY QUALIFICATION PERIOD
                     </h3>
                     <p>
-                      Change of Heart and Free Race Deferral become available after{" "}
-                      <strong className="text-white">60 full calendar days</strong> have
-                      elapsed from the successful purchase of TRITON Club membership.
+                      Change of Heart and Free Race Deferral become available
+                      after{" "}
+                      <strong className="text-white">
+                        60 full calendar days
+                      </strong>{" "}
+                      have elapsed from the successful purchase of TRITON Club
+                      membership.
                     </p>
                     <p>
-                      The qualification period begins at the recorded date and time of
-                      membership purchase.
+                      The qualification period begins at the recorded date and
+                      time of membership purchase.
                     </p>
                     <p>
-                      Membership must remain active throughout the qualification period
-                      and when the privilege is exercised.
+                      Membership must remain active throughout the qualification
+                      period and when the privilege is exercised.
                     </p>
                     <p>
-                      Purchasing membership does not create an immediate cancellation or
-                      deferral entitlement.
+                      Purchasing membership does not create an immediate
+                      cancellation or deferral entitlement.
                     </p>
                     <p>
                       The qualification period does not extend the membership
-                      expiration date. Members purchasing fewer than 60 days before 31
-                      December may therefore be unable to exercise these privileges
-                      during that calendar year.
+                      expiration date. Members purchasing fewer than 60 days
+                      before 31 December may therefore be unable to exercise
+                      these privileges during that calendar year.
                     </p>
                     <p className="text-xs sm:text-sm text-gray-400">
-                      Other Club privileges, including premium athlete status and
-                      available member offers, may be used from membership activation,
-                      subject to their specific conditions.
+                      Other Club privileges, including premium athlete status
+                      and available member offers, may be used from membership
+                      activation, subject to their specific conditions.
                     </p>
                   </div>
 
@@ -636,14 +682,14 @@ export default function TritonPassPage() {
                       6.3 EXISTING REGISTRATIONS
                     </h3>
                     <p>
-                      Membership may be purchased before or after registering for an
-                      eligible TRITON event.
+                      Membership may be purchased before or after registering
+                      for an eligible TRITON event.
                     </p>
                     <p>
-                      An existing registration may qualify after completion of the
-                      60-day period, provided the registration remains valid, the
-                      relevant event participates in the programme and the applicable
-                      deadline has not passed.
+                      An existing registration may qualify after completion of
+                      the 60-day period, provided the registration remains
+                      valid, the relevant event participates in the programme
+                      and the applicable deadline has not passed.
                     </p>
                   </div>
 
@@ -652,13 +698,13 @@ export default function TritonPassPage() {
                       6.4 PARTICIPATING EVENTS
                     </h3>
                     <p>
-                      Change of Heart and Free Race Deferral apply only to official
-                      TRITON events whose organizers have incorporated these privileges
-                      into their registration conditions.
+                      Change of Heart and Free Race Deferral apply only to
+                      official TRITON events whose organizers have incorporated
+                      these privileges into their registration conditions.
                     </p>
                     <p>
-                      Participating events and any applicable local conditions shall be
-                      identified before the relevant purchase.
+                      Participating events and any applicable local conditions
+                      shall be identified before the relevant purchase.
                     </p>
                   </div>
 
@@ -667,9 +713,9 @@ export default function TritonPassPage() {
                       6.5 PERSONAL REGISTRATION
                     </h3>
                     <p>
-                      The registration must belong to the Club member personally.
-                      Membership privileges cannot be exercised for another athlete's
-                      registration.
+                      The registration must belong to the Club member
+                      personally. Membership privileges cannot be exercised for
+                      another athlete's registration.
                     </p>
                   </div>
 
@@ -678,8 +724,8 @@ export default function TritonPassPage() {
                       6.6 ANNUAL ALLOWANCE
                     </h3>
                     <p>
-                      The member must have an unused Change of Heart privilege for the
-                      relevant calendar year.
+                      The member must have an unused Change of Heart privilege
+                      for the relevant calendar year.
                     </p>
                   </div>
 
@@ -688,30 +734,33 @@ export default function TritonPassPage() {
                       6.7 DEADLINES
                     </h3>
                     <p>
-                      All requests must comply with the applicable deadlines and official
-                      submission procedures.
+                      All requests must comply with the applicable deadlines and
+                      official submission procedures.
                     </p>
                   </div>
                 </div>
               </section>
 
               {/* Section 7: CALCULATION AND PAYMENT OF REFUND */}
-              <section id="calculation-payment" className="space-y-6 scroll-mt-32">
+              <section
+                id="calculation-payment"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   7. CALCULATION AND PAYMENT OF THE REGISTRATION REFUND
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    When an eligible member exercises the Change of Heart privilege,
-                    TRITON arranges a refund equal to{" "}
+                    When an eligible member exercises the Change of Heart
+                    privilege, TRITON arranges a refund equal to{" "}
                     <strong className="text-white">
                       80% of the eligible race registration fee actually paid
                     </strong>
                     .
                   </p>
                   <p>
-                    The calculation is based on the amount paid for the eligible race
-                    entry after any applicable discounts.
+                    The calculation is based on the amount paid for the eligible
+                    race entry after any applicable discounts.
                   </p>
 
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 space-y-2 text-sm">
@@ -728,16 +777,18 @@ export default function TritonPassPage() {
                         <strong className="text-triton-red">€160</strong>
                       </p>
                       <p className="flex justify-between text-gray-500">
-                        <span>Amount retained under cancellation conditions (20%):</span>
+                        <span>
+                          Amount retained under cancellation conditions (20%):
+                        </span>
                         <span>€40</span>
                       </p>
                     </div>
                   </div>
 
                   <p>
-                    Unless expressly included in the registration price, the privilege
-                    does not extend to separately purchased or charged items,
-                    including:
+                    Unless expressly included in the registration price, the
+                    privilege does not extend to separately purchased or charged
+                    items, including:
                   </p>
                   <ul className="space-y-1 list-disc list-inside text-gray-300 pl-2 text-xs sm:text-sm">
                     <li>Payment-processing and banking fees;</li>
@@ -752,51 +803,55 @@ export default function TritonPassPage() {
                     <li>Training expenses;</li>
                     <li>Third-party services; and</li>
                     <li>
-                      Other separately purchased products or services not expressly
-                      included in the eligible race entry fee.
+                      Other separately purchased products or services not
+                      expressly included in the eligible race entry fee.
                     </li>
                   </ul>
                   <p className="text-xs sm:text-sm text-gray-500">
                     Any excluded fees must be clearly disclosed before purchase.
-                    Exclusions apply only to the extent permitted by applicable law.
+                    Exclusions apply only to the extent permitted by applicable
+                    law.
                   </p>
                   <p>
-                    The contractual Change of Heart refund cannot exceed 80% of the
-                    eligible registration fee actually paid.
+                    The contractual Change of Heart refund cannot exceed 80% of
+                    the eligible registration fee actually paid.
                   </p>
                   <p>
-                    TRITON processes eligible refunds directly to the athlete. The
-                    athlete is not required to contact the LRH or arrange any financial
-                    settlement with the event organizer.
+                    TRITON processes eligible refunds directly to the athlete.
+                    The athlete is not required to contact the LRH or arrange
+                    any financial settlement with the event organizer.
                   </p>
                 </div>
               </section>
 
               {/* Section 8: INDIVIDUAL RACE CANCELLATION */}
-              <section id="individual-cancellation" className="space-y-6 scroll-mt-32">
+              <section
+                id="individual-cancellation"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   8. INDIVIDUAL RACE CANCELLATION
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Change of Heart applies to the athlete's voluntary decision not to
-                    participate in an eligible event.
+                    Change of Heart applies to the athlete's voluntary decision
+                    not to participate in an eligible event.
                   </p>
                   <p>
-                    It is separate from the rights and remedies applicable when the
-                    event organizer cancels, postpones, relocates or materially changes
-                    an event.
+                    It is separate from the rights and remedies applicable when
+                    the event organizer cancels, postpones, relocates or
+                    materially changes an event.
                   </p>
                   <p>
                     Where an event is affected by weather, natural disasters,
-                    public-authority decisions, safety restrictions, force majeure or
-                    other circumstances affecting event delivery, the applicable event
-                    registration terms and mandatory consumer law determine the
-                    athlete's rights.
+                    public-authority decisions, safety restrictions, force
+                    majeure or other circumstances affecting event delivery, the
+                    applicable event registration terms and mandatory consumer
+                    law determine the athlete's rights.
                   </p>
                   <p>
-                    The Club privilege does not replace or reduce any statutory or
-                    contractual remedy otherwise available to the athlete.
+                    The Club privilege does not replace or reduce any statutory
+                    or contractual remedy otherwise available to the athlete.
                   </p>
                   <p>
                     An athlete may not receive duplicate refunds for the same
@@ -812,31 +867,33 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON events are organized and delivered by authorized Local
-                    Rights Holders and event organizers.
+                    TRITON events are organized and delivered by authorized
+                    Local Rights Holders and event organizers.
                   </p>
                   <p>
-                    At participating events, Change of Heart and Free Race Deferral form
-                    part of the applicable race registration conditions.
+                    At participating events, Change of Heart and Free Race
+                    Deferral form part of the applicable race registration
+                    conditions.
                   </p>
                   <p>
-                    TRITON acts as the designated administrator of these Club privileges
-                    and is responsible for receiving requests, verifying membership
-                    eligibility and arranging eligible refunds directly to Club members.
+                    TRITON acts as the designated administrator of these Club
+                    privileges and is responsible for receiving requests,
+                    verifying membership eligibility and arranging eligible
+                    refunds directly to Club members.
                   </p>
                   <p>
-                    The athlete may exercise these privileges through TRITON without
-                    contacting the event organizer separately.
+                    The athlete may exercise these privileges through TRITON
+                    without contacting the event organizer separately.
                   </p>
                   <p>
-                    Any financial or administrative arrangements between TRITON and
-                    participating event organizers are governed by separate commercial
-                    agreements and do not affect the athlete's entitlement under these
-                    Terms &amp; Conditions.
+                    Any financial or administrative arrangements between TRITON
+                    and participating event organizers are governed by separate
+                    commercial agreements and do not affect the athlete's
+                    entitlement under these Terms &amp; Conditions.
                   </p>
                   <p className="text-xs sm:text-sm text-gray-500">
-                    Nothing in this section limits the athlete's statutory rights
-                    against the relevant event organizer.
+                    Nothing in this section limits the athlete's statutory
+                    rights against the relevant event organizer.
                   </p>
                 </div>
               </section>
@@ -868,22 +925,29 @@ export default function TritonPassPage() {
                     <li>TRITON Athlete ID or membership reference;</li>
                     <li>Event name and location;</li>
                     <li>Race registration reference;</li>
-                    <li>Whether Change of Heart or Free Race Deferral is requested; and</li>
-                    <li>Any additional information reasonably necessary to verify eligibility.</li>
+                    <li>
+                      Whether Change of Heart or Free Race Deferral is
+                      requested; and
+                    </li>
+                    <li>
+                      Any additional information reasonably necessary to verify
+                      eligibility.
+                    </li>
                   </ul>
 
                   <p>
-                    A request is considered received when it reaches the designated
-                    TRITON email system.
+                    A request is considered received when it reaches the
+                    designated TRITON email system.
                   </p>
                   <p>
-                    TRITON may verify eligibility with the relevant LRH and registration
-                    provider.
+                    TRITON may verify eligibility with the relevant LRH and
+                    registration provider.
                   </p>
                   <p>
-                    Approved refunds will normally be processed through the original
-                    payment method where technically possible. Where necessary, an
-                    alternative secure payment method may be arranged.
+                    Approved refunds will normally be processed through the
+                    original payment method where technically possible. Where
+                    necessary, an alternative secure payment method may be
+                    arranged.
                   </p>
                   <p>
                     Refunds will ordinarily be processed within{" "}
@@ -891,9 +955,9 @@ export default function TritonPassPage() {
                     acceptance, unless applicable law requires a shorter period.
                   </p>
                   <p className="text-xs sm:text-sm text-gray-500">
-                    TRITON may introduce an online request portal or another official
-                    submission channel, provided members are informed of the applicable
-                    procedure.
+                    TRITON may introduce an online request portal or another
+                    official submission channel, provided members are informed
+                    of the applicable procedure.
                   </p>
                 </div>
               </section>
@@ -906,109 +970,125 @@ export default function TritonPassPage() {
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
                     TRITON Club Pass costs{" "}
-                    <strong className="text-white">€19 per calendar year</strong>.
+                    <strong className="text-white">
+                      €19 per calendar year
+                    </strong>
+                    .
                   </p>
                   <p>
-                    The membership fee is separate from race registration fees and is
-                    not prorated or reduced for purchases made during the year.
+                    The membership fee is separate from race registration fees
+                    and is not prorated or reduced for purchases made during the
+                    year.
                   </p>
                   <p>
                     Membership expires on 31 December of the year of purchase.
                   </p>
                   <p>
-                    Membership provides access to the Club programme and its associated
-                    privileges. It is not a payment toward a specific race
-                    registration.
+                    Membership provides access to the Club programme and its
+                    associated privileges. It is not a payment toward a specific
+                    race registration.
                   </p>
                   <p>
                     Any applicable taxes and additional payment charges shall be
                     disclosed before purchase.
                   </p>
                   <p>
-                    Membership does not automatically renew unless automatic renewal is
-                    expressly offered and separately authorized by the member.
+                    Membership does not automatically renew unless automatic
+                    renewal is expressly offered and separately authorized by
+                    the member.
                   </p>
 
                   <div className="space-y-2 pt-2">
                     <h3 className="text-base sm:text-lg font-black uppercase text-white tracking-wide">
                       11.1 MEMBERSHIP CANCELLATION
                     </h3>
+                    <p>Members may request cancellation of their membership.</p>
                     <p>
-                      Members may request cancellation of their membership.
-                    </p>
-                    <p>
-                      Cancellation does not automatically entitle the member to a
-                      refund of the annual membership fee. Any membership-fee refund is
-                      subject to applicable purchase conditions and mandatory consumer
-                      rights.
+                      Cancellation does not automatically entitle the member to
+                      a refund of the annual membership fee. Any membership-fee
+                      refund is subject to applicable purchase conditions and
+                      mandatory consumer rights.
                     </p>
                     <p>
                       Where statutory withdrawal rights apply, including rights
-                      relating to online purchases and digital services, TRITON shall
-                      comply with the applicable requirements.
+                      relating to online purchases and digital services, TRITON
+                      shall comply with the applicable requirements.
                     </p>
                     <p className="text-xs sm:text-sm text-gray-500">
-                      No provision of these Terms limits statutory cancellation or
-                      withdrawal rights.
+                      No provision of these Terms limits statutory cancellation
+                      or withdrawal rights.
                     </p>
                   </div>
                 </div>
               </section>
 
               {/* Section 12: MEMBERSHIP PERIOD, EXPIRY AND RENEWAL */}
-              <section id="membership-period" className="space-y-6 scroll-mt-32">
+              <section
+                id="membership-period"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   12. MEMBERSHIP PERIOD, EXPIRY AND RENEWAL
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON Club membership operates on a calendar-year basis, from{" "}
-                    <strong className="text-white">1 January to 31 December</strong>.
+                    TRITON Club membership operates on a calendar-year basis,
+                    from{" "}
+                    <strong className="text-white">
+                      1 January to 31 December
+                    </strong>
+                    .
                   </p>
                   <p>
-                    For memberships purchased after 1 January, validity begins on the
-                    date of successful purchase and ends on 31 December of the same
-                    year.
+                    For memberships purchased after 1 January, validity begins
+                    on the date of successful purchase and ends on 31 December
+                    of the same year.
                   </p>
                   <p>
-                    Membership expires automatically at the end of 31 December unless
-                    renewed for the following calendar year.
+                    Membership expires automatically at the end of 31 December
+                    unless renewed for the following calendar year.
                   </p>
                   <p>
-                    Renewal requires payment of the applicable annual membership fee.
+                    Renewal requires payment of the applicable annual membership
+                    fee.
                   </p>
                   <p>
-                    A member renewing for the following calendar year before their
-                    existing membership expires retains uninterrupted membership
-                    status. For uninterrupted renewals, the 60-day qualification
-                    period does not restart.
+                    A member renewing for the following calendar year before
+                    their existing membership expires retains uninterrupted
+                    membership status. For uninterrupted renewals, the 60-day
+                    qualification period does not restart.
                   </p>
                   <p>
-                    Where membership expires without renewal, a subsequent purchase
-                    constitutes a new membership and the 60-day qualification period
-                    applies again.
+                    Where membership expires without renewal, a subsequent
+                    purchase constitutes a new membership and the 60-day
+                    qualification period applies again.
                   </p>
                   <p>
                     Each calendar-year membership includes{" "}
-                    <strong className="text-white">one Change of Heart privilege</strong>
-                    , subject to eligibility and the applicable conditions. Unused
-                    privileges do not carry forward to the following calendar year.
+                    <strong className="text-white">
+                      one Change of Heart privilege
+                    </strong>
+                    , subject to eligibility and the applicable conditions.
+                    Unused privileges do not carry forward to the following
+                    calendar year.
                   </p>
                   <p>
-                    A Change of Heart request submitted and accepted during an active
-                    membership year counts against that year's allowance, even where the
-                    relevant race is scheduled for the following calendar year.
+                    A Change of Heart request submitted and accepted during an
+                    active membership year counts against that year's allowance,
+                    even where the relevant race is scheduled for the following
+                    calendar year.
                   </p>
                   <p>
-                    An accepted cancellation remains valid after membership expiry.
+                    An accepted cancellation remains valid after membership
+                    expiry.
                   </p>
                   <p>
                     Expiration of Club membership does not remove the athlete's
                     permanent TRITON Athlete ID.
                   </p>
                   <p className="text-xs sm:text-sm text-gray-500">
-                    The standard free TRITON Pass may remain available, subject to
-                    technical requirements.
+                    The standard free TRITON Pass may remain available, subject
+                    to technical requirements.
                   </p>
                 </div>
               </section>
@@ -1020,12 +1100,14 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Priority registration and preferred opening prices may vary by event.
+                    Priority registration and preferred opening prices may vary
+                    by event.
                   </p>
                   <p>
                     Membership does not guarantee entry into every event. Event
-                    capacities, qualification requirements, registration deadlines and
-                    other applicable restrictions continue to apply.
+                    capacities, qualification requirements, registration
+                    deadlines and other applicable restrictions continue to
+                    apply.
                   </p>
                   <p>
                     Unused priority privileges have no cash value and cannot be
@@ -1035,33 +1117,40 @@ export default function TritonPassPage() {
               </section>
 
               {/* Section 14: STORE, PARTNER AND PROMOTIONAL PRIVILEGES */}
-              <section id="store-partner-privileges" className="space-y-6 scroll-mt-32">
+              <section
+                id="store-partner-privileges"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   14. STORE, PARTNER AND PROMOTIONAL PRIVILEGES
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON may offer members special prices, promotions, experiences and
-                    opportunities through TRITON, LRHs and commercial partners.
+                    TRITON may offer members special prices, promotions,
+                    experiences and opportunities through TRITON, LRHs and
+                    commercial partners.
                   </p>
                   <p>
-                    These privileges may vary by country, event and partner. They may be
-                    subject to availability, validity periods, quantity limits and
-                    additional published conditions.
+                    These privileges may vary by country, event and partner.
+                    They may be subject to availability, validity periods,
+                    quantity limits and additional published conditions.
                   </p>
                   <p>
-                    Promotional privileges have no cash value unless expressly stated
-                    otherwise.
+                    Promotional privileges have no cash value unless expressly
+                    stated otherwise.
                   </p>
                   <p>
-                    Changes to promotional benefits shall not retrospectively remove
-                    rights already acquired by members.
+                    Changes to promotional benefits shall not retrospectively
+                    remove rights already acquired by members.
                   </p>
                 </div>
               </section>
 
               {/* Section 15: PERSONAL AND NON-TRANSFERABLE */}
-              <section id="personal-non-transferable" className="space-y-6 scroll-mt-32">
+              <section
+                id="personal-non-transferable"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   15. PERSONAL AND NON-TRANSFERABLE
                 </h2>
@@ -1071,15 +1160,14 @@ export default function TritonPassPage() {
                     privileges are personal to the registered athlete.
                   </p>
                   <p>
-                    They may not be sold, transferred, shared or used by another person.
+                    They may not be sold, transferred, shared or used by another
+                    person.
                   </p>
                   <p>
-                    Change of Heart and Free Race Deferral apply only to eligible
-                    registrations held in the member's own name.
+                    Change of Heart and Free Race Deferral apply only to
+                    eligible registrations held in the member's own name.
                   </p>
-                  <p>
-                    TRITON may request reasonable identity verification.
-                  </p>
+                  <p>TRITON may request reasonable identity verification.</p>
                 </div>
               </section>
 
@@ -1090,14 +1178,15 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON may suspend or refuse membership privileges where there is
-                    reasonable evidence of fraud, deliberate misrepresentation,
-                    duplicate identities, unauthorized transfer, manipulation of
-                    cancellation procedures or attempted duplicate refunds.
+                    TRITON may suspend or refuse membership privileges where
+                    there is reasonable evidence of fraud, deliberate
+                    misrepresentation, duplicate identities, unauthorized
+                    transfer, manipulation of cancellation procedures or
+                    attempted duplicate refunds.
                   </p>
                   <p>
-                    Any action shall be proportionate and consistent with applicable
-                    law.
+                    Any action shall be proportionate and consistent with
+                    applicable law.
                   </p>
                   <p>
                     This provision does not affect rights that cannot legally be
@@ -1107,28 +1196,31 @@ export default function TritonPassPage() {
               </section>
 
               {/* Section 17: DIGITAL WALLET FUNCTIONALITY */}
-              <section id="wallet-functionality" className="space-y-6 scroll-mt-32">
+              <section
+                id="wallet-functionality"
+                className="space-y-6 scroll-mt-32"
+              >
                 <h2 className="text-xl sm:text-2xl font-black uppercase text-white border-l-4 border-triton-red pl-4 sm:pl-6">
                   17. DIGITAL WALLET FUNCTIONALITY
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON Pass and TRITON Club Pass may use Apple Wallet, Google Wallet,
-                    PassKit and other technology services.
+                    TRITON Pass and TRITON Club Pass may use Apple Wallet,
+                    Google Wallet, PassKit and other technology services.
                   </p>
                   <p>
-                    TRITON cannot guarantee uninterrupted availability of third-party
-                    platforms.
+                    TRITON cannot guarantee uninterrupted availability of
+                    third-party platforms.
                   </p>
                   <p>
-                    Functionality may depend on device compatibility, internet access,
-                    operating systems, notification permissions and geographic
-                    availability.
+                    Functionality may depend on device compatibility, internet
+                    access, operating systems, notification permissions and
+                    geographic availability.
                   </p>
                   <p>
-                    Failure to receive a digital-wallet notification does not change
-                    published race schedules, cancellation deadlines or other official
-                    requirements.
+                    Failure to receive a digital-wallet notification does not
+                    change published race schedules, cancellation deadlines or
+                    other official requirements.
                   </p>
                 </div>
               </section>
@@ -1140,18 +1232,18 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON may send communications necessary to administer Passes,
-                    memberships, race registrations and Club privileges.
+                    TRITON may send communications necessary to administer
+                    Passes, memberships, race registrations and Club privileges.
                   </p>
                   <p>
-                    These may include operational updates, safety notices, membership
-                    information, cancellation confirmations, renewal information and
-                    relevant service announcements.
+                    These may include operational updates, safety notices,
+                    membership information, cancellation confirmations, renewal
+                    information and relevant service announcements.
                   </p>
                   <p>
-                    Marketing communications and partner promotions will be managed in
-                    accordance with applicable privacy, electronic-communications and
-                    consent requirements.
+                    Marketing communications and partner promotions will be
+                    managed in accordance with applicable privacy,
+                    electronic-communications and consent requirements.
                   </p>
                 </div>
               </section>
@@ -1163,21 +1255,23 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON processes personal information necessary to administer Athlete
-                    IDs, digital Passes, memberships, registrations, cancellations,
-                    deferrals and communications.
+                    TRITON processes personal information necessary to
+                    administer Athlete IDs, digital Passes, memberships,
+                    registrations, cancellations, deferrals and communications.
                   </p>
                   <p>
-                    Personal information will be handled according to the applicable
-                    TRITON Privacy Policy and relevant data-protection legislation.
+                    Personal information will be handled according to the
+                    applicable TRITON Privacy Policy and relevant
+                    data-protection legislation.
                   </p>
                   <p>
                     Information may be shared with authorized LRHs, registration
-                    providers, payment providers, timing providers and other service
-                    providers where necessary and legally permitted.
+                    providers, payment providers, timing providers and other
+                    service providers where necessary and legally permitted.
                   </p>
                   <p>
-                    Appropriate data-security and privacy safeguards shall apply.
+                    Appropriate data-security and privacy safeguards shall
+                    apply.
                   </p>
                 </div>
               </section>
@@ -1189,24 +1283,26 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    TRITON may develop, improve or modify its membership programmes.
+                    TRITON may develop, improve or modify its membership
+                    programmes.
                   </p>
                   <p>
-                    Promotional and event-specific benefits may change subject to
-                    applicable law.
+                    Promotional and event-specific benefits may change subject
+                    to applicable law.
                   </p>
                   <p>
-                    Material changes to paid membership terms shall be communicated
-                    appropriately.
+                    Material changes to paid membership terms shall be
+                    communicated appropriately.
                   </p>
                   <p>
-                    TRITON shall not retrospectively remove a validly acquired Change of
-                    Heart entitlement for an eligible registration, except where
-                    required by law or justified by fraud or material misuse.
+                    TRITON shall not retrospectively remove a validly acquired
+                    Change of Heart entitlement for an eligible registration,
+                    except where required by law or justified by fraud or
+                    material misuse.
                   </p>
                   <p>
-                    Changes to membership pricing shall not affect an already purchased
-                    membership period unless lawfully agreed.
+                    Changes to membership pricing shall not affect an already
+                    purchased membership period unless lawfully agreed.
                   </p>
                 </div>
               </section>
@@ -1218,14 +1314,14 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Club membership does not exempt athletes from TRITON competition
-                    rules, event regulations, qualification requirements, safety
-                    requirements, anti-doping rules, registration deadlines or
-                    applicable law.
+                    Club membership does not exempt athletes from TRITON
+                    competition rules, event regulations, qualification
+                    requirements, safety requirements, anti-doping rules,
+                    registration deadlines or applicable law.
                   </p>
                   <p>
-                    Membership provides participation and commercial privileges, not
-                    preferential treatment during sporting competition.
+                    Membership provides participation and commercial privileges,
+                    not preferential treatment during sporting competition.
                   </p>
                 </div>
               </section>
@@ -1237,17 +1333,17 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Change of Heart concerns the athlete's voluntary cancellation of
-                    their own race entry.
+                    Change of Heart concerns the athlete's voluntary
+                    cancellation of their own race entry.
                   </p>
                   <p>
-                    Where an event is cancelled, postponed or materially altered, the
-                    athlete's rights shall be determined under the applicable event
-                    registration terms and mandatory law.
+                    Where an event is cancelled, postponed or materially
+                    altered, the athlete's rights shall be determined under the
+                    applicable event registration terms and mandatory law.
                   </p>
                   <p>
-                    The Club privilege does not replace the organizer's obligations in
-                    such circumstances.
+                    The Club privilege does not replace the organizer's
+                    obligations in such circumstances.
                   </p>
                 </div>
               </section>
@@ -1259,25 +1355,27 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    Nothing in these Terms excludes or limits liability where such
-                    exclusion or limitation is prohibited by law.
+                    Nothing in these Terms excludes or limits liability where
+                    such exclusion or limitation is prohibited by law.
                   </p>
                   <p>
-                    Change of Heart applies only to the eligible race registration fee.
-                    It does not create an entitlement to compensation for unrelated
-                    expenses, including travel, accommodation, equipment, lost earnings
-                    or other consequential costs.
+                    Change of Heart applies only to the eligible race
+                    registration fee. It does not create an entitlement to
+                    compensation for unrelated expenses, including travel,
+                    accommodation, equipment, lost earnings or other
+                    consequential costs.
                   </p>
                   <p>
-                    The maximum refund under this specific contractual Club privilege is{" "}
+                    The maximum refund under this specific contractual Club
+                    privilege is{" "}
                     <strong className="text-white">
                       80% of the eligible registration fee actually paid
                     </strong>
                     .
                   </p>
                   <p>
-                    This limitation does not restrict separate statutory rights or other
-                    liabilities that cannot legally be limited.
+                    This limitation does not restrict separate statutory rights
+                    or other liabilities that cannot legally be limited.
                   </p>
                 </div>
               </section>
@@ -1289,20 +1387,22 @@ export default function TritonPassPage() {
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
                   <p>
-                    These Terms govern the TRITON Pass and TRITON Club Pass programmes.
+                    These Terms govern the TRITON Pass and TRITON Club Pass
+                    programmes.
                   </p>
                   <p>
                     Participating event registration terms shall incorporate the
                     applicable Club privileges.
                   </p>
                   <p>
-                    Any additional event-specific conditions must be clearly disclosed
-                    before purchase and may not retrospectively remove a validly
-                    acquired member entitlement.
+                    Any additional event-specific conditions must be clearly
+                    disclosed before purchase and may not retrospectively remove
+                    a validly acquired member entitlement.
                   </p>
                   <p>
-                    If a provision is found invalid or unenforceable, the remaining
-                    provisions shall continue to apply to the extent permitted by law.
+                    If a provision is found invalid or unenforceable, the
+                    remaining provisions shall continue to apply to the extent
+                    permitted by law.
                   </p>
                   <p>
                     Nothing in these Terms limits mandatory consumer rights.
@@ -1319,7 +1419,10 @@ export default function TritonPassPage() {
                   25. GOVERNING ENTITY, LAW AND CONTACT
                 </h2>
                 <div className="space-y-4 text-gray-400 leading-relaxed text-sm sm:text-base">
-                  <p>The TRITON Pass and TRITON Club Pass programmes are operated by:</p>
+                  <p>
+                    The TRITON Pass and TRITON Club Pass programmes are operated
+                    by:
+                  </p>
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 text-white space-y-1 font-mono text-xs sm:text-sm">
                     <p className="font-bold text-base text-triton-red font-sans">
                       TRITON WORLD SERIES GLOBAL GROUP, LLC
@@ -1341,14 +1444,15 @@ export default function TritonPassPage() {
                     </p>
                   </div>
                   <p className="pt-2">
-                    These Terms are governed by the laws of the State of Florida, United
-                    States, subject to mandatory consumer rights and jurisdictional
-                    protections applicable to members in their country of residence or
-                    purchase.
+                    These Terms are governed by the laws of the State of
+                    Florida, United States, subject to mandatory consumer rights
+                    and jurisdictional protections applicable to members in
+                    their country of residence or purchase.
                   </p>
                   <p>
-                    Any dispute shall be resolved in accordance with applicable law and
-                    any valid dispute-resolution provisions communicated to the member.
+                    Any dispute shall be resolved in accordance with applicable
+                    law and any valid dispute-resolution provisions communicated
+                    to the member.
                   </p>
                 </div>
               </section>
@@ -1384,10 +1488,10 @@ export default function TritonPassPage() {
                       CHANGE OF HEART
                     </div>
                     <p className="text-xs sm:text-sm text-gray-400 pl-6 leading-relaxed">
-                      Changed your mind? Cancel one eligible TRITON race registration up
-                      to 48 hours before the scheduled race start and receive 80% of
-                      your eligible registration fee back. No questions. No
-                      explanations required.
+                      Changed your mind? Cancel one eligible TRITON race
+                      registration up to 48 hours before the scheduled race
+                      start and receive 80% of your eligible registration fee
+                      back. No questions. No explanations required.
                     </p>
                   </div>
 
@@ -1397,9 +1501,9 @@ export default function TritonPassPage() {
                       FREE RACE DEFERRAL
                     </div>
                     <p className="text-xs sm:text-sm text-gray-400 pl-6 leading-relaxed">
-                      Plans change? Request to move an eligible registration to the next
-                      edition of the same TRITON event, subject to applicable
-                      conditions.
+                      Plans change? Request to move an eligible registration to
+                      the next edition of the same TRITON event, subject to
+                      applicable conditions.
                     </p>
                   </div>
 
@@ -1409,8 +1513,8 @@ export default function TritonPassPage() {
                       MORE CLUB PRIVILEGES
                     </div>
                     <p className="text-xs sm:text-sm text-gray-400 pl-6 leading-relaxed">
-                      Priority Registration. Preferred Prices. Premium Athlete Status.
-                      Exclusive Club Offers.
+                      Priority Registration. Preferred Prices. Premium Athlete
+                      Status. Exclusive Club Offers.
                     </p>
                   </div>
                 </div>
@@ -1420,11 +1524,12 @@ export default function TritonPassPage() {
                 </div>
 
                 <p className="text-[11px] sm:text-xs text-gray-500 text-center leading-relaxed pt-2 border-t border-white/5">
-                  Membership expires on 31 December of the year of purchase. Change of
-                  Heart and Free Race Deferral become available after a 60-day
-                  qualification period. One Change of Heart cancellation per calendar
-                  year. Participating events, eligibility requirements and full Terms
-                  &amp; Conditions apply.
+                  Membership expires on 31 December of the year of purchase.
+                  Change of Heart and Free Race Deferral become available after
+                  a 60-day qualification period. One Change of Heart
+                  cancellation per calendar year. Participating events,
+                  eligibility requirements and full Terms &amp; Conditions
+                  apply.
                 </p>
               </div>
             </article>

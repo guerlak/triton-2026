@@ -29,7 +29,11 @@ interface TiptapEditorProps {
   slug?: string;
 }
 
-export default function TiptapEditor({ content, onChange, slug }: TiptapEditorProps) {
+export default function TiptapEditor({
+  content,
+  onChange,
+  slug,
+}: TiptapEditorProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
 
@@ -84,7 +88,12 @@ export default function TiptapEditor({ content, onChange, slug }: TiptapEditorPr
       return;
     }
 
-    editor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run();
+    editor
+      .chain()
+      .focus()
+      .extendMarkRange("link")
+      .setLink({ href: url.trim() })
+      .run();
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -147,7 +156,9 @@ export default function TiptapEditor({ content, onChange, slug }: TiptapEditorPr
 
         <button
           type="button"
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 2 }).run()
+          }
           className={toolbarBtnClass(editor.isActive("heading", { level: 2 }))}
           title="Heading 2"
         >
@@ -156,7 +167,9 @@ export default function TiptapEditor({ content, onChange, slug }: TiptapEditorPr
 
         <button
           type="button"
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 3 }).run()
+          }
           className={toolbarBtnClass(editor.isActive("heading", { level: 3 }))}
           title="Heading 3"
         >

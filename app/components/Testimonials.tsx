@@ -1,5 +1,3 @@
-"use client";
-
 import { TestimonialProps } from "@/types";
 import TritonBox from "./TritonBox";
 import { Instagram } from "lucide-react";
@@ -31,7 +29,9 @@ const Testimonial = ({
               <h4 className="font-bold text-gray-200">{author}</h4>
             </div>
           </div>
-          <p className="text-base text-white/80 lg:text-lg italic mx-auto mb-4">"{quote}"</p>
+          <p className="text-base text-white/80 lg:text-lg italic mx-auto mb-4">
+            "{quote}"
+          </p>
 
           <div className="mt-auto flex justify-center w-full">
             <a
@@ -49,7 +49,15 @@ const Testimonial = ({
   );
 };
 
-export default function TestimonialList({ language, testimonials, youtubeSrc }: { language: string, testimonials?: TestimonialProps[], youtubeSrc?: string }) {
+export default function TestimonialList({
+  language,
+  testimonials,
+  youtubeSrc,
+}: {
+  language: string;
+  testimonials?: TestimonialProps[];
+  youtubeSrc?: string;
+}) {
   const dict = language === "pt-BR" ? ptDict : enDict;
   const list = testimonials || dict.testimonials || [];
 
@@ -62,13 +70,18 @@ export default function TestimonialList({ language, testimonials, youtubeSrc }: 
         {language === "pt-BR" ? "NÃO É APENAS UMA PROVA" : "Is not just a race"}
       </h2>
       <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase text-white leading-tight mb-4 sm:mb-6">
-        {language === "pt-BR" ? "OUÇA QUEM JÁ VIVEU ESSA EXPERIÊNCIA" : "Hear from the participants"}
+        {language === "pt-BR"
+          ? "OUÇA QUEM JÁ VIVEU ESSA EXPERIÊNCIA"
+          : "Hear from the participants"}
       </h3>
 
       <div className="p-2 flex flex-col-reverse gap-10 justify-between items-center max-w-[1200] mx-auto md:flex-row mt-8">
         <div className="flex overflow-x-auto sm:flex-col snap-x snap-mandatory sm:snap-none w-full md:max-w-[700px] gap-4 pb-6 sm:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {list.map((item: TestimonialProps) => (
-            <div key={item.author} className="shrink-0 w-[90%] sm:w-full snap-center">
+            <div
+              key={item.author}
+              className="shrink-0 w-[90%] sm:w-full snap-center"
+            >
               <Testimonial
                 quote={item.quote}
                 author={item.author}
@@ -82,6 +95,7 @@ export default function TestimonialList({ language, testimonials, youtubeSrc }: 
         <iframe
           src={youtubeSrc || "https://www.youtube.com/embed/u8iIBGmxq9Q"}
           title="TRITON 3 RIO DE JANEIRO | DAY 3 - RACE"
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -92,4 +106,3 @@ export default function TestimonialList({ language, testimonials, youtubeSrc }: 
     </section>
   );
 }
-

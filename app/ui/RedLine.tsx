@@ -5,7 +5,10 @@ interface RedLineProps {
   isAbsolute?: boolean;
 }
 
-export default function RedLine({ className = "", isAbsolute = true }: RedLineProps) {
+export default function RedLine({
+  className = "",
+  isAbsolute = true,
+}: RedLineProps) {
   return (
     <div
       className={`w-full ${

@@ -1,6 +1,9 @@
 import { EventData } from "@/eventdata";
 
-function pickNonEmpty(translated: string | undefined, fallback: string): string {
+function pickNonEmpty(
+  translated: string | undefined,
+  fallback: string,
+): string {
   return translated && translated.trim().length > 0 ? translated : fallback;
 }
 
@@ -10,7 +13,7 @@ function pickNonEmpty(translated: string | undefined, fallback: string): string 
  */
 export function applyEventTranslation(
   event: EventData,
-  language: string
+  language: string,
 ): EventData {
   if (language !== "en" || !event.translations?.en) {
     return event;
@@ -31,7 +34,9 @@ export function applyEventTranslation(
       description: pickNonEmpty(tr.description, base.description),
       details:
         tr.details && tr.details.some((d) => d.trim().length > 0)
-          ? tr.details.map((d, idx) => pickNonEmpty(d, base.details?.[idx] || ""))
+          ? tr.details.map((d, idx) =>
+              pickNonEmpty(d, base.details?.[idx] || ""),
+            )
           : base.details,
     };
   };
@@ -52,7 +57,7 @@ export function applyEventTranslation(
         subtitle: pickNonEmpty(en.schedule?.subtitle, event.schedule.subtitle),
         importantNote: pickNonEmpty(
           en.schedule?.importantNote,
-          event.schedule.importantNote
+          event.schedule.importantNote,
         ),
         days: event.schedule.days.map((day, dIdx) => {
           const trDay = en.schedule?.days?.[dIdx];
@@ -86,7 +91,7 @@ export function applyEventTranslation(
         ...event.locations,
         description: pickNonEmpty(
           en.locations?.description,
-          event.locations.description
+          event.locations.description,
         ),
         experience: event.locations.experience
           ? {
@@ -117,21 +122,21 @@ export function applyEventTranslation(
               ...event.locations.resort,
               title: pickNonEmpty(
                 en.locations?.resort?.title,
-                event.locations.resort.title
+                event.locations.resort.title,
               ),
               description: pickNonEmpty(
                 en.locations?.resort?.description,
-                event.locations.resort.description
+                event.locations.resort.description,
               ),
               buttonText: pickNonEmpty(
                 en.locations?.resort?.buttonText,
-                event.locations.resort.buttonText
+                event.locations.resort.buttonText,
               ),
               benefits:
                 en.locations?.resort?.benefits &&
                 en.locations.resort.benefits.some((b) => b.trim().length > 0)
                   ? event.locations.resort.benefits.map((b, idx) =>
-                      pickNonEmpty(en.locations?.resort?.benefits?.[idx], b)
+                      pickNonEmpty(en.locations?.resort?.benefits?.[idx], b),
                     )
                   : event.locations.resort.benefits,
             }

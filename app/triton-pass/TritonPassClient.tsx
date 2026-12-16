@@ -249,10 +249,11 @@ export default function TritonPassClient() {
                 {/* Peeking Black Pass in background */}
                 <div
                   onClick={() => setActiveCard("standard")}
-                  className={`cursor-pointer absolute top-2 right-[-8px] sm:right-[-20px] w-[265px] sm:w-[320px] h-[450px] sm:h-[520px] rounded-[40px] sm:rounded-[44px] bg-neutral-900 border border-white/10 p-4 sm:p-5 flex flex-col justify-between shadow-2xl transition-all duration-500 transform rotate-6 hover:rotate-8 opacity-75 hover:opacity-90 scale-95 ${activeCard === "standard"
-                    ? "z-20 scale-100 opacity-100 !rotate-0 !translate-x-0"
-                    : "z-0"
-                    }`}
+                  className={`cursor-pointer absolute top-2 right-[-8px] sm:right-[-20px] w-[265px] sm:w-[320px] h-[450px] sm:h-[520px] rounded-[40px] sm:rounded-[44px] bg-neutral-900 border border-white/10 p-4 sm:p-5 flex flex-col justify-between shadow-2xl transition-all duration-500 transform rotate-6 hover:rotate-8 opacity-75 hover:opacity-90 scale-95 ${
+                    activeCard === "standard"
+                      ? "z-20 scale-100 opacity-100 !rotate-0 !translate-x-0"
+                      : "z-0"
+                  }`}
                 >
                   {/* Mock Pass Header */}
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -294,10 +295,11 @@ export default function TritonPassClient() {
 
                 {/* Main Foreground iPhone 16 Pro Mockup */}
                 <div
-                  className={`relative z-10 w-[260px] sm:w-[340px] rounded-[44px] sm:rounded-[52px] bg-black p-3 sm:p-3.5 shadow-2xl border-4 border-neutral-800 ring-1 ring-white/10 transition-all duration-500 ${activeCard === "club"
-                    ? "scale-100 rotate-0"
-                    : "scale-95 opacity-80 -rotate-3"
-                    }`}
+                  className={`relative z-10 w-[260px] sm:w-[340px] rounded-[44px] sm:rounded-[52px] bg-black p-3 sm:p-3.5 shadow-2xl border-4 border-neutral-800 ring-1 ring-white/10 transition-all duration-500 ${
+                    activeCard === "club"
+                      ? "scale-100 rotate-0"
+                      : "scale-95 opacity-80 -rotate-3"
+                  }`}
                 >
                   {/* iPhone Bezel Elements */}
                   {/* Dynamic Island */}
@@ -350,10 +352,11 @@ export default function TritonPassClient() {
 
                     {/* Wallet Card Body */}
                     <div
-                      className={`p-3.5 sm:p-5 flex flex-col justify-between min-h-[440px] sm:min-h-[490px] transition-colors duration-500 relative overflow-hidden ${activeCard === "club"
-                        ? "bg-gradient-to-b from-[#e52830] via-[#df1f26] to-[#991016] text-white"
-                        : "bg-gradient-to-b from-neutral-800 via-neutral-900 to-black text-white"
-                        }`}
+                      className={`p-3.5 sm:p-5 flex flex-col justify-between min-h-[440px] sm:min-h-[490px] transition-colors duration-500 relative overflow-hidden ${
+                        activeCard === "club"
+                          ? "bg-gradient-to-b from-[#e52830] via-[#df1f26] to-[#991016] text-white"
+                          : "bg-gradient-to-b from-neutral-800 via-neutral-900 to-black text-white"
+                      }`}
                     >
                       {/* Decorative watermark trident in background */}
                       <div className="absolute -right-8 -top-8 w-44 h-44 opacity-15 pointer-events-none">
@@ -379,10 +382,11 @@ export default function TritonPassClient() {
                         </div>
 
                         <span
-                          className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${activeCard === "club"
-                            ? "bg-black/25 border-white/30 text-white"
-                            : "bg-triton-red/30 border-triton-red text-white"
-                            }`}
+                          className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
+                            activeCard === "club"
+                              ? "bg-black/25 border-white/30 text-white"
+                              : "bg-triton-red/30 border-triton-red text-white"
+                          }`}
                         >
                           {activeCard === "club" ? "CLUB PASS" : "ATHLETE PASS"}
                         </span>
@@ -407,6 +411,7 @@ export default function TritonPassClient() {
                           <Image
                             src={diegoAvatar}
                             alt="Athlete Finisher"
+                            sizes="64px"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -551,20 +556,22 @@ export default function TritonPassClient() {
               <div className="mt-6 flex items-center gap-2 bg-neutral-900 border border-white/10 p-1.5 rounded-full shadow-lg">
                 <button
                   onClick={() => setActiveCard("club")}
-                  className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${activeCard === "club"
-                    ? "bg-triton-red text-white shadow-md shadow-red-950/60"
-                    : "text-gray-400 hover:text-white"
-                    }`}
+                  className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${
+                    activeCard === "club"
+                      ? "bg-triton-red text-white shadow-md shadow-red-950/60"
+                      : "text-gray-400 hover:text-white"
+                  }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Club Pass (€19)</span>
                 </button>
                 <button
                   onClick={() => setActiveCard("standard")}
-                  className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${activeCard === "standard"
-                    ? "bg-white text-black shadow-md"
-                    : "text-gray-400 hover:text-white"
-                    }`}
+                  className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${
+                    activeCard === "standard"
+                      ? "bg-white text-black shadow-md"
+                      : "text-gray-400 hover:text-white"
+                  }`}
                 >
                   <Smartphone className="w-3.5 h-3.5" />
                   <span>Standard Pass (Free)</span>
@@ -584,7 +591,6 @@ export default function TritonPassClient() {
             </div>
           </div>
         </div>
-
       </section>
 
       {/* How it Works / 3 Easy Steps */}
@@ -687,7 +693,8 @@ export default function TritonPassClient() {
                       Club<span className="hidden sm:inline"> Pass</span>
                     </div>
                     <div className="text-[9px] sm:text-xs font-mono font-bold text-triton-red uppercase mt-0.5">
-                      €19<span className="hidden sm:inline">/ year</span><span className="sm:hidden">/yr</span>
+                      €19<span className="hidden sm:inline">/ year</span>
+                      <span className="sm:hidden">/yr</span>
                     </div>
                   </th>
                 </tr>
@@ -867,8 +874,8 @@ export default function TritonPassClient() {
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-5 h-5 text-triton-red shrink-0" />
                     <span>
-                      Cancel up to <strong>48 hours</strong> before race
-                      start for 80% money back.
+                      Cancel up to <strong>48 hours</strong> before race start
+                      for 80% money back.
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">

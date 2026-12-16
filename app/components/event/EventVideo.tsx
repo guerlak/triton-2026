@@ -27,7 +27,8 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
   const match = url.match(regExp);
 
-  const videoId = match && match[2].length === 11 ? match[2] : url.length === 11 ? url : null;
+  const videoId =
+    match && match[2].length === 11 ? match[2] : url.length === 11 ? url : null;
 
   if (!videoId) return null;
   return `https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1`;
@@ -48,7 +49,10 @@ export default function EventVideo({
   }
 
   return (
-    <section id="technical-briefing" className="relative py-8 sm:py-12 md:py-20 bg-black overflow-hidden border-t border-b border-white/10 scroll-mt-20">
+    <section
+      id="technical-briefing"
+      className="relative py-8 sm:py-12 md:py-20 bg-black overflow-hidden border-t border-b border-white/10 scroll-mt-20"
+    >
       <div id="event-video" className="sr-only" />
       {/* Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-triton-red/10 rounded-full blur-3xl pointer-events-none" />
@@ -101,6 +105,7 @@ export default function EventVideo({
             <iframe
               src={embedUrl}
               title={title}
+              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
               className="w-full h-full border-0"

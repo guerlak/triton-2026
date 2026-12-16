@@ -46,7 +46,7 @@ export default function TranslationsEditor({
       title?: string;
       description?: string;
       details?: string[];
-    }
+    },
   ) => {
     onChange({
       ...value,
@@ -76,7 +76,7 @@ export default function TranslationsEditor({
 
   const updateScheduleDay = (
     dayIdx: number,
-    patch: { date?: string; title?: string; subtitle?: string }
+    patch: { date?: string; title?: string; subtitle?: string },
   ) => {
     const days = [...(value.schedule?.days || [])];
     days[dayIdx] = { ...days[dayIdx], ...patch };
@@ -89,7 +89,7 @@ export default function TranslationsEditor({
   const updateScheduleEvent = (
     dayIdx: number,
     evIdx: number,
-    patch: { title?: string; description?: string; location?: string }
+    patch: { title?: string; description?: string; location?: string },
   ) => {
     const days = [...(value.schedule?.days || [])];
     const events = [...(days[dayIdx]?.events || [])];
@@ -115,7 +115,7 @@ export default function TranslationsEditor({
 
   const updateLogistic = (
     idx: number,
-    patch: { title?: string; detail?: string; sub?: string }
+    patch: { title?: string; detail?: string; sub?: string },
   ) => {
     const logistics = [...(value.locations?.logistics || [])];
     logistics[idx] = { ...logistics[idx], ...patch };
@@ -149,7 +149,8 @@ export default function TranslationsEditor({
             English Translation (EN)
           </h3>
           <p className="text-xs text-gray-400 mt-0.5">
-            Shown when visitors switch this PT-BR event to English. Leave any field blank to keep the Portuguese text as fallback.
+            Shown when visitors switch this PT-BR event to English. Leave any
+            field blank to keep the Portuguese text as fallback.
           </p>
         </div>
       </div>
@@ -162,7 +163,10 @@ export default function TranslationsEditor({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs text-gray-400 mb-1">
-              Title <span className="text-zinc-500">({baseGeneral.title || "—"})</span>
+              Title{" "}
+              <span className="text-zinc-500">
+                ({baseGeneral.title || "—"})
+              </span>
             </label>
             <input
               type="text"
@@ -174,7 +178,10 @@ export default function TranslationsEditor({
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">
-              Subtitle <span className="text-zinc-500">({baseGeneral.subtitle || "—"})</span>
+              Subtitle{" "}
+              <span className="text-zinc-500">
+                ({baseGeneral.subtitle || "—"})
+              </span>
             </label>
             <input
               type="text"
@@ -186,7 +193,10 @@ export default function TranslationsEditor({
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">
-              Location <span className="text-zinc-500">({baseGeneral.location || "—"})</span>
+              Location{" "}
+              <span className="text-zinc-500">
+                ({baseGeneral.location || "—"})
+              </span>
             </label>
             <input
               type="text"
@@ -198,7 +208,10 @@ export default function TranslationsEditor({
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">
-              Arena / Venue <span className="text-zinc-500">({baseGeneral.venue || "—"})</span>
+              Arena / Venue{" "}
+              <span className="text-zinc-500">
+                ({baseGeneral.venue || "—"})
+              </span>
             </label>
             <input
               type="text"
@@ -210,7 +223,10 @@ export default function TranslationsEditor({
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">
-              Short Date Text <span className="text-zinc-500">({baseGeneral.dateText || "—"})</span>
+              Short Date Text{" "}
+              <span className="text-zinc-500">
+                ({baseGeneral.dateText || "—"})
+              </span>
             </label>
             <input
               type="text"
@@ -222,7 +238,10 @@ export default function TranslationsEditor({
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">
-              Full Date Text <span className="text-zinc-500">({baseGeneral.fullDateText || "—"})</span>
+              Full Date Text{" "}
+              <span className="text-zinc-500">
+                ({baseGeneral.fullDateText || "—"})
+              </span>
             </label>
             <input
               type="text"
@@ -275,13 +294,17 @@ export default function TranslationsEditor({
               <textarea
                 rows={4}
                 value={tr.description || ""}
-                onChange={(e) => updateFormat(key, { description: e.target.value })}
+                onChange={(e) =>
+                  updateFormat(key, { description: e.target.value })
+                }
                 placeholder="English HTML description..."
                 className="w-full bg-[#141414] border border-white/10 rounded-lg px-3 py-2 text-white text-xs font-mono focus:outline-none focus:border-[#df1f26]"
               />
               {base.details.length > 0 && (
                 <div className="space-y-2 pt-2 border-t border-white/10">
-                  <span className="text-[11px] text-gray-400">Course Details (EN)</span>
+                  <span className="text-[11px] text-gray-400">
+                    Course Details (EN)
+                  </span>
                   {base.details.map((ptDetail, idx) => (
                     <input
                       key={idx}
@@ -320,7 +343,9 @@ export default function TranslationsEditor({
             <input
               type="text"
               value={value.schedule?.subtitle || ""}
-              onChange={(e) => updateScheduleHeader({ subtitle: e.target.value })}
+              onChange={(e) =>
+                updateScheduleHeader({ subtitle: e.target.value })
+              }
               placeholder={`Subtitle (${baseSchedule.subtitle || ""})`}
               className="bg-[#1b1b1b] border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-[#df1f26]"
             />
@@ -328,7 +353,9 @@ export default function TranslationsEditor({
           <textarea
             rows={2}
             value={value.schedule?.importantNote || ""}
-            onChange={(e) => updateScheduleHeader({ importantNote: e.target.value })}
+            onChange={(e) =>
+              updateScheduleHeader({ importantNote: e.target.value })
+            }
             placeholder={`Important Note (${baseSchedule.importantNote || ""})`}
             className="w-full bg-[#1b1b1b] border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-[#df1f26]"
           />
@@ -344,21 +371,27 @@ export default function TranslationsEditor({
                   <input
                     type="text"
                     value={trDay.date || ""}
-                    onChange={(e) => updateScheduleDay(dIdx, { date: e.target.value })}
+                    onChange={(e) =>
+                      updateScheduleDay(dIdx, { date: e.target.value })
+                    }
                     placeholder={`Date (${day.date})`}
                     className="bg-[#141414] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
                   />
                   <input
                     type="text"
                     value={trDay.title || ""}
-                    onChange={(e) => updateScheduleDay(dIdx, { title: e.target.value })}
+                    onChange={(e) =>
+                      updateScheduleDay(dIdx, { title: e.target.value })
+                    }
                     placeholder={`Title (${day.title})`}
                     className="bg-[#141414] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
                   />
                   <input
                     type="text"
                     value={trDay.subtitle || ""}
-                    onChange={(e) => updateScheduleDay(dIdx, { subtitle: e.target.value })}
+                    onChange={(e) =>
+                      updateScheduleDay(dIdx, { subtitle: e.target.value })
+                    }
                     placeholder={`Subtitle (${day.subtitle})`}
                     className="bg-[#141414] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
                   />
@@ -374,7 +407,9 @@ export default function TranslationsEditor({
                         type="text"
                         value={trEv.title || ""}
                         onChange={(e) =>
-                          updateScheduleEvent(dIdx, eIdx, { title: e.target.value })
+                          updateScheduleEvent(dIdx, eIdx, {
+                            title: e.target.value,
+                          })
                         }
                         placeholder={`Activity (${ev.title})`}
                         className="bg-[#141414] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
@@ -383,7 +418,9 @@ export default function TranslationsEditor({
                         type="text"
                         value={trEv.location || ""}
                         onChange={(e) =>
-                          updateScheduleEvent(dIdx, eIdx, { location: e.target.value })
+                          updateScheduleEvent(dIdx, eIdx, {
+                            location: e.target.value,
+                          })
                         }
                         placeholder={`Location (${ev.location || ""})`}
                         className="bg-[#141414] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
@@ -392,7 +429,9 @@ export default function TranslationsEditor({
                         type="text"
                         value={trEv.description || ""}
                         onChange={(e) =>
-                          updateScheduleEvent(dIdx, eIdx, { description: e.target.value })
+                          updateScheduleEvent(dIdx, eIdx, {
+                            description: e.target.value,
+                          })
                         }
                         placeholder={`Description (${ev.description || ""})`}
                         className="bg-[#141414] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
@@ -450,14 +489,18 @@ export default function TranslationsEditor({
                 <input
                   type="text"
                   value={trItem.title || ""}
-                  onChange={(e) => updateLogistic(idx, { title: e.target.value })}
+                  onChange={(e) =>
+                    updateLogistic(idx, { title: e.target.value })
+                  }
                   placeholder={`Title (${item.title})`}
                   className="bg-[#141414] border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs"
                 />
                 <input
                   type="text"
                   value={trItem.detail || ""}
-                  onChange={(e) => updateLogistic(idx, { detail: e.target.value })}
+                  onChange={(e) =>
+                    updateLogistic(idx, { detail: e.target.value })
+                  }
                   placeholder={`Detail (${item.detail})`}
                   className="bg-[#141414] border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs"
                 />
@@ -503,7 +546,9 @@ export default function TranslationsEditor({
                   type="text"
                   value={value.locations?.resort?.benefits?.[idx] || ""}
                   onChange={(e) => {
-                    const benefits = [...(value.locations?.resort?.benefits || [])];
+                    const benefits = [
+                      ...(value.locations?.resort?.benefits || []),
+                    ];
                     benefits[idx] = e.target.value;
                     updateResort({ benefits });
                   }}

@@ -1,7 +1,5 @@
-"use client";
 import React from "react";
 import Image from "next/image";
-
 
 const BrandEssenceSection: React.FC = () => {
   return (
@@ -10,12 +8,12 @@ const BrandEssenceSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Visual Side: Left (Matching PDF Page 5) */}
           <div className="relative order-1 hidden md:block">
-            <div className="h-180 overflow-hidden rounded-sm shadow-2xl"
-            >
+            <div className="h-180 overflow-hidden rounded-sm shadow-2xl">
               <Image
                 src="/images/triton-about-atleta-001.png"
                 alt="Athlete"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain relative z-10"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent z-15"></div>
@@ -54,9 +52,11 @@ const BrandEssenceSection: React.FC = () => {
               </h2>
               <div className="space-y-4 text-gray-400 text-lg leading-relaxed">
                 <p>
-                  TRITON is a triathlon series featuring two live race formats: <strong>TRITON 1</strong>, a traditional
-                  one-day triathlon format, and <strong>TRITON 3</strong>, a stage-like format taking place across 3 consecutive
-                  days, always in the same sequence — swim, bike and run.
+                  TRITON is a triathlon series featuring two live race formats:{" "}
+                  <strong>TRITON 1</strong>, a traditional one-day triathlon
+                  format, and <strong>TRITON 3</strong>, a stage-like format
+                  taking place across 3 consecutive days, always in the same
+                  sequence — swim, bike and run.
                 </p>
                 <p>
                   Both formats always offer{" "}
@@ -66,8 +66,13 @@ const BrandEssenceSection: React.FC = () => {
                   </strong>
                 </p>
                 <p>
-                  The series focus on delivering a progression system, a training and a racing platform, with a global ranking system and competition, and, a championship event for everyone, facilitating entry to crossing over athletes from swimmers, to cycling enthusiasts,
-                  to runners and endurance athletes, as well as for people looking for new formats to challenge themselves.
+                  The series focus on delivering a progression system, a
+                  training and a racing platform, with a global ranking system
+                  and competition, and, a championship event for everyone,
+                  facilitating entry to crossing over athletes from swimmers, to
+                  cycling enthusiasts, to runners and endurance athletes, as
+                  well as for people looking for new formats to challenge
+                  themselves.
                 </p>
               </div>
             </div>

@@ -2,13 +2,7 @@
 import { Athlete } from "@/model/ranking";
 
 import { useState, useMemo } from "react";
-import {
-  Search,
-  MapPin,
-  User,
-  FilterX,
-  Plus
-} from "lucide-react";
+import { Search, MapPin, User, FilterX, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Modal from "@/app/ui/Modal";
@@ -50,13 +44,14 @@ interface RankingPageClientProps {
   initialAthletes: Athlete[];
 }
 
-export default function RankingPageClient({ initialAthletes }: RankingPageClientProps) {
+export default function RankingPageClient({
+  initialAthletes,
+}: RankingPageClientProps) {
   const [search, setSearch] = useState("");
   const [genderFilter, setGenderFilter] = useState("All");
   const [contestFilter, setContestFilter] = useState("All");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAthlete, setSelectedAthlete] = useState<Athlete | null>(null);
-
 
   // Extrair opções únicas para os filtros
   const contestOptions = useMemo(() => {
@@ -87,16 +82,20 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
   }, [initialAthletes]);
 
   const filteredAthletes = useMemo(() => {
-    return initialAthletes.filter((athlete) => {
-      const matchesSearch =
-        athlete.Name.toLowerCase().includes(search.toLowerCase()) ||
-        athlete.Bib?.toString().includes(search);
+    return initialAthletes
+      .filter((athlete) => {
+        const matchesSearch =
+          athlete.Name.toLowerCase().includes(search.toLowerCase()) ||
+          athlete.Bib?.toString().includes(search);
 
-      const matchesGender = genderFilter === "All" || athlete.Gender === genderFilter;
-      const matchesContest = contestFilter === "All" || athlete.Contest === contestFilter;
+        const matchesGender =
+          genderFilter === "All" || athlete.Gender === genderFilter;
+        const matchesContest =
+          contestFilter === "All" || athlete.Contest === contestFilter;
 
-      return (matchesSearch && matchesGender && matchesContest);
-    }).slice(0, 20);
+        return matchesSearch && matchesGender && matchesContest;
+      })
+      .slice(0, 20);
   }, [initialAthletes, search, genderFilter, contestFilter]);
 
   const handleAthleteClick = (athlete: Athlete) => {
@@ -108,7 +107,6 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
     <div className="text-white pb-10 sm:pb-20 pt-4 sm:pt-10 px-2 sm:px-6 lg:px-8">
       {/* Page Header */}
       <div className="max-w-7xl mx-auto mb-6 sm:mb-12">
-
         {/* Filters Section */}
         <motion.div
           initial={{ opacity: 0, y: 0 }}
@@ -123,8 +121,10 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
                 Search Athlete / BIB
               </label>
               <div className="relative group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-triton-red 
-                transition-colors w-4 h-4 sm:w-5 sm:h-5" />
+                <Search
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-triton-red 
+                transition-colors w-4 h-4 sm:w-5 sm:h-5"
+                />
                 <input
                   type="text"
                   placeholder="Ex: John Doe or 3023"
@@ -171,7 +171,9 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
           {/* Results Summary & Clear Filters */}
           <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 sm:pt-6 border-t border-white/5 text-xs sm:text-sm">
             <span className="text-gray-400 font-bold">
-              Showing <span className="text-white">{filteredAthletes.length}</span> athletes
+              Showing{" "}
+              <span className="text-white">{filteredAthletes.length}</span>{" "}
+              athletes
             </span>
             {(search || genderFilter !== "All" || contestFilter !== "All") && (
               <button
@@ -197,12 +199,22 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-black/60 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 border-b border-white/10">
-                  <th className="py-4 sm:py-6 px-2 sm:px-8 text-center w-12 sm:w-20">Rank</th>
+                  <th className="py-4 sm:py-6 px-2 sm:px-8 text-center w-12 sm:w-20">
+                    Rank
+                  </th>
                   <th className="py-4 sm:py-6 px-2 sm:px-4">Athlete</th>
-                  <th className="py-4 sm:py-6 px-4 hidden sm:table-cell">Gender</th>
-                  <th className="py-4 sm:py-6 px-4 hidden md:table-cell">Distance</th>
-                  <th className="py-4 sm:py-6 px-2 sm:px-4 text-center text-triton-red">Points</th>
-                  <th className="py-4 sm:py-6 px-2 sm:px-4 text-right">Details</th>
+                  <th className="py-4 sm:py-6 px-4 hidden sm:table-cell">
+                    Gender
+                  </th>
+                  <th className="py-4 sm:py-6 px-4 hidden md:table-cell">
+                    Distance
+                  </th>
+                  <th className="py-4 sm:py-6 px-2 sm:px-4 text-center text-triton-red">
+                    Points
+                  </th>
+                  <th className="py-4 sm:py-6 px-2 sm:px-4 text-right">
+                    Details
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -214,10 +226,13 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
                       className="group hover:bg-white/5 transition-all cursor-pointer"
                     >
                       <td className="py-3.5 sm:py-5 px-2 sm:px-8 text-center">
-                        <span className={`inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-[11px] sm:text-xs border ${athlete["Global Standings"] <= 3
-                          ? "bg-triton-red border-triton-red text-white"
-                          : "border-white/10 text-gray-400"
-                          }`}>
+                        <span
+                          className={`inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-[11px] sm:text-xs border ${
+                            athlete["Global Standings"] <= 3
+                              ? "bg-triton-red border-triton-red text-white"
+                              : "border-white/10 text-gray-400"
+                          }`}
+                        >
                           {athlete["Global Standings"]}
                         </span>
                       </td>
@@ -225,7 +240,9 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
                       <td className="py-3.5 sm:py-5 px-2 sm:px-4">
                         <div className="flex items-center gap-2 sm:gap-3">
                           <CountryFlag countryCode={athlete.Country} />
-                          <span className="text-xs sm:text-sm md:text-base font-bold text-white uppercase tracking-wider">{athlete.Name}</span>
+                          <span className="text-xs sm:text-sm md:text-base font-bold text-white uppercase tracking-wider">
+                            {athlete.Name}
+                          </span>
                         </div>
                       </td>
                       <td className="py-3.5 sm:py-5 px-4 hidden sm:table-cell">
@@ -253,7 +270,10 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest">
+                    <td
+                      colSpan={7}
+                      className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest"
+                    >
                       No athletes found with these criteria.
                     </td>
                   </tr>
@@ -265,7 +285,11 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
       </div>
 
       {/* Reusable Modal (Adapted from RankingClientWrapper) */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} maxWidth="max-w-5xl">
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        maxWidth="max-w-5xl"
+      >
         {selectedAthlete && (
           <div className="grid grid-cols-1 md:grid-cols-2 h-full max-h-[90vh] md:max-h-none overflow-y-auto md:overflow-hidden bg-neutral-950">
             {/* Left Column: Image & Profile Summary */}
@@ -273,8 +297,8 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
               <Image
                 src={fotoUrl}
                 alt="Athlete"
+                sizes="(max-width: 768px) 100vw, 512px"
                 className="w-full h-full object-cover"
-                priority
               />
               <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
 
@@ -300,16 +324,31 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
               {/* Top Stats Cards */}
               <div className="grid grid-cols-3 gap-4">
                 <div className="bg-white/5 border border-white/10 p-3 rounded-2xl">
-                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">Global Standing</p>
-                  <p className="text-3xl font-black text-white text-center">#{selectedAthlete["Global Standings"]}</p>
+                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">
+                    Global Standing
+                  </p>
+                  <p className="text-3xl font-black text-white text-center">
+                    #{selectedAthlete["Global Standings"]}
+                  </p>
                 </div>
                 <div className="bg-white/5 border border-white/10 p-3 rounded-2xl flex flex-col items-center">
-                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">National:</p>
-                  <p className="text-xl sm:text-2xl font-black text-white text-center">#{selectedAthlete["National Standings"]} <span className="text-gray-400 text-[10px] block lg:inline-block">({selectedAthlete.Country})</span></p>
+                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">
+                    National:
+                  </p>
+                  <p className="text-xl sm:text-2xl font-black text-white text-center">
+                    #{selectedAthlete["National Standings"]}{" "}
+                    <span className="text-gray-400 text-[10px] block lg:inline-block">
+                      ({selectedAthlete.Country})
+                    </span>
+                  </p>
                 </div>
                 <div className="bg-triton-red/10 border border-triton-red/20 p-3 rounded-2xl">
-                  <p className="text-[10px] text-triton-red font-black uppercase tracking-[0.2em] mb-1">Total Points</p>
-                  <p className="text-xl sm:text-2xl font-black text-white text-center">{selectedAthlete["Total Points"]}</p>
+                  <p className="text-[10px] text-triton-red font-black uppercase tracking-[0.2em] mb-1">
+                    Total Points
+                  </p>
+                  <p className="text-xl sm:text-2xl font-black text-white text-center">
+                    {selectedAthlete["Total Points"]}
+                  </p>
                 </div>
               </div>
 
@@ -322,13 +361,32 @@ export default function RankingPageClient({ initialAthletes }: RankingPageClient
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: "Swim", rank: selectedAthlete["Swim Ranking"], color: "blue" },
-                    { label: "Bike", rank: selectedAthlete["Bike Ranking"], color: "emerald" },
-                    { label: "Run", rank: selectedAthlete["Run Ranking"], color: "amber" }
+                    {
+                      label: "Swim",
+                      rank: selectedAthlete["Swim Ranking"],
+                      color: "blue",
+                    },
+                    {
+                      label: "Bike",
+                      rank: selectedAthlete["Bike Ranking"],
+                      color: "emerald",
+                    },
+                    {
+                      label: "Run",
+                      rank: selectedAthlete["Run Ranking"],
+                      color: "amber",
+                    },
                   ].map((disc) => (
-                    <div key={disc.label} className="bg-black/40 p-4 rounded-2xl border border-white/5 text-center transition-transform hover:scale-105">
-                      <p className="text-[10px] text-gray-500 font-black uppercase mb-2 tracking-widest">{disc.label}</p>
-                      <p className="text-xl font-black text-white">#{disc.rank}</p>
+                    <div
+                      key={disc.label}
+                      className="bg-black/40 p-4 rounded-2xl border border-white/5 text-center transition-transform hover:scale-105"
+                    >
+                      <p className="text-[10px] text-gray-500 font-black uppercase mb-2 tracking-widest">
+                        {disc.label}
+                      </p>
+                      <p className="text-xl font-black text-white">
+                        #{disc.rank}
+                      </p>
                     </div>
                   ))}
                 </div>

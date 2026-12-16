@@ -103,7 +103,9 @@ export default async function BlogPostDetailPage({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-triton-red" />
-                {new Date(post.publishedAt || post.createdAt).toLocaleDateString("en-US", {
+                {new Date(
+                  post.publishedAt || post.createdAt,
+                ).toLocaleDateString("en-US", {
                   month: "long",
                   day: "numeric",
                   year: "numeric",

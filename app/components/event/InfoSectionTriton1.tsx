@@ -94,12 +94,14 @@ const STATS_DATA = {
 };
 
 interface InfoSectionProps {
-
   eventFormat: "triton1" | "triton3";
   language: "pt-BR" | "en";
 }
 
-export default function InfoSection({ eventFormat, language }: InfoSectionProps) {
+export default function InfoSection({
+  eventFormat,
+  language,
+}: InfoSectionProps) {
   const currentLanguage = language === "pt-BR" ? "pt-BR" : "en";
   const stats = STATS_DATA[currentLanguage][eventFormat];
 
@@ -109,10 +111,14 @@ export default function InfoSection({ eventFormat, language }: InfoSectionProps)
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-triton-red font-bold tracking-widest uppercase mb-2 text-xs sm:text-sm">
-            {language === "pt-BR" ? "O formato clássico do triathlon" : "The classic triathlon format"}
+            {language === "pt-BR"
+              ? "O formato clássico do triathlon"
+              : "The classic triathlon format"}
           </h2>
           <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase text-white leading-tight">
-            {language === "pt-BR" ? "impulsionado pela essência TRITON" : "POWERED BY THE TRITON ESSENCE"}
+            {language === "pt-BR"
+              ? "impulsionado pela essência TRITON"
+              : "POWERED BY THE TRITON ESSENCE"}
           </h3>
           <p className="text-gray-400 max-w-5xl mx-auto text-xs sm:text-base md:text-lg text-center mt-6 sm:mt-10">
             {language === "pt-BR"
@@ -148,7 +154,9 @@ export default function InfoSection({ eventFormat, language }: InfoSectionProps)
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-4 text-center lg:text-left">
               <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-white mb-4">
-                {language === "pt-BR" ? "Uma disputa que ultrapassa os limites da etapa" : "A COMPETITION THAT GOES BEYOND A SINGLE RACE"}
+                {language === "pt-BR"
+                  ? "Uma disputa que ultrapassa os limites da etapa"
+                  : "A COMPETITION THAT GOES BEYOND A SINGLE RACE"}
               </h3>
               <p className="text-gray-300 text-xs sm:text-base md:text-lg leading-relaxed">
                 {language === "pt-BR"
@@ -162,8 +170,12 @@ export default function InfoSection({ eventFormat, language }: InfoSectionProps)
               className="flex flex-col items-center justify-center text-center w-full p-4 border border-white/10 bg-white/5 rounded-lg hover:border-triton-red/50 active:bg-white/10 active:scale-95 transition-all duration-300 lg:border-0 lg:bg-transparent lg:p-4"
             >
               <Trophy className="text-triton-red mb-3 w-8 h-8 mx-auto" />
-              <span className="text-2xl sm:text-3xl font-black text-white">Global</span>
-              <span className="text-xs font-bold text-gray-400 uppercase text-center mt-1">Ranking</span>
+              <span className="text-2xl sm:text-3xl font-black text-white">
+                Global
+              </span>
+              <span className="text-xs font-bold text-gray-400 uppercase text-center mt-1">
+                Ranking
+              </span>
               <span className="text-triton-red text-[10px] font-bold uppercase tracking-wide mt-2 lg:hidden">
                 {language === "pt-BR" ? "Ver ranking →" : "View ranking →"}
               </span>

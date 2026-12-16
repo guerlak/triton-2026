@@ -11,7 +11,9 @@ export class ApiRankingRepo implements IRankingRepo {
     this.url = this.getEnvVar("RANKING_API_URL");
     this.leaderboardUrl = this.getEnvVar("RANKING_LEADERBOARD_API_URL");
     this.detailsUrl = this.getEnvVar("RANKING_DETAILS_API_URL");
-    this.clubRankingUrl = process.env.CLUB_RANKING_API_URL || this.getEnvVar("CLUB_RANKING_API_URL");
+    this.clubRankingUrl =
+      process.env.CLUB_RANKING_API_URL ||
+      this.getEnvVar("CLUB_RANKING_API_URL");
   }
 
   private getEnvVar(name: string): string {
@@ -53,4 +55,3 @@ export class ApiRankingRepo implements IRankingRepo {
     return (await res.json()) as T[];
   }
 }
-

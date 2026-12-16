@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { Globe2, Trophy, Flame, Crown, ArrowDown } from "lucide-react";
 import worldMapFinals from "@/public/images/world-finals/world-map-finals.jpg";
@@ -14,48 +13,51 @@ export default function WorldFinalsJourneySection({
 
   const pillars = isPt
     ? [
-      {
-        icon: Globe2,
-        tag: "ROTA GLOBAL",
-        title: "Continentes Conectados",
-        desc: "Etapas qualificatórias nas Américas, Europa e Ásia unindo atletas de mais de 30 países.",
-      },
-      {
-        icon: Flame,
-        tag: "MULTIPLICADOR",
-        title: "3× Pontos no Ranking",
-        desc: "A prova decisiva onde os pontos multiplicam por três para consagrar o topo da temporada.",
-      },
-      {
-        icon: Crown,
-        tag: "DECISÃO MUNDIAL",
-        title: "Coroação dos Campeões",
-        desc: "Todas as distâncias e categorias reunidas em um único palco para definir quem reina no TRITON.",
-      },
-    ]
+        {
+          icon: Globe2,
+          tag: "ROTA GLOBAL",
+          title: "Continentes Conectados",
+          desc: "Etapas qualificatórias nas Américas, Europa e Ásia unindo atletas de mais de 30 países.",
+        },
+        {
+          icon: Flame,
+          tag: "MULTIPLICADOR",
+          title: "3× Pontos no Ranking",
+          desc: "A prova decisiva onde os pontos multiplicam por três para consagrar o topo da temporada.",
+        },
+        {
+          icon: Crown,
+          tag: "DECISÃO MUNDIAL",
+          title: "Coroação dos Campeões",
+          desc: "Todas as distâncias e categorias reunidas em um único palco para definir quem reina no TRITON.",
+        },
+      ]
     : [
-      {
-        icon: Globe2,
-        tag: "GLOBAL ROAD",
-        title: "Continents Connected",
-        desc: "Qualifying stages spanning the Americas, Europe and Asia uniting athletes from 30+ nations.",
-      },
-      {
-        icon: Flame,
-        tag: "MULTIPLIER",
-        title: "3× Ranking Points",
-        desc: "The decisive finale awarding triple ranking points to seal the global season leaderboards.",
-      },
-      {
-        icon: Crown,
-        tag: "WORLD DECIDER",
-        title: "Crowning the Champions",
-        desc: "All distances and categories converging on one global stage to crown the ultimate TRITON champions.",
-      },
-    ];
+        {
+          icon: Globe2,
+          tag: "GLOBAL ROAD",
+          title: "Continents Connected",
+          desc: "Qualifying stages spanning the Americas, Europe and Asia uniting athletes from 30+ nations.",
+        },
+        {
+          icon: Flame,
+          tag: "MULTIPLIER",
+          title: "3× Ranking Points",
+          desc: "The decisive finale awarding triple ranking points to seal the global season leaderboards.",
+        },
+        {
+          icon: Crown,
+          tag: "WORLD DECIDER",
+          title: "Crowning the Champions",
+          desc: "All distances and categories converging on one global stage to crown the ultimate TRITON champions.",
+        },
+      ];
 
   return (
-    <section id="journey" className="relative overflow-hidden py-10 sm:py-16 md:py-24 border-y border-white/10 bg-neutral-950">
+    <section
+      id="journey"
+      className="relative overflow-hidden py-10 sm:py-16 md:py-24 border-y border-white/10 bg-neutral-950"
+    >
       {/* Background Graphic: Global Route Map */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
@@ -71,8 +73,6 @@ export default function WorldFinalsJourneySection({
         {/* Directional gradient for text readability without muddying the map graphic */}
         <div className="absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/80 via-45% to-transparent hidden md:block" />
         <div className="absolute inset-0 bg-linear-to-b from-neutral-950/90 via-neutral-950/40 to-neutral-950 md:hidden" />
-
-
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -116,8 +116,6 @@ export default function WorldFinalsJourneySection({
           </p>
 
           {/* Quick CTA Anchor */}
-
-
         </div>
 
         {/* 3 Telemetry Pillar Cards */}
@@ -155,4 +153,3 @@ export default function WorldFinalsJourneySection({
     </section>
   );
 }
-

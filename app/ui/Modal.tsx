@@ -9,7 +9,12 @@ interface ModalProps {
   maxWidth?: string;
 }
 
-const Modal = ({ isOpen, onClose, children, maxWidth = "max-w-md" }: ModalProps) => {
+const Modal = ({
+  isOpen,
+  onClose,
+  children,
+  maxWidth = "max-w-md",
+}: ModalProps) => {
   // Fecha o modal ao apertar ESC
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {

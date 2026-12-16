@@ -1,7 +1,8 @@
 import { CalendarEvent, TestimonialProps } from "@/types";
 import { EVENTS, TESTIMONIALS } from "@/constants";
 
-const STRAPI_BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://localhost:1337";
+const STRAPI_BASE_URL =
+  process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://localhost:1337";
 
 interface StrapiEntity<T> {
   id: number;
@@ -26,7 +27,11 @@ export async function fetchStrapiEvents(): Promise<CalendarEvent[]> {
     }
 
     const json: StrapiResponse<any> = await res.json();
-    const dataList = Array.isArray(json.data) ? json.data : json.data ? [json.data] : [];
+    const dataList = Array.isArray(json.data)
+      ? json.data
+      : json.data
+        ? [json.data]
+        : [];
 
     if (dataList.length === 0) {
       return EVENTS;
@@ -37,14 +42,14 @@ export async function fetchStrapiEvents(): Promise<CalendarEvent[]> {
       const imageUrl = attrs.coverImage?.url || attrs.image?.url || attrs.image;
       return {
         slug: attrs.slug || `event-${item.id}`,
-        date: attrs.date || '',
-        location: attrs.location || '',
-        country: attrs.country || '',
-        flag: attrs.flag || '',
-        status: attrs.status || 'Planned',
+        date: attrs.date || "",
+        location: attrs.location || "",
+        country: attrs.country || "",
+        flag: attrs.flag || "",
+        status: attrs.status || "Planned",
         year: attrs.year || new Date().getFullYear(),
-        format: attrs.format || 'Triton 1',
-        eventFormat: attrs.eventFormat || '',
+        format: attrs.format || "Triton 1",
+        eventFormat: attrs.eventFormat || "",
         image: imageUrl ? `${STRAPI_BASE_URL}${imageUrl}` : undefined,
       };
     });
@@ -65,7 +70,11 @@ export async function fetchStrapiTestimonials(): Promise<TestimonialProps[]> {
     }
 
     const json: StrapiResponse<any> = await res.json();
-    const dataList = Array.isArray(json.data) ? json.data : json.data ? [json.data] : [];
+    const dataList = Array.isArray(json.data)
+      ? json.data
+      : json.data
+        ? [json.data]
+        : [];
 
     if (dataList.length === 0) {
       return TESTIMONIALS;
@@ -73,18 +82,22 @@ export async function fetchStrapiTestimonials(): Promise<TestimonialProps[]> {
 
     return dataList.map((item) => {
       const attrs = item.attributes || item;
-      const avatarUrl = attrs.avatar?.url || attrs.avatarUrl || attrs.avatar_url;
+      const avatarUrl =
+        attrs.avatar?.url || attrs.avatarUrl || attrs.avatar_url;
       return {
-        quote: attrs.quote || '',
-        author: attrs.author || '',
-        role: attrs.role || '',
-        company: attrs.company || '',
+        quote: attrs.quote || "",
+        author: attrs.author || "",
+        role: attrs.role || "",
+        company: attrs.company || "",
         avatarUrl: avatarUrl ? `${STRAPI_BASE_URL}${avatarUrl}` : undefined,
-        linkSocial: attrs.linkSocial || attrs.link_social || '',
+        linkSocial: attrs.linkSocial || attrs.link_social || "",
       };
     });
   } catch (error) {
-    console.warn("Strapi fetch error, falling back to static TESTIMONIALS:", error);
+    console.warn(
+      "Strapi fetch error, falling back to static TESTIMONIALS:",
+      error,
+    );
     return TESTIMONIALS;
   }
 }

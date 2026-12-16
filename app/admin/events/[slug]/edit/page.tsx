@@ -22,7 +22,9 @@ import {
   updateEventApi,
   uploadMediaApi,
 } from "@/services/backendEventService";
-import ScheduleEditor, { ScheduleFormState } from "../../_components/ScheduleEditor";
+import ScheduleEditor, {
+  ScheduleFormState,
+} from "../../_components/ScheduleEditor";
 import FormatsEditor, {
   FormatsFormState,
   createEmptyFormatsState,
@@ -35,7 +37,9 @@ import LocationsEditor, {
   hydrateLocationsState,
   serializeLocationsState,
 } from "../../_components/LocationsEditor";
-import TranslationsEditor, { EnTranslationState } from "../../_components/TranslationsEditor";
+import TranslationsEditor, {
+  EnTranslationState,
+} from "../../_components/TranslationsEditor";
 
 export default function EditEventPage() {
   const router = useRouter();
@@ -44,7 +48,13 @@ export default function EditEventPage() {
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
-    "general" | "media" | "formats" | "schedule" | "athlete" | "locations" | "translations"
+    | "general"
+    | "media"
+    | "formats"
+    | "schedule"
+    | "athlete"
+    | "locations"
+    | "translations"
   >("general");
 
   // Loading states
@@ -52,7 +62,10 @@ export default function EditEventPage() {
   const [submitting, setSubmitting] = useState(false);
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -99,8 +112,12 @@ export default function EditEventPage() {
     days: [],
   });
 
-  const [formats, setFormats] = useState<FormatsFormState>(createEmptyFormatsState);
-  const [locations, setLocations] = useState<LocationsFormState>(createEmptyLocationsState);
+  const [formats, setFormats] = useState<FormatsFormState>(
+    createEmptyFormatsState,
+  );
+  const [locations, setLocations] = useState<LocationsFormState>(
+    createEmptyLocationsState,
+  );
   const [enTranslation, setEnTranslation] = useState<EnTranslationState>({});
 
   // Load existing event data
@@ -185,9 +202,15 @@ export default function EditEventPage() {
     setUploadingHero(false);
     if (res.success && res.data) {
       setFormData((prev) => ({ ...prev, heroBackgroundImage: res.data!.url }));
-      setFeedback({ type: "success", message: "New cover photo uploaded to Cloudflare R2!" });
+      setFeedback({
+        type: "success",
+        message: "New cover photo uploaded to Cloudflare R2!",
+      });
     } else {
-      setFeedback({ type: "error", message: res.message || "Error uploading image." });
+      setFeedback({
+        type: "error",
+        message: res.message || "Error uploading image.",
+      });
     }
   };
 
@@ -205,16 +228,25 @@ export default function EditEventPage() {
     setUploadingLogo(false);
     if (res.success && res.data) {
       setFormData((prev) => ({ ...prev, heroLogoImage: res.data!.url }));
-      setFeedback({ type: "success", message: "New logo uploaded to Cloudflare R2!" });
+      setFeedback({
+        type: "success",
+        message: "New logo uploaded to Cloudflare R2!",
+      });
     } else {
-      setFeedback({ type: "error", message: res.message || "Error uploading logo." });
+      setFeedback({
+        type: "error",
+        message: res.message || "Error uploading logo.",
+      });
     }
   };
 
   // Submit Handler (Save Draft or Publish)
   const saveEvent = async (publish: boolean) => {
     if (!formData.title || !formData.location) {
-      setFeedback({ type: "error", message: "Please fill in the required fields (Title and Location)." });
+      setFeedback({
+        type: "error",
+        message: "Please fill in the required fields (Title and Location).",
+      });
       setActiveTab("general");
       return;
     }
@@ -297,7 +329,10 @@ export default function EditEventPage() {
         router.push("/admin/events");
       }, 1200);
     } else {
-      setFeedback({ type: "error", message: result.message || "Error updating event." });
+      setFeedback({
+        type: "error",
+        message: result.message || "Error updating event.",
+      });
     }
   };
 
@@ -353,8 +388,8 @@ export default function EditEventPage() {
                 formData.status === "Confirmed"
                   ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
                   : formData.status === "Completed"
-                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                  : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                    ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                    : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
               }`}
             >
               {formData.status}
@@ -490,7 +525,9 @@ export default function EditEventPage() {
                     type="text"
                     required
                     value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, title: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -502,7 +539,9 @@ export default function EditEventPage() {
                   <input
                     type="text"
                     value={formData.subtitle}
-                    onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subtitle: e.target.value })
+                    }
                     placeholder="TRITON 3"
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
@@ -516,10 +555,17 @@ export default function EditEventPage() {
                   </label>
                   <select
                     value={formData.eventFormat}
-                    onChange={(e) => setFormData({ ...formData, eventFormat: e.target.value as any })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        eventFormat: e.target.value as any,
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   >
-                    <option value="triton3">TRITON 3 (3 consecutive days)</option>
+                    <option value="triton3">
+                      TRITON 3 (3 consecutive days)
+                    </option>
                     <option value="triton1">TRITON 1 (1-day race)</option>
                   </select>
                 </div>
@@ -530,7 +576,12 @@ export default function EditEventPage() {
                   </label>
                   <select
                     value={formData.language}
-                    onChange={(e) => setFormData({ ...formData, language: e.target.value as "en" | "pt-BR" })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        language: e.target.value as "en" | "pt-BR",
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   >
                     <option value="en">English (en)</option>
@@ -545,7 +596,9 @@ export default function EditEventPage() {
                   <input
                     type="number"
                     value={formData.year}
-                    onChange={(e) => setFormData({ ...formData, year: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, year: Number(e.target.value) })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -556,7 +609,12 @@ export default function EditEventPage() {
                   </label>
                   <select
                     value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        status: e.target.value as any,
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   >
                     <option value="Confirmed">Confirmed</option>
@@ -575,7 +633,9 @@ export default function EditEventPage() {
                     type="text"
                     required
                     value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, location: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -587,7 +647,9 @@ export default function EditEventPage() {
                   <input
                     type="text"
                     value={formData.venue}
-                    onChange={(e) => setFormData({ ...formData, venue: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, venue: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -596,12 +658,17 @@ export default function EditEventPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-300 mb-1.5">
-                    Short Date Text <span className="text-zinc-500">(e.g. OCT 16 . 17 . 18)</span>
+                    Short Date Text{" "}
+                    <span className="text-zinc-500">
+                      (e.g. OCT 16 . 17 . 18)
+                    </span>
                   </label>
                   <input
                     type="text"
                     value={formData.dateText}
-                    onChange={(e) => setFormData({ ...formData, dateText: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, dateText: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -613,7 +680,9 @@ export default function EditEventPage() {
                   <input
                     type="text"
                     value={formData.fullDateText}
-                    onChange={(e) => setFormData({ ...formData, fullDateText: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, fullDateText: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -625,7 +694,12 @@ export default function EditEventPage() {
                   <input
                     type="datetime-local"
                     value={formData.targetDate.slice(0, 16)}
-                    onChange={(e) => setFormData({ ...formData, targetDate: e.target.value + ":00" })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        targetDate: e.target.value + ":00",
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -633,31 +707,46 @@ export default function EditEventPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">Country</label>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Country
+                  </label>
                   <input
                     type="text"
                     value={formData.country}
-                    onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, country: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">Flag (Emoji)</label>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Flag (Emoji)
+                  </label>
                   <input
                     type="text"
                     value={formData.flag}
-                    onChange={(e) => setFormData({ ...formData, flag: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, flag: e.target.value })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">Registration Link</label>
+                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                    Registration Link
+                  </label>
                   <input
                     type="url"
                     value={formData.registrationLink}
-                    onChange={(e) => setFormData({ ...formData, registrationLink: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        registrationLink: e.target.value,
+                      })
+                    }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -672,7 +761,8 @@ export default function EditEventPage() {
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        registrationStatus: e.target.value as "Open" | "Closed" | "Hold",
+                        registrationStatus: e.target.value as
+                          "Open" | "Closed" | "Hold",
                       })
                     }
                     className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
@@ -687,7 +777,9 @@ export default function EditEventPage() {
                   <input
                     type="checkbox"
                     checked={formData.isEventOn}
-                    onChange={(e) => setFormData({ ...formData, isEventOn: e.target.checked })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, isEventOn: e.target.checked })
+                    }
                     className="rounded border-white/20 bg-[#1b1b1b] text-[#df1f26] focus:ring-0"
                   />
                   <span>Live Results Active (shows Live badge in Navbar)</span>
@@ -703,7 +795,9 @@ export default function EditEventPage() {
               <div className="p-5 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Cover Image (Hero Background)</h3>
+                    <h3 className="text-sm font-semibold text-white">
+                      Cover Image (Hero Background)
+                    </h3>
                     <p className="text-xs text-gray-400">
                       Panoramic photo displayed at the top of the page.
                     </p>
@@ -744,7 +838,12 @@ export default function EditEventPage() {
                   <input
                     type="text"
                     value={formData.heroBackgroundImage}
-                    onChange={(e) => setFormData({ ...formData, heroBackgroundImage: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        heroBackgroundImage: e.target.value,
+                      })
+                    }
                     className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-xs font-mono focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -754,7 +853,9 @@ export default function EditEventPage() {
               <div className="p-5 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Event Logo</h3>
+                    <h3 className="text-sm font-semibold text-white">
+                      Event Logo
+                    </h3>
                     <p className="text-xs text-gray-400">
                       Transparent logo for this event.
                     </p>
@@ -792,7 +893,12 @@ export default function EditEventPage() {
                   <input
                     type="text"
                     value={formData.heroLogoImage}
-                    onChange={(e) => setFormData({ ...formData, heroLogoImage: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        heroLogoImage: e.target.value,
+                      })
+                    }
                     className="flex-1 bg-[#1b1b1b] border border-white/10 rounded-xl px-3 py-2 text-white text-xs font-mono focus:outline-none focus:border-[#df1f26] transition"
                   />
                 </div>
@@ -804,51 +910,80 @@ export default function EditEventPage() {
           {activeTab === "athlete" && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Live Results (URL)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Live Results (URL)
+                </label>
                 <input
                   type="url"
                   value={formData.liveResultsUrl}
-                  onChange={(e) => setFormData({ ...formData, liveResultsUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, liveResultsUrl: e.target.value })
+                  }
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Start List API (RaceResult URL)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Start List API (RaceResult URL)
+                </label>
                 <input
                   type="url"
                   value={formData.startListApiUrl}
-                  onChange={(e) => setFormData({ ...formData, startListApiUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      startListApiUrl: e.target.value,
+                    })
+                  }
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Athlete / Race Guide (PDF)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Athlete / Race Guide (PDF)
+                </label>
                 <input
                   type="text"
                   value={formData.raceGuideLink}
-                  onChange={(e) => setFormData({ ...formData, raceGuideLink: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, raceGuideLink: e.target.value })
+                  }
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Photo Gallery (URL)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Photo Gallery (URL)
+                </label>
                 <input
                   type="url"
                   value={formData.mediaPictureUrl}
-                  onChange={(e) => setFormData({ ...formData, mediaPictureUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      mediaPictureUrl: e.target.value,
+                    })
+                  }
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">Video Briefing (YouTube)</label>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Video Briefing (YouTube)
+                </label>
                 <input
                   type="url"
                   value={formData.videoBriefingUrl}
-                  onChange={(e) => setFormData({ ...formData, videoBriefingUrl: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      videoBriefingUrl: e.target.value,
+                    })
+                  }
                   className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-[#df1f26] transition"
                 />
               </div>
@@ -915,7 +1050,11 @@ export default function EditEventPage() {
                 onClick={() => saveEvent(false)}
                 className="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center space-x-2 disabled:opacity-50"
               >
-                <span>{formData.isPublished ? "Unpublish (Save Draft)" : "Save Draft"}</span>
+                <span>
+                  {formData.isPublished
+                    ? "Unpublish (Save Draft)"
+                    : "Save Draft"}
+                </span>
               </button>
 
               <button
@@ -929,7 +1068,11 @@ export default function EditEventPage() {
                     <span>Updating in PostgreSQL...</span>
                   </>
                 ) : (
-                  <span>{formData.isPublished ? "Save & Keep Published" : "Publish Event"}</span>
+                  <span>
+                    {formData.isPublished
+                      ? "Save & Keep Published"
+                      : "Publish Event"}
+                  </span>
                 )}
               </button>
             </div>

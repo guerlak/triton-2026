@@ -18,7 +18,9 @@ function extractIsoCode(flag?: string): string | null {
     return trimmed.toLowerCase();
   }
 
-  const codePoints = Array.from(trimmed).map((char) => char.codePointAt(0) ?? 0);
+  const codePoints = Array.from(trimmed).map(
+    (char) => char.codePointAt(0) ?? 0,
+  );
   if (
     codePoints.length >= 2 &&
     codePoints[0] >= 0x1f1e6 &&

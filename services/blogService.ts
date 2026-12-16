@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getAuthToken } from "./backendEventService";
 
 const API_BASE_URL =
@@ -22,56 +23,65 @@ export interface BlogPost {
   updatedAt: string;
 }
 
+const fetchPublishedPostsCached = cache(
+  async (category?: string, search?: string): Promise<BlogPost[]> => {
+    try {
+      const cleanParams: Record<string, string> = {};
+      if (category) cleanParams.category = category;
+      if (search) cleanParams.search = search;
+
+      const query =
+        Object.keys(cleanParams).length > 0
+          ? "?" + new URLSearchParams(cleanParams).toString()
+          : "";
+
+      const res = await fetch(`${API_BASE_URL}/blog${query}`, {
+        cache: "no-store",
+      });
+
+      if (!res.ok) {
+        throw new Error(`Failed to fetch blog posts: ${res.statusText}`);
+      }
+
+      const json = await res.json();
+      return json.data || [];
+    } catch (error) {
+      console.error("[getPublishedPostsFromApi] Error:", error);
+      return [];
+    }
+  },
+);
+
 export async function getPublishedPostsFromApi(params?: {
   category?: string;
   search?: string;
 }): Promise<BlogPost[]> {
-  try {
-    const cleanParams: Record<string, string> = {};
-    if (params?.category) cleanParams.category = params.category;
-    if (params?.search) cleanParams.search = params.search;
-
-    const query =
-      Object.keys(cleanParams).length > 0
-        ? "?" + new URLSearchParams(cleanParams).toString()
-        : "";
-
-    const res = await fetch(`${API_BASE_URL}/blog${query}`, {
-      cache: "no-store",
-    });
-
-    if (!res.ok) {
-      throw new Error(`Failed to fetch blog posts: ${res.statusText}`);
-    }
-
-    const json = await res.json();
-    return json.data || [];
-  } catch (error) {
-    console.error("[getPublishedPostsFromApi] Error:", error);
-    return [];
-  }
+  return fetchPublishedPostsCached(params?.category, params?.search);
 }
 
-export async function getPublishedPostBySlugFromApi(
-  slug: string
-): Promise<BlogPost | null> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/blog/${slug}`, {
-      cache: "no-store",
-    });
+export const getPublishedPostBySlugFromApi = cache(
+  async (slug: string): Promise<BlogPost | null> => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/blog/${slug}`, {
+        cache: "no-store",
+      });
 
-    if (!res.ok) {
-      if (res.status === 404) return null;
-      throw new Error(`Failed to fetch post '${slug}': ${res.statusText}`);
+      if (!res.ok) {
+        if (res.status === 404) return null;
+        throw new Error(`Failed to fetch post '${slug}': ${res.statusText}`);
+      }
+
+      const json = await res.json();
+      return json.data || null;
+    } catch (error) {
+      console.error(
+        `[getPublishedPostBySlugFromApi] Error fetching '${slug}':`,
+        error,
+      );
+      return null;
     }
-
-    const json = await res.json();
-    return json.data || null;
-  } catch (error) {
-    console.error(`[getPublishedPostBySlugFromApi] Error fetching '${slug}':`, error);
-    return null;
-  }
-}
+  },
+);
 
 export async function getAllAdminPostsFromApi(): Promise<BlogPost[]> {
   try {
@@ -95,7 +105,7 @@ export async function getAllAdminPostsFromApi(): Promise<BlogPost[]> {
 }
 
 export async function getAdminPostBySlugFromApi(
-  slug: string
+  slug: string,
 ): Promise<BlogPost | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/blog/admin/${slug}`, {
@@ -107,19 +117,24 @@ export async function getAdminPostBySlugFromApi(
 
     if (!res.ok) {
       if (res.status === 404) return null;
-      throw new Error(`Failed to fetch admin post '${slug}': ${res.statusText}`);
+      throw new Error(
+        `Failed to fetch admin post '${slug}': ${res.statusText}`,
+      );
     }
 
     const json = await res.json();
     return json.data || null;
   } catch (error) {
-    console.error(`[getAdminPostBySlugFromApi] Error fetching '${slug}':`, error);
+    console.error(
+      `[getAdminPostBySlugFromApi] Error fetching '${slug}':`,
+      error,
+    );
     return null;
   }
 }
 
 export async function createBlogPostApi(
-  postData: Partial<BlogPost>
+  postData: Partial<BlogPost>,
 ): Promise<{ success: boolean; data?: BlogPost; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/blog`, {
@@ -133,13 +148,16 @@ export async function createBlogPostApi(
 
     return await res.json();
   } catch (error: any) {
-    return { success: false, message: error.message || "Error creating blog post." };
+    return {
+      success: false,
+      message: error.message || "Error creating blog post.",
+    };
   }
 }
 
 export async function updateBlogPostApi(
   idOrSlug: string,
-  postData: Partial<BlogPost>
+  postData: Partial<BlogPost>,
 ): Promise<{ success: boolean; data?: BlogPost; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/blog/${idOrSlug}`, {
@@ -153,12 +171,15 @@ export async function updateBlogPostApi(
 
     return await res.json();
   } catch (error: any) {
-    return { success: false, message: error.message || "Error updating blog post." };
+    return {
+      success: false,
+      message: error.message || "Error updating blog post.",
+    };
   }
 }
 
 export async function deleteBlogPostApi(
-  idOrSlug: string
+  idOrSlug: string,
 ): Promise<{ success: boolean; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/blog/${idOrSlug}`, {
@@ -170,6 +191,9 @@ export async function deleteBlogPostApi(
 
     return await res.json();
   } catch (error: any) {
-    return { success: false, message: error.message || "Error deleting blog post." };
+    return {
+      success: false,
+      message: error.message || "Error deleting blog post.",
+    };
   }
 }

@@ -44,7 +44,6 @@ const DISCIPLINES = [
   },
 ] as const;
 
-
 const renderDisciplineImage = (img: any, alt: string) => {
   if (!img) return null;
   if (typeof img === "string") {
@@ -52,6 +51,8 @@ const renderDisciplineImage = (img: any, alt: string) => {
       <img
         src={img}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
     );
@@ -60,6 +61,7 @@ const renderDisciplineImage = (img: any, alt: string) => {
     <Image
       src={img}
       alt={alt}
+      sizes="(max-width: 1024px) 100vw, 50vw"
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
     />
   );
@@ -123,10 +125,11 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
                   <button
                     key={dist}
                     onClick={() => setSelectedDistance(dist)}
-                    className={`relative px-4 py-2 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-widest transition-all duration-300 z-10 ${isSelected
-                      ? "text-white"
-                      : "text-gray-500 hover:text-white"
-                      }`}
+                    className={`relative px-4 py-2 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-widest transition-all duration-300 z-10 ${
+                      isSelected
+                        ? "text-white"
+                        : "text-gray-500 hover:text-white"
+                    }`}
                   >
                     {isSelected && (
                       <motion.div
@@ -277,7 +280,9 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
                         </div>
                         <div>
                           <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest">
-                            {language === "pt-BR" ? "Horário de largada" : "Start Time"}
+                            {language === "pt-BR"
+                              ? "Horário de largada"
+                              : "Start Time"}
                           </p>
                           <p className="text-sm font-black uppercase text-white">
                             {category?.startTime}
@@ -345,7 +350,11 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
               </div>
             );
           })}
-          <Script id="strava-script" src="https://strava-embeds.com/embed.js" />
+          <Script
+            id="strava-script"
+            src="https://strava-embeds.com/embed.js"
+            strategy="lazyOnload"
+          />
         </div>
 
         <h4 className="text-2xl font-bold text-white mb-8 uppercase border-l-4 border-triton-red pl-4 mt-20">

@@ -1,7 +1,17 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ClockArrowUp, Trophy, X, Waves, Bike, Footprints, Eye, ChevronDown } from "lucide-react";
+import {
+  Search,
+  ClockArrowUp,
+  Trophy,
+  X,
+  Waves,
+  Bike,
+  Footprints,
+  Eye,
+  ChevronDown,
+} from "lucide-react";
 
 interface LiveAthlete {
   Contest: string;
@@ -43,9 +53,24 @@ function parsePoint(val?: string | number): number | null {
 }
 
 function getAthleteTotalValue(athlete: LiveAthlete): string | number | null {
-  if (athlete.Total !== undefined && athlete.Total !== null && athlete.Total !== "") return athlete.Total;
-  if (athlete.TotalPoints !== undefined && athlete.TotalPoints !== null && athlete.TotalPoints !== "") return athlete.TotalPoints;
-  if (athlete.Points !== undefined && athlete.Points !== null && athlete.Points !== "") return athlete.Points;
+  if (
+    athlete.Total !== undefined &&
+    athlete.Total !== null &&
+    athlete.Total !== ""
+  )
+    return athlete.Total;
+  if (
+    athlete.TotalPoints !== undefined &&
+    athlete.TotalPoints !== null &&
+    athlete.TotalPoints !== ""
+  )
+    return athlete.TotalPoints;
+  if (
+    athlete.Points !== undefined &&
+    athlete.Points !== null &&
+    athlete.Points !== ""
+  )
+    return athlete.Points;
   return null;
 }
 
@@ -88,21 +113,30 @@ function hasValidPartialPoints(athlete: LiveAthlete): boolean {
   return false;
 }
 
-
-const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes = [] }) => {
+const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({
+  initialAthletes = [],
+}) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedAgeGroup, setSelectedAgeGroup] = useState("");
   const [selectedDistance, setSelectedDistance] = useState("");
   const [selectedGender, setSelectedGender] = useState("");
-  const [selectedAthlete, setSelectedAthlete] = useState<LiveAthlete | null>(null);
+  const [selectedAthlete, setSelectedAthlete] = useState<LiveAthlete | null>(
+    null,
+  );
 
   // Get unique filter options
   const filterOptions = useMemo(() => {
     const safeAthletes = (initialAthletes || []).filter(hasValidPartialPoints);
     return {
-      ageGroups: Array.from(new Set(safeAthletes.map((a) => a.AgeGroup).filter(Boolean))).sort(),
-      distances: Array.from(new Set(safeAthletes.map((a) => a.Contest).filter(Boolean))).sort(),
-      genders: Array.from(new Set(safeAthletes.map((a) => a.Gender).filter(Boolean))).sort(),
+      ageGroups: Array.from(
+        new Set(safeAthletes.map((a) => a.AgeGroup).filter(Boolean)),
+      ).sort(),
+      distances: Array.from(
+        new Set(safeAthletes.map((a) => a.Contest).filter(Boolean)),
+      ).sort(),
+      genders: Array.from(
+        new Set(safeAthletes.map((a) => a.Gender).filter(Boolean)),
+      ).sort(),
     };
   }, [initialAthletes]);
 
@@ -113,17 +147,30 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
       const nameMatch =
         !query ||
         (athlete.Name || "").toLowerCase().includes(query) ||
-        (athlete.Bib !== undefined && athlete.Bib !== null ? athlete.Bib.toString().includes(query) : false);
-      const ageGroupMatch = selectedAgeGroup === "" || athlete.AgeGroup === selectedAgeGroup;
-      const distanceMatch = selectedDistance === "" || athlete.Contest === selectedDistance;
-      const genderMatch = selectedGender === "" || athlete.Gender === selectedGender;
+        (athlete.Bib !== undefined && athlete.Bib !== null
+          ? athlete.Bib.toString().includes(query)
+          : false);
+      const ageGroupMatch =
+        selectedAgeGroup === "" || athlete.AgeGroup === selectedAgeGroup;
+      const distanceMatch =
+        selectedDistance === "" || athlete.Contest === selectedDistance;
+      const genderMatch =
+        selectedGender === "" || athlete.Gender === selectedGender;
       const hasPoints = hasValidPartialPoints(athlete);
 
-      return nameMatch && ageGroupMatch && distanceMatch && genderMatch && hasPoints;
+      return (
+        nameMatch && ageGroupMatch && distanceMatch && genderMatch && hasPoints
+      );
     });
 
     return result;
-  }, [initialAthletes, searchQuery, selectedAgeGroup, selectedDistance, selectedGender]);
+  }, [
+    initialAthletes,
+    searchQuery,
+    selectedAgeGroup,
+    selectedDistance,
+    selectedGender,
+  ]);
 
   return (
     <div className="mt-8 sm:mt-12 space-y-6 sm:space-y-8">
@@ -135,7 +182,11 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
           <div className="h-px w-8 sm:w-12 bg-triton-red/30" />
         </div>
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white">
-          Full Triton 3 <span className="text-triton-red italic"><br />Ranking Results</span>
+          Full Triton 3{" "}
+          <span className="text-triton-red italic">
+            <br />
+            Ranking Results
+          </span>
         </h2>
         <p className="text-gray-400 text-xs sm:text-sm font-bold uppercase tracking-widest max-w-2xl italic">
           Check All the resultos of Athletes participating in the event.
@@ -147,7 +198,10 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
         {/* Search Bar */}
         <div className="relative w-full lg:max-w-md group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <Search size={18} className="text-gray-500 group-focus-within:text-triton-red transition-colors" />
+            <Search
+              size={18}
+              className="text-gray-500 group-focus-within:text-triton-red transition-colors"
+            />
           </div>
           <input
             type="text"
@@ -169,10 +223,15 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
             >
               <option value="">All Distances</option>
               {filterOptions.distances.map((d) => (
-                <option key={d} value={d}>{d}</option>
+                <option key={d} value={d}>
+                  {d}
+                </option>
               ))}
             </select>
-            <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+            <ChevronDown
+              size={16}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+            />
           </div>
 
           {/* Gender Filter */}
@@ -184,10 +243,15 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
             >
               <option value="">All Genders</option>
               {filterOptions.genders.map((g) => (
-                <option key={g} value={g}>{g}</option>
+                <option key={g} value={g}>
+                  {g}
+                </option>
               ))}
             </select>
-            <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+            <ChevronDown
+              size={16}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+            />
           </div>
 
           {/* Age Group Filter */}
@@ -199,10 +263,15 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
             >
               <option value="">All Categories</option>
               {filterOptions.ageGroups.map((ag) => (
-                <option key={ag} value={ag}>{ag}</option>
+                <option key={ag} value={ag}>
+                  {ag}
+                </option>
               ))}
             </select>
-            <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+            <ChevronDown
+              size={16}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+            />
           </div>
         </div>
       </div>
@@ -230,12 +299,15 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                       BIB #{athlete.Bib}
                     </span>
                   </div>
-                  <span className={`inline-block whitespace-nowrap text-[9px] font-black uppercase px-2.5 py-1 rounded-md border tracking-wider ${athlete.Contest === "Sprint Distance"
-                    ? "border-white/20 text-black bg-white/80"
-                    : athlete.Contest === "Middle Distance"
-                      ? "border-red-500/30 text-white bg-red-500/30"
-                      : "border-white/10 text-white bg-white/5"
-                    }`}>
+                  <span
+                    className={`inline-block whitespace-nowrap text-[9px] font-black uppercase px-2.5 py-1 rounded-md border tracking-wider ${
+                      athlete.Contest === "Sprint Distance"
+                        ? "border-white/20 text-black bg-white/80"
+                        : athlete.Contest === "Middle Distance"
+                          ? "border-red-500/30 text-white bg-red-500/30"
+                          : "border-white/10 text-white bg-white/5"
+                    }`}
+                  >
                     {athlete.Contest}
                   </span>
                 </div>
@@ -253,7 +325,9 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                       {athlete.Nation && (
                         <>
                           <span className="text-gray-600">•</span>
-                          <span className="text-gray-500 font-mono">({athlete.Nation})</span>
+                          <span className="text-gray-500 font-mono">
+                            ({athlete.Nation})
+                          </span>
                         </>
                       )}
                     </div>
@@ -262,7 +336,9 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                   {/* Points & Details Trigger */}
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-triton-red whitespace-nowrap">Total Pts</p>
+                      <p className="text-[9px] font-black uppercase tracking-widest text-triton-red whitespace-nowrap">
+                        Total Pts
+                      </p>
                       <p className="text-base font-black text-white tabular-nums whitespace-nowrap">
                         {getAthletePartialPoints(athlete)}
                       </p>
@@ -302,18 +378,31 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
           <table className="w-full text-center border-collapse min-w-[800px]">
             <thead>
               <tr className="bg-black/40 text-[10px] font-black uppercase text-gray-500 border-b border-white/5 tracking-widest">
-                <th className="py-5 px-2.5 sm:px-3 text-center w-14 max-w-[56px] whitespace-nowrap">Pos</th>
-                <th className="py-5 px-4 text-left whitespace-nowrap">Athlete</th>
-                <th className="py-5 px-4 text-center whitespace-nowrap">Distance</th>
-                <th className="py-5 px-4 text-center whitespace-nowrap">Gender</th>
-                <th className="py-5 px-4 text-center whitespace-nowrap">Age Group</th>
+                <th className="py-5 px-2.5 sm:px-3 text-center w-14 max-w-[56px] whitespace-nowrap">
+                  Pos
+                </th>
+                <th className="py-5 px-4 text-left whitespace-nowrap">
+                  Athlete
+                </th>
+                <th className="py-5 px-4 text-center whitespace-nowrap">
+                  Distance
+                </th>
+                <th className="py-5 px-4 text-center whitespace-nowrap">
+                  Gender
+                </th>
+                <th className="py-5 px-4 text-center whitespace-nowrap">
+                  Age Group
+                </th>
                 <th className="py-5 px-4 text-center text-triton-red whitespace-nowrap">
                   <div className="flex items-center justify-center gap-2 text-triton-red">
                     <Trophy size={14} />
                     <span>Total Points</span>
                   </div>
                 </th>
-                <th className="py-5 px-3 text-center w-14 max-w-[56px] whitespace-nowrap" title="View Details">
+                <th
+                  className="py-5 px-3 text-center w-14 max-w-[56px] whitespace-nowrap"
+                  title="View Details"
+                >
                   <div className="flex items-center justify-center gap-1.5 text-gray-400">
                     <Eye size={14} />
                     <span>Details</span>
@@ -347,12 +436,15 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                         </div>
                       </td>
                       <td className="py-4 px-4 text-center text-xs font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">
-                        <span className={`inline-block whitespace-nowrap text-[10px] font-black uppercase px-2.5 py-1 rounded-md border tracking-wider ${athlete.Contest === "Sprint Distance"
-                          ? "border-white/20 text-black bg-white/75"
-                          : athlete.Contest === "Middle Distance"
-                            ? "border-red-500/30 text-white bg-red-500/30"
-                            : "border-black/20 text-white bg-white/5"
-                          }`}>
+                        <span
+                          className={`inline-block whitespace-nowrap text-[10px] font-black uppercase px-2.5 py-1 rounded-md border tracking-wider ${
+                            athlete.Contest === "Sprint Distance"
+                              ? "border-white/20 text-black bg-white/75"
+                              : athlete.Contest === "Middle Distance"
+                                ? "border-red-500/30 text-white bg-red-500/30"
+                                : "border-black/20 text-white bg-white/5"
+                          }`}
+                        >
                           {athlete.Contest}
                         </span>
                       </td>
@@ -389,7 +481,10 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                 })
               ) : (
                 <tr>
-                  <td colSpan={7} className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest">
+                  <td
+                    colSpan={7}
+                    className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest"
+                  >
                     No athletes found matching your filters.
                   </td>
                 </tr>
@@ -428,12 +523,15 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                   <span className="bg-triton-red/20 text-triton-red border border-triton-red/30 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap">
                     BIB #{selectedAthlete.Bib}
                   </span>
-                  <span className={`inline-block whitespace-nowrap text-[10px] font-black uppercase px-2.5 py-1 rounded-md border ${selectedAthlete.Contest === "Sprint Distance"
-                    ? "border-white/20 text-black bg-white/80"
-                    : selectedAthlete.Contest === "Middle Distance"
-                      ? "border-red-500/30 text-white bg-red-500/30"
-                      : "border-black/20 text-white bg-white/5"
-                    }`}>
+                  <span
+                    className={`inline-block whitespace-nowrap text-[10px] font-black uppercase px-2.5 py-1 rounded-md border ${
+                      selectedAthlete.Contest === "Sprint Distance"
+                        ? "border-white/20 text-black bg-white/80"
+                        : selectedAthlete.Contest === "Middle Distance"
+                          ? "border-red-500/30 text-white bg-red-500/30"
+                          : "border-black/20 text-white bg-white/5"
+                    }`}
+                  >
                     {selectedAthlete.Contest}
                   </span>
                   <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-md border border-white/10 text-gray-400 bg-white/5 whitespace-nowrap">
@@ -498,13 +596,20 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                         </span>
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Time</p>
-                        <p className="text-base font-black text-white font-mono">{selectedAthlete.Swim || "--"}</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                          Time
+                        </p>
+                        <p className="text-base font-black text-white font-mono">
+                          {selectedAthlete.Swim || "--"}
+                        </p>
                       </div>
                       <div className="pt-2 border-t border-white/5 flex justify-between items-center">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Points</span>
+                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                          Points
+                        </span>
                         <span className="text-sm font-black text-cyan-400">
-                          {selectedAthlete.SwimPoints !== undefined && selectedAthlete.SwimPoints !== ""
+                          {selectedAthlete.SwimPoints !== undefined &&
+                          selectedAthlete.SwimPoints !== ""
                             ? `${selectedAthlete.SwimPoints} pts`
                             : "--"}
                         </span>
@@ -523,13 +628,20 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                         </span>
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Time</p>
-                        <p className="text-base font-black text-white font-mono">{selectedAthlete.Bike || "--"}</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                          Time
+                        </p>
+                        <p className="text-base font-black text-white font-mono">
+                          {selectedAthlete.Bike || "--"}
+                        </p>
                       </div>
                       <div className="pt-2 border-t border-white/5 flex justify-between items-center">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Points</span>
+                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                          Points
+                        </span>
                         <span className="text-sm font-black text-amber-400">
-                          {selectedAthlete.BikePoints !== undefined && selectedAthlete.BikePoints !== ""
+                          {selectedAthlete.BikePoints !== undefined &&
+                          selectedAthlete.BikePoints !== ""
                             ? `${selectedAthlete.BikePoints} pts`
                             : "--"}
                         </span>
@@ -548,13 +660,20 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                         </span>
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Time</p>
-                        <p className="text-base font-black text-white font-mono">{selectedAthlete.Run || "--"}</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                          Time
+                        </p>
+                        <p className="text-base font-black text-white font-mono">
+                          {selectedAthlete.Run || "--"}
+                        </p>
                       </div>
                       <div className="pt-2 border-t border-white/5 flex justify-between items-center">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Points</span>
+                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                          Points
+                        </span>
                         <span className="text-sm font-black text-emerald-400">
-                          {selectedAthlete.RunPoints !== undefined && selectedAthlete.RunPoints !== ""
+                          {selectedAthlete.RunPoints !== undefined &&
+                          selectedAthlete.RunPoints !== ""
                             ? `${selectedAthlete.RunPoints} pts`
                             : "--"}
                         </span>
@@ -567,14 +686,22 @@ const AthleteResultsClientWrapperTriton3V2: React.FC<Props> = ({ initialAthletes
                     <div className="mt-4 flex flex-wrap gap-4 sm:gap-6 bg-white/5 p-3 rounded-xl border border-white/5 text-xs justify-center">
                       {selectedAthlete.T1 && (
                         <div className="flex items-center gap-2">
-                          <span className="text-gray-400 font-bold uppercase">T1:</span>
-                          <span className="font-mono text-white font-bold">{selectedAthlete.T1}</span>
+                          <span className="text-gray-400 font-bold uppercase">
+                            T1:
+                          </span>
+                          <span className="font-mono text-white font-bold">
+                            {selectedAthlete.T1}
+                          </span>
                         </div>
                       )}
                       {selectedAthlete.T2 && (
                         <div className="flex items-center gap-2">
-                          <span className="text-gray-400 font-bold uppercase">T2:</span>
-                          <span className="font-mono text-white font-bold">{selectedAthlete.T2}</span>
+                          <span className="text-gray-400 font-bold uppercase">
+                            T2:
+                          </span>
+                          <span className="font-mono text-white font-bold">
+                            {selectedAthlete.T2}
+                          </span>
                         </div>
                       )}
                     </div>

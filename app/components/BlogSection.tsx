@@ -8,7 +8,10 @@ interface BlogSectionProps {
   language?: string;
 }
 
-export default function BlogSection({ posts, language = "en" }: BlogSectionProps) {
+export default function BlogSection({
+  posts,
+  language = "en",
+}: BlogSectionProps) {
   if (!posts || posts.length === 0) return null;
   const t = getHomeDict(language).blog;
 
@@ -42,13 +45,13 @@ export default function BlogSection({ posts, language = "en" }: BlogSectionProps
           {posts.slice(0, 3).map((post) => {
             const formattedDate = post.publishedAt
               ? new Date(post.publishedAt).toLocaleDateString(
-                isPortuguese(language) ? "pt-BR" : "en-US",
-                {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                }
-              )
+                  isPortuguese(language) ? "pt-BR" : "en-US",
+                  {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  },
+                )
               : "";
 
             return (
@@ -62,6 +65,8 @@ export default function BlogSection({ posts, language = "en" }: BlogSectionProps
                     <img
                       src={post.coverImage}
                       alt={post.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (

@@ -30,9 +30,24 @@ interface Props {
 }
 
 function getAthleteTotalValue(athlete: LiveAthlete): string | number | null {
-  if (athlete.Total !== undefined && athlete.Total !== null && athlete.Total !== "") return athlete.Total;
-  if (athlete.TotalPoints !== undefined && athlete.TotalPoints !== null && athlete.TotalPoints !== "") return athlete.TotalPoints;
-  if (athlete.Points !== undefined && athlete.Points !== null && athlete.Points !== "") return athlete.Points;
+  if (
+    athlete.Total !== undefined &&
+    athlete.Total !== null &&
+    athlete.Total !== ""
+  )
+    return athlete.Total;
+  if (
+    athlete.TotalPoints !== undefined &&
+    athlete.TotalPoints !== null &&
+    athlete.TotalPoints !== ""
+  )
+    return athlete.TotalPoints;
+  if (
+    athlete.Points !== undefined &&
+    athlete.Points !== null &&
+    athlete.Points !== ""
+  )
+    return athlete.Points;
   return null;
 }
 
@@ -40,7 +55,13 @@ function hasCompletedAll3Modalities(athlete: LiveAthlete): boolean {
   const isValid = (val?: string | number) => {
     if (val === undefined || val === null) return false;
     const str = val.toString().trim().toUpperCase();
-    return str !== "" && str !== "--:--:--" && str !== "DNS" && str !== "DNF" && str !== "0";
+    return (
+      str !== "" &&
+      str !== "--:--:--" &&
+      str !== "DNS" &&
+      str !== "DNF" &&
+      str !== "0"
+    );
   };
 
   return isValid(athlete.Swim) && isValid(athlete.Bike) && isValid(athlete.Run);
@@ -55,8 +76,12 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
   // Get unique filter options
   const filterOptions = useMemo(() => {
     return {
-      ageGroups: Array.from(new Set(initialAthletes.map((a) => a.AgeGroup))).sort(),
-      distances: Array.from(new Set(initialAthletes.map((a) => a.Contest))).sort(),
+      ageGroups: Array.from(
+        new Set(initialAthletes.map((a) => a.AgeGroup)),
+      ).sort(),
+      distances: Array.from(
+        new Set(initialAthletes.map((a) => a.Contest)),
+      ).sort(),
       genders: Array.from(new Set(initialAthletes.map((a) => a.Gender))).sort(),
     };
   }, [initialAthletes]);
@@ -64,34 +89,55 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
   const filteredAthletes = useMemo(() => {
     let result = initialAthletes.filter((athlete) => {
       const query = searchQuery.toLowerCase();
-      const nameMatch = athlete.Name.toLowerCase().includes(query) || athlete.Bib.toString().includes(query);
-      const ageGroupMatch = selectedAgeGroup === "" || athlete.AgeGroup === selectedAgeGroup;
-      const distanceMatch = selectedDistance === "" || athlete.Contest === selectedDistance;
-      const genderMatch = selectedGender === "" || athlete.Gender === selectedGender;
+      const nameMatch =
+        athlete.Name.toLowerCase().includes(query) ||
+        athlete.Bib.toString().includes(query);
+      const ageGroupMatch =
+        selectedAgeGroup === "" || athlete.AgeGroup === selectedAgeGroup;
+      const distanceMatch =
+        selectedDistance === "" || athlete.Contest === selectedDistance;
+      const genderMatch =
+        selectedGender === "" || athlete.Gender === selectedGender;
       const participatedIn3Modalities = hasCompletedAll3Modalities(athlete);
 
-      return nameMatch && ageGroupMatch && distanceMatch && genderMatch && participatedIn3Modalities;
+      return (
+        nameMatch &&
+        ageGroupMatch &&
+        distanceMatch &&
+        genderMatch &&
+        participatedIn3Modalities
+      );
     });
 
-
-
     return [...result].sort((a, b) => {
-
       const valA = getAthleteTotalValue(a);
       const valB = getAthleteTotalValue(b);
       if (valA !== null && valB !== null) {
-        const numA = typeof valA === "number" ? valA : parseFloat(valA.toString().replace(/[^0-9.-]+/g, "")) || 0;
-        const numB = typeof valB === "number" ? valB : parseFloat(valB.toString().replace(/[^0-9.-]+/g, "")) || 0;
+        const numA =
+          typeof valA === "number"
+            ? valA
+            : parseFloat(valA.toString().replace(/[^0-9.-]+/g, "")) || 0;
+        const numB =
+          typeof valB === "number"
+            ? valB
+            : parseFloat(valB.toString().replace(/[^0-9.-]+/g, "")) || 0;
         if (numA !== numB) return numA - numB;
       }
 
       // Handle empty or placeholder times
-      const timeA = !a.Time || a.Time === "--:--:--" || a.Time === "" ? "99:99:99" : a.Time;
-      const timeB = !b.Time || b.Time === "--:--:--" || b.Time === "" ? "99:99:99" : b.Time;
+      const timeA =
+        !a.Time || a.Time === "--:--:--" || a.Time === "" ? "99:99:99" : a.Time;
+      const timeB =
+        !b.Time || b.Time === "--:--:--" || b.Time === "" ? "99:99:99" : b.Time;
       return timeA.localeCompare(timeB);
     });
-  }, [initialAthletes, searchQuery, selectedAgeGroup, selectedDistance, selectedGender]);
-
+  }, [
+    initialAthletes,
+    searchQuery,
+    selectedAgeGroup,
+    selectedDistance,
+    selectedGender,
+  ]);
 
   return (
     <div className="mt-12 space-y-8">
@@ -105,7 +151,7 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
           Full <span className="text-triton-red italic">Results</span>
         </h2>
         <p className="text-gray-500 text-xs font-bold uppercase tracking-widest max-w-md italic">
-          Check all the  results of athletes participating in the event.
+          Check all the results of athletes participating in the event.
         </p>
       </div>
       {/* Filters Header */}
@@ -113,7 +159,10 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
         {/* Search Bar */}
         <div className="relative w-full lg:max-w-md group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <Search size={18} className="text-gray-500 group-focus-within:text-triton-red transition-colors" />
+            <Search
+              size={18}
+              className="text-gray-500 group-focus-within:text-triton-red transition-colors"
+            />
           </div>
           <input
             type="text"
@@ -135,7 +184,9 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
             >
               <option value="">All Distances</option>
               {filterOptions.distances.map((d) => (
-                <option key={d} value={d}>{d}</option>
+                <option key={d} value={d}>
+                  {d}
+                </option>
               ))}
             </select>
           </div>
@@ -149,7 +200,9 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
             >
               <option value="">All Genders</option>
               {filterOptions.genders.map((g) => (
-                <option key={g} value={g}>{g}</option>
+                <option key={g} value={g}>
+                  {g}
+                </option>
               ))}
             </select>
           </div>
@@ -163,7 +216,9 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
             >
               <option value="">All Categories</option>
               {filterOptions.ageGroups.map((ag) => (
-                <option key={ag} value={ag}>{ag}</option>
+                <option key={ag} value={ag}>
+                  {ag}
+                </option>
               ))}
             </select>
           </div>
@@ -209,7 +264,6 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                       </td>
                       <td className="py-5 px-6 text-left">
                         <div className="flex items-center gap-4">
-
                           <span className="font-black text-sm text-white uppercase tracking-tight">
                             {athlete.Name}
                           </span>
@@ -221,13 +275,16 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                         </div>
                       </td>
                       <td className="py-5 px-6 text-center text-xs font-bold text-gray-400 uppercase tracking-wider">
-                        <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-md border 
-                          ${athlete.Contest === "Sprint Distance"
-                            ? "border-white/20 text-black bg-white/75"
-                            : athlete.Contest === "Middle Distance"
-                              ? "border-red-500/30 text-white bg-red-500/30"
-                              : "border-black/20 text-white bg-white/5"
-                          }`}>
+                        <span
+                          className={`text-[10px] font-black uppercase px-2 py-1 rounded-md border 
+                          ${
+                            athlete.Contest === "Sprint Distance"
+                              ? "border-white/20 text-black bg-white/75"
+                              : athlete.Contest === "Middle Distance"
+                                ? "border-red-500/30 text-white bg-red-500/30"
+                                : "border-black/20 text-white bg-white/5"
+                          }`}
+                        >
                           {athlete.Contest}
                         </span>
                       </td>
@@ -250,17 +307,26 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                             <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
                               {athlete.Swim && (
                                 <span className="bg-neutral-950 border border-white/10 px-1.5 py-0.5 rounded text-cyan-400">
-                                  S: <span className="text-white font-mono">{athlete.Swim}</span>
+                                  S:{" "}
+                                  <span className="text-white font-mono">
+                                    {athlete.Swim}
+                                  </span>
                                 </span>
                               )}
                               {athlete.Bike && (
                                 <span className="bg-neutral-950 border border-white/10 px-1.5 py-0.5 rounded text-amber-400">
-                                  B: <span className="text-white font-mono">{athlete.Bike}</span>
+                                  B:{" "}
+                                  <span className="text-white font-mono">
+                                    {athlete.Bike}
+                                  </span>
                                 </span>
                               )}
                               {athlete.Run && (
                                 <span className="bg-neutral-950 border border-white/10 px-1.5 py-0.5 rounded text-emerald-400">
-                                  R: <span className="text-white font-mono">{athlete.Run}</span>
+                                  R:{" "}
+                                  <span className="text-white font-mono">
+                                    {athlete.Run}
+                                  </span>
                                 </span>
                               )}
                             </div>
@@ -272,7 +338,10 @@ const LiveResultsClientWrapper: React.FC<Props> = ({ initialAthletes }) => {
                 })
               ) : (
                 <tr>
-                  <td colSpan={6} className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest">
+                  <td
+                    colSpan={6}
+                    className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest"
+                  >
                     No athletes found matching your filters.
                   </td>
                 </tr>

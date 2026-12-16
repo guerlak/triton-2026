@@ -9,7 +9,6 @@ export const NAVIGATION_LINKS = [
   { name: "Community", href: "#community" },
 ];
 
-
 export const DEMOGRAPHICS_STATS = [
   { value: "Score", label: "for the global ranking", icon: Trophy },
   { value: "Win", label: "your spot for the world final", icon: CircleStar },
@@ -43,7 +42,7 @@ export const EVENTS: CalendarEvent[] = [
     year: 2026,
     format: "Triton 3",
     slug: "rio-2026",
-    eventFormat: ""
+    eventFormat: "",
   },
 
   {
@@ -108,9 +107,7 @@ export const EVENTS: CalendarEvent[] = [
   },
 ];
 
-
 export const TESTIMONIALS: TestimonialProps[] = [
-
   {
     quote:
       "Quantas lições em um único final de semana. Foram 3 dias, 3 esportes, 3 humores e unimeras variações de sentimentos. No Triton 3 pude me testar, exercitar a paciência e também o carinho comigo mesma. ",

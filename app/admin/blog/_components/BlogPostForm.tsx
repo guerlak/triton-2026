@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -17,7 +18,12 @@ import {
   createBlogPostApi,
   updateBlogPostApi,
 } from "@/services/blogService";
-import TiptapEditor from "./TiptapEditor";
+const TiptapEditor = dynamic(() => import("./TiptapEditor"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-64 rounded-xl border border-white/10 bg-[#1b1b1b] animate-pulse" />
+  ),
+});
 
 interface BlogPostFormProps {
   mode: "create" | "edit";
@@ -38,12 +44,14 @@ export default function BlogPostForm({ mode, initialPost }: BlogPostFormProps) {
   const [slug, setSlug] = useState(initialPost?.slug || "");
   const [excerpt, setExcerpt] = useState(initialPost?.excerpt || "");
   const [category, setCategory] = useState(initialPost?.category || "News");
-  const [tagsInput, setTagsInput] = useState((initialPost?.tags || []).join(", "));
+  const [tagsInput, setTagsInput] = useState(
+    (initialPost?.tags || []).join(", "),
+  );
   const [authorName, setAuthorName] = useState(
-    initialPost?.authorName || "TRITON Editorial"
+    initialPost?.authorName || "TRITON Editorial",
   );
   const [status, setStatus] = useState<BlogPostStatus>(
-    initialPost?.status || "Draft"
+    initialPost?.status || "Draft",
   );
   const [coverImage, setCoverImage] = useState(initialPost?.coverImage || "");
   const [content, setContent] = useState(initialPost?.content || "");
@@ -159,10 +167,13 @@ export default function BlogPostForm({ mode, initialPost }: BlogPostFormProps) {
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold text-white">
-              {mode === "create" ? "Write New Article" : `Edit Article: ${title}`}
+              {mode === "create"
+                ? "Write New Article"
+                : `Edit Article: ${title}`}
             </h1>
             <p className="text-xs text-gray-400 mt-1">
-              Articles are published in English. Images are optimized and stored in Cloudflare R2.
+              Articles are published in English. Images are optimized and stored
+              in Cloudflare R2.
             </p>
           </div>
           <span
@@ -296,7 +307,9 @@ export default function BlogPostForm({ mode, initialPost }: BlogPostFormProps) {
           <div className="p-4 bg-[#171717] border border-white/10 rounded-2xl space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-white">Cover Image</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Cover Image
+                </h3>
                 <p className="text-xs text-gray-400">
                   Featured banner displayed on the blog card and article header.
                 </p>
@@ -322,7 +335,9 @@ export default function BlogPostForm({ mode, initialPost }: BlogPostFormProps) {
             <div className="flex items-center space-x-3">
               <label className="cursor-pointer inline-flex items-center space-x-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 px-4 py-2 rounded-xl text-xs font-medium transition">
                 <Upload className="w-4 h-4 text-[#df1f26]" />
-                <span>{coverImage ? "Replace Cover" : "Select Cover Image"}</span>
+                <span>
+                  {coverImage ? "Replace Cover" : "Select Cover Image"}
+                </span>
                 <input
                   type="file"
                   accept="image/*"

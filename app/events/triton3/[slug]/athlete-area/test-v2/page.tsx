@@ -7,10 +7,10 @@ import { getAthleteResultsFromAPI } from "@/services/RaceResultsService";
 export default async function AthleteResultsPage({ url }: { url?: string }) {
   let data = [];
 
-  const mockUrl = "https://api.raceresult.com/371805/8V8J3H8N4GPDVM2U89Q075VG4V6AC9TK";
+  const mockUrl =
+    "https://api.raceresult.com/371805/8V8J3H8N4GPDVM2U89Q075VG4V6AC9TK";
 
   const athletes = await getAthleteResultsFromAPI(mockUrl);
-
 
   return (
     <main className="min-h-screen bg-black text-white py-20" id="results">

@@ -3,7 +3,18 @@
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import { Calendar, PlusCircle, ArrowLeft, LogOut, FileText, Mail, User, ArrowBigRightDash, ArrowUp01, Globe } from "lucide-react";
+import {
+  Calendar,
+  PlusCircle,
+  ArrowLeft,
+  LogOut,
+  FileText,
+  Mail,
+  User,
+  ArrowBigRightDash,
+  ArrowUp01,
+  Globe,
+} from "lucide-react";
 import { getAuthToken, removeAuthToken } from "@/services/backendEventService";
 
 function getEmailFromToken(token: string): string | null {
@@ -18,7 +29,11 @@ function getEmailFromToken(token: string): string | null {
   }
 }
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [authorized, setAuthorized] = useState(false);
@@ -91,7 +106,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
 
           <div className="flex items-center space-x-3">
-
             <Link
               href="/admin/events/new"
               className="flex items-center space-x-1.5 bg-[#df1f26] hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
@@ -108,11 +122,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Globe className="w-3.5 h-3.5" />
               <span>View Site</span>
             </Link>
-
-
-
-
-
 
             <button
               onClick={handleLogout}
@@ -136,8 +145,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             )}
           </div>
         </div>
-
-
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">

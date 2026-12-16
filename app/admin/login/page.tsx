@@ -48,7 +48,9 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1.5">Email</label>
+            <label className="block text-xs font-medium text-gray-300 mb-1.5">
+              Email
+            </label>
             <div className="flex items-center bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 focus-within:border-[#df1f26] transition">
               <Mail className="w-4 h-4 text-gray-500 mr-2.5" />
               <input
@@ -63,7 +65,9 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1.5">Password</label>
+            <label className="block text-xs font-medium text-gray-300 mb-1.5">
+              Password
+            </label>
             <div className="flex items-center bg-[#1b1b1b] border border-white/10 rounded-xl px-3.5 py-2.5 focus-within:border-[#df1f26] transition">
               <Lock className="w-4 h-4 text-gray-500 mr-2.5" />
               <input

@@ -11,17 +11,47 @@ import icarusLogo from "@/public/images/partners/icarus-logo.png";
 import { getHomeDict } from "@/dictionaries";
 
 const partners = [
-  { name: "Marathon Photos", logo: marathonLogo, className: "max-h-5 sm:max-h-7 md:max-h-8" },
-  { name: "HotelPlanner", logo: hotelPlannerLogo, className: "max-h-4 sm:max-h-5 md:max-h-6" },
-  { name: "Ahoto", logo: ahotoLogo, className: "max-h-5 sm:max-h-6 md:max-h-7" },
+  {
+    name: "Marathon Photos",
+    logo: marathonLogo,
+    className: "max-h-5 sm:max-h-7 md:max-h-8",
+  },
+  {
+    name: "HotelPlanner",
+    logo: hotelPlannerLogo,
+    className: "max-h-4 sm:max-h-5 md:max-h-6",
+  },
+  {
+    name: "Ahoto",
+    logo: ahotoLogo,
+    className: "max-h-5 sm:max-h-6 md:max-h-7",
+  },
   { name: "Haku", logo: hakuLogo, className: "max-h-6 sm:max-h-8 md:max-h-9" },
-  { name: "Smitar", logo: smitarLogo, className: "max-h-6 sm:max-h-8 md:max-h-9" },
-  { name: "Lucid Travel", logo: lucidTravelLogo, className: "max-h-6 sm:max-h-8 md:max-h-9" },
-  { name: "Prouder", logo: prouderLogo, className: "max-h-5 sm:max-h-6 md:max-h-7" },
-  { name: "Icarus", logo: icarusLogo, className: "max-h-6 sm:max-h-8 md:max-h-9" },
+  {
+    name: "Smitar",
+    logo: smitarLogo,
+    className: "max-h-6 sm:max-h-8 md:max-h-9",
+  },
+  {
+    name: "Lucid Travel",
+    logo: lucidTravelLogo,
+    className: "max-h-6 sm:max-h-8 md:max-h-9",
+  },
+  {
+    name: "Prouder",
+    logo: prouderLogo,
+    className: "max-h-5 sm:max-h-6 md:max-h-7",
+  },
+  {
+    name: "Icarus",
+    logo: icarusLogo,
+    className: "max-h-6 sm:max-h-8 md:max-h-9",
+  },
 ];
 
-const PartnersSection: React.FC<{ language?: string }> = ({ language = "en" }) => {
+const PartnersSection: React.FC<{ language?: string }> = ({
+  language = "en",
+}) => {
   const t = getHomeDict(language).partners;
   return (
     <section className="py-10 sm:py-14 md:py-16 bg-neutral-950 border-y border-white/5">
