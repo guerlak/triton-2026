@@ -86,16 +86,11 @@ export default function HeroWorldFinal({
               )}
             </h1>
 
-            <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans max-w-2xl">
+            <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans max-w-xl">
               {subtitle ? (
                 subtitle
               ) : (
-                <>
-                  The ultimate battleground where champions are crowned.
-                  Triathletes of diverse nationalities dispute the title with{" "}
-                  <strong className="text-white">3× points</strong> on the line
-                  in the definitive climax of the season.
-                </>
+                "The TRITON World Championship is the premier annual event of the TRITON World Series, bringing athletes from around the world together for the ultimate celebration of competition, achievement, and the TRITON spirit."
               )}
             </p>
           </div>

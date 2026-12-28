@@ -277,6 +277,9 @@ import poisShijiazhuang27 from "@/public/images/eventos/shijiazhuang-2027/pois-s
 //imports WOrld Finals 27
 import heroImgWorldFinals27 from "@/public/images/eventos/world-final-2027/hero.jpg";
 import poisWorldFinals27 from "@/public/images/eventos/world-final-2027/finals-location.jpeg";
+import swimFinals27 from "@/public/images/eventos/world-final-2027/swim.jpg";
+import bikeFinals27 from "@/public/images/eventos/world-final-2027/bike.jpg";
+import runFinals27 from "@/public/images/eventos/world-final-2027/run.jpg";
 
 export const EVENT_DATA_MAP: Record<string, EventData> = {
   "salvador-2026": {
@@ -3697,8 +3700,8 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
     eventFormat: "triton1",
     title: "World Final",
     subtitle: "TRITON 1",
-    location: "Henley on Thames",
-    venue: "Henley on Thames",
+    location: "United Kingdom",
+    venue: "United Kingdom",
     country: "England",
     flag: "",
     status: "Confirmed",
@@ -3728,23 +3731,12 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
         day: "Dia 1",
         date: "9 Sept",
         startTime: "15:30",
-        image: swimPicLisboa,
-        title: "Natação",
+        image: swimFinals27,
+        title: "Swimming",
         description: `
-            <p>The swim takes place in Doca dos Olivais, a man-made lake located next to Lisbon’s iconic waterfront. Athletes enter the water from the Oceanário de Lisboa side, with the course positioned just a short distance from the transition area for a smooth race experience.</p>
+            <p>Our technical team is hard at work designing an unforgettable swim course. Framed by green parklands and calm, open waters, this setting is the ideal backdrop for a fast, scenic, and athlete-focused race experience from the moment you hit the water.</p>
             <br>
-            <p>With calm, still waters and an average temperature of 18°C to 19°C (64°F–66°F), the venue offers excellent conditions for athletes. </p>
-            <br>
-            <p>The swim course is designed as a loop format</p>
-            <ul class="list-disc pl-5 pt-4">
-                <li>SPRINT — 1 lap</li>
-                <li>MIDDLE — 2 laps</li>
-                <li>LONG — 3 laps</li>
-            </ul>
-            <br>
-            <p>Waves are, SPRINT  first, MIDDLE second and LONG, third. The number of waves for each distance may vary according to the number of participants.</p>
-
-          
+            <p>Exact distances, lap counts, wave schedules, and full course maps will be officially unveiled soon.</p>
             `,
         distances: [
           { label: "Sprint", val: "600m", p: 33 },
@@ -3762,21 +3754,15 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
         day: "Dia 2",
         date: "10 Sept",
         startTime: "08:00",
-        image: bikePicLisboa,
-        title: "Ciclismo",
+        image: bikeFinals27,
+        title: "Cycling",
         description: `
-             <strong>100% CLOSED TO TRAFFIC</strong>
-             <br><br>
-            <p>One of the few urban triathlon bike courses in Lisbon that is fully closed to traffic, providing a safe and fast racing experience.</p>
-            <p>The course is a 21.5 km multi-lap circuit:</p><br>
-            <ul class="list-disc pl-5">
-                <li>SPRINT — 1 lap</li>
-                <li>MIDDLE — 2 laps</li>
-                <li>LONG — 4 laps</li>
-            </ul>
-            <br>
-<p>Starting from Transition, athletes head north along Avenida D. João II before joining the IC2 highway. The course is predominantly flat and fast, featuring gentle rolling terrain and a gradual 1 km climb near the turnaround point.</p><br>
-<p>A Bike Aid Station is located at the turnaround area and is accessible at the start of each new lap. Please note that littering is only permitted within the designated aid station zone and may result in disqualification if done elsewhere.</p>`,
+          <p>Our technical team is hard at work designing an unforgettable bike course. Winding through sweeping green parklands and tree-lined avenues, this route is being crafted to offer a fast, flowing, and truly memorable riding experience.</p>
+          <br>
+          <p>Every detail is being carefully mapped out to deliver a dynamic, rewarding ride from start to finish—whether you are racing SPRINT, MIDDLE, or LONG.</p>
+          <br>
+          <p>Exact distances, lap counts, elevation details, and full course maps will be officially unveiled soon.</p>
+        `,
         distances: [
           { label: "Sprint", val: "21.5km", p: 33 },
           { label: "Middle", val: "43km", p: 66 },
@@ -3800,20 +3786,12 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
         day: "Dia 3",
         date: "11 Sept",
         startTime: "08:00",
-        image: runPicLisboa,
-        title: "Corrida",
+        image: runFinals27,
+        title: "Running",
         description: `
-        <p>The run course starts from the Transition Zone and follows a flat, multi-lap route, creating an exciting and spectator-friendly atmosphere throughout the race.</p><br>
-        <strong>The course is a 5 km multi-lap circuit:</strong><br><br>
-        <ul class="list-disc pl-5">
-                <li>SPRINT — 1 lap</li>
-                <li>MIDDLE — 2 laps</li>
-                <li>LONG — 4 laps</li>
-            </ul>
-            <br>
-        <p>Athletes will find one aid station approximately every 2.5 km, located near the midpoint of the course. One turnaround point is positioned near the iconic Vasco da Gama Bridge, one of the longest bridges in Europe, while the other is located closer to the Transition Zone.</p><br>
-        <p>The Finish Line is located on Rossio dos Olivais, directly in front of Doca dos Olivais and the Vasco da Gama Mall, where the Recovery Zone awaits finishers.</p>
-        <br>
+          <p>Our technical team is hard at work designing an unforgettable run course. Passing through gardens overlooking the lake and rolling green hills, this route is being crafted to offer an inspiring, rhythmic, and truly memorable final leg—whether you are racing SPRINT, MIDDLE, or LONG.</p>
+          <br>
+          <p>Exact distances, lap counts, aid station locations, and full course maps will be officially unveiled soon.</p>
         `,
         distances: [
           { label: "Sprint", val: "5km", p: 33 },
@@ -4111,7 +4089,7 @@ export const PREVIEW_DATA_MAP: Record<string, EventData> = {
         date: "23 Ago (domingo)",
         startTime: "08:00",
         image: runPic,
-        title: "Corrida",
+        title: "Cycling",
         description: `<p>Estamos trabalhando para preparar um percurso incrível para você, pensado para proporcionar uma experiência desafiadora, segura e inesquecível.</p>
             <br>
             <p>Em breve, divulgaremos todos os detalhes do percurso de corrida, para que você planeje seus treinos 

@@ -13,45 +13,45 @@ export default function WorldFinalsJourneySection({
 
   const pillars = isPt
     ? [
-        {
-          icon: Globe2,
-          tag: "ROTA GLOBAL",
-          title: "Continentes Conectados",
-          desc: "Etapas qualificatórias nas Américas, Europa e Ásia unindo atletas de mais de 30 países.",
-        },
-        {
-          icon: Flame,
-          tag: "MULTIPLICADOR",
-          title: "3× Pontos no Ranking",
-          desc: "A prova decisiva onde os pontos multiplicam por três para consagrar o topo da temporada.",
-        },
-        {
-          icon: Crown,
-          tag: "DECISÃO MUNDIAL",
-          title: "Coroação dos Campeões",
-          desc: "Todas as distâncias e categorias reunidas em um único palco para definir quem reina no TRITON.",
-        },
-      ]
+      {
+        icon: Globe2,
+        tag: "ROTA GLOBAL",
+        title: "Continentes Conectados",
+        desc: "Etapas qualificatórias nas Américas, Europa e Ásia unindo atletas de mais de 30 países.",
+      },
+      {
+        icon: Flame,
+        tag: "MULTIPLICADOR",
+        title: "3× Pontos no Ranking",
+        desc: "A prova decisiva onde os pontos multiplicam por três para consagrar o topo da temporada.",
+      },
+      {
+        icon: Crown,
+        tag: "DECISÃO MUNDIAL",
+        title: "Coroação dos Campeões",
+        desc: "Todas as distâncias e categorias reunidas em um único palco para definir quem reina no TRITON.",
+      },
+    ]
     : [
-        {
-          icon: Globe2,
-          tag: "GLOBAL ROAD",
-          title: "Continents Connected",
-          desc: "Qualifying stages spanning the Americas, Europe and Asia uniting athletes from 30+ nations.",
-        },
-        {
-          icon: Flame,
-          tag: "MULTIPLIER",
-          title: "3× Ranking Points",
-          desc: "The decisive finale awarding triple ranking points to seal the global season leaderboards.",
-        },
-        {
-          icon: Crown,
-          tag: "WORLD DECIDER",
-          title: "Crowning the Champions",
-          desc: "All distances and categories converging on one global stage to crown the ultimate TRITON champions.",
-        },
-      ];
+      {
+        icon: Globe2,
+        tag: "OPEN TO ALL",
+        title: "OPEN CHAMPIONSHIP",
+        desc: "n open race with no qualification required. Every athlete can compete on the world stage.",
+      },
+      {
+        icon: Flame,
+        tag: "MULTIPLIER",
+        title: "3× Ranking Points",
+        desc: "The decisive finale awarding triple ranking points to seal the global season leaderboards.",
+      },
+      {
+        icon: Crown,
+        tag: "WORLD DECIDER",
+        title: "Crowning the Champions",
+        desc: "All distances and categories converging on one global stage to crown the ultimate TRITON champions.",
+      },
+    ];
 
   return (
     <section
@@ -112,7 +112,7 @@ export default function WorldFinalsJourneySection({
           <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans max-w-xl">
             {isPt
               ? "Das Américas à Europa e Ásia, o TRITON World Series percorreu o mundo. Agora, todas as rotas convergem para a decisão suprema: a Grande Final Mundial, onde os campeões da temporada serão coroados."
-              : "Across the Americas, Europe, and Asia, the TRITON World Series traversed the globe. Now, all trajectories converge for the ultimate showdown: the Grand World Finals, where the season champions will be crowned."}
+              : "After traversing the America, Europe, and Asia, all trajectories converge for the Grand World Finals. Organized by TRITON World Series Global Group, this ultimate showdown crowns the men's and women's World and Global Ranking Champions across SPRINT, MIDDLE, and LONG formats, alongside the Corporate Cup."}
           </p>
 
           {/* Quick CTA Anchor */}

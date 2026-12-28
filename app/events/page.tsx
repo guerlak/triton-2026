@@ -66,7 +66,7 @@ const EventsPage = async () => {
           </p>
         </header>
 
-        {countries.map((country) => (
+        {countries.map((country, countryIdx) => (
           <section key={country} className="mb-24">
             <div className="flex items-center gap-6 mb-12">
               <CountryFlag
@@ -81,8 +81,9 @@ const EventsPage = async () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {groupedEvents[country].map((event) => {
+              {groupedEvents[country].map((event, eventIdx) => {
                 const isCompleted = event.status === "Completed";
+                const isAboveFold = countryIdx === 0 && eventIdx < 3;
 
                 return (
                   <Link
@@ -101,6 +102,7 @@ const EventsPage = async () => {
                         src={event.image}
                         alt={event.location}
                         fill
+                        loading={isAboveFold ? "eager" : undefined}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className={`object-cover absolute inset-0 opacity-90 group-hover:scale-105 transition-all duration-700 pointer-events-none ${isCompleted ? "opacity-50 grayscale-[15]" : ""}`}
                       />
