@@ -557,16 +557,18 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
               <h5 className="text-white font-black uppercase mb-2 text-base sm:text-lg">
                 Triathlon
               </h5>
-              <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase m-0.5">
-                Sprint
-              </span>
-              <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase m-0.5">
-                Middle
-              </span>
-              <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase m-0.5">
-                Long
-              </span>
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4 mt-2">
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
+                  Sprint
+                </span>
+                <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
+                  Middle
+                </span>
+                <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
+                  Long
+                </span>
+              </div>
+              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
                 {language === "pt-BR"
                   ? "Encare sozinho o triathlon completo, escolhendo uma das 3 distâncias disponíveis. Esse formato conta com premiação no dia e também é classificatório para a final mundial, além de somar pontos para o ranking global do TRITON."
                   : "Race individually, choosing one of our three available distances: SPRINT, MIDDLE, or LONG. This format awards the top 5 men and women in each distance—crowning the ultimate champions!"}
@@ -583,10 +585,12 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
               <h5 className="text-white font-black uppercase mb-2 text-base sm:text-lg">
                 {language === "pt-BR" ? "Revezamento" : "Corporate Relay"}
               </h5>
-              <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase mb-3">
-                SPRINT
-              </span>
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mt-2">
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
+                  SPRINT
+                </span>
+              </div>
+              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
                 {language === "pt-BR"
                   ? "Forme sua equipe (dupla ou trio). Cada um faz uma modalidade. No caso de dupla, um atleta terá que fazer mais de uma modalidade. Esse formato conta com premiação no dia e classifica para a final mundial."
                   : "Share the TRITON World Finals experience as a team. Build a duo or trio with each athlete taking on one or more legs of the race. All teams—male, female, or mixed—compete head-to-head in a single open division, with awards going to the top 3 teams overall."}

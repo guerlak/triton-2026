@@ -27,7 +27,7 @@ export default function AfterMovie({
         <div className="max-w-4xl mx-auto text-center text-gray-400 text-xs sm:text-base md:text-lg leading-relaxed space-y-4">
           <p>
             The inaugural TRITON World Series Finals took place in 2025 in
-            Portimão, Algarve, Portugal. Held in the TRITON 3 format. Now two years later, the TRITON World Finals are heading to the United Kingdom—bigger and stronger than ever. With the series now
+            Portimão, Algarve, Portugal. Now two years later, the TRITON World Finals are heading to the United Kingdom—bigger and stronger than ever. With the series now
             spanning three continents, more athletes than ever are set to go
             head-to-head in an even fiercer battle for the title.
           </p>
