@@ -36,12 +36,12 @@ export default function WorldFinalsChampionshipSection({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="max-w-2xl space-y-7 sm:space-y-8">
           {/* Slanted Red Pill */}
-          <div>
-            <div className="inline-block bg-triton-red px-5 py-1.5 -skew-x-12 shadow-lg shadow-triton-red/20">
-              <span className="block skew-x-12 text-xs sm:text-sm font-black italic uppercase tracking-widest text-white">
-                WORLD FINALS {year}
-              </span>
-            </div>
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full border border-triton-red/40 bg-triton-red/10 backdrop-blur-md">
+
+            <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-triton-red flex items-center gap-2">
+
+              <Trophy className="w-3.5 h-3.5 text-triton-red" />{"WORLD FINALS " + (year)}
+            </span>
           </div>
 
           {/* Headline + Red Bar */}
@@ -142,10 +142,7 @@ export default function WorldFinalsChampionshipSection({
               <span className="skew-x-12 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
                 PREVIOUS TRITON ATHLETE? CHECK YOUR INBOX
               </span>
-              <ChevronRight
-                className="w-4 h-4 text-triton-red skew-x-12 shrink-0 stroke-[3]"
-                aria-hidden="true"
-              />
+
             </div>
           </div>
         </div>

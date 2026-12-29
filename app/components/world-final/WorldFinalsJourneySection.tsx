@@ -110,9 +110,21 @@ export default function WorldFinalsJourneySection({
 
           {/* Narrative Paragraph */}
           <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans max-w-xl">
-            {isPt
-              ? "Das Américas à Europa e Ásia, o TRITON World Series percorreu o mundo. Agora, todas as rotas convergem para a decisão suprema: a Grande Final Mundial, onde os campeões da temporada serão coroados."
-              : "After traversing the America, Europe, and Asia, all trajectories converge for the Grand World Finals. Organized by TRITON World Series Global Group, this ultimate showdown crowns the men's and women's World and Global Ranking Champions across SPRINT, MIDDLE, and LONG formats, alongside the Corporate Cup."}
+            {isPt ? (
+              "Das Américas à Europa e Ásia, o TRITON World Series percorreu o mundo. Agora, todas as rotas convergem para a decisão suprema: a Grande Final Mundial, onde os campeões da temporada serão coroados."
+            ) : (
+              <>
+                After traversing the America, Europe, and Asia, all
+                trajectories converge for the Grand World Finals—
+                <strong className="font-bold text-white">
+                  heading to the United Kingdom in 2027
+                </strong>
+                . Organized by TRITON World Series Global Group, this ultimate
+                showdown crowns the men&apos;s and women&apos;s World and Global
+                Ranking Champions across SPRINT, MIDDLE, and LONG formats,
+                alongside the Corporate Cup.
+              </>
+            )}
           </p>
 
           {/* Quick CTA Anchor */}

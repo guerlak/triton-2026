@@ -811,7 +811,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
       ],
     },
     afterMovie: {
-      youtubeSrc: "z7xHxVVnkjU?si=6GShK1msGCTy7LDH",
+      youtubeSrc: "https://www.youtube.com/embed/z7xHxVVnkjU?si=6GShK1msGCTy7LDH",
     },
     testimonial: {
       youtubeSrc: "https://www.youtube.com/embed/x0J6xM96QhQ",
@@ -1901,7 +1901,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
       },
     },
     afterMovie: {
-      youtubeSrc: "uF-G6jTNDLQ?si=qfYeZlMsdkWxfshZ",
+      youtubeSrc: "https://www.youtube.com/embed/uF-G6jTNDLQ?si=qfYeZlMsdkWxfshZ",
     },
     testimonial: {
       youtubeSrc: "",
@@ -2322,7 +2322,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
       },
     },
     afterMovie: {
-      youtubeSrc: "l1qDnK5J-QM?si=B1vCXdQWVo_rL-hc",
+      youtubeSrc: "https://www.youtube.com/embed/l1qDnK5J-QM?si=B1vCXdQWVo_rL-hc",
     },
     testimonial: {
       youtubeSrc: "https://www.youtube.com/embed/rTUEVYYoyjE",
@@ -2669,7 +2669,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
       },
     },
     afterMovie: {
-      youtubeSrc: "uF-G6jTNDLQ?si=qfYeZlMsdkWxfshZ",
+      youtubeSrc: "https://www.youtube.com/embed/uF-G6jTNDLQ?si=qfYeZlMsdkWxfshZ",
     },
     testimonial: {
       youtubeSrc: "",
@@ -3452,7 +3452,7 @@ export const EVENT_DATA_MAP: Record<string, EventData> = {
       ],
     },
     afterMovie: {
-      youtubeSrc: "z7xHxVVnkjU?si=6GShK1msGCTy7LDH",
+      youtubeSrc: "https://www.youtube.com/embed/z7xHxVVnkjU?si=6GShK1msGCTy7LDH",
     },
     testimonial: {
       youtubeSrc: "https://www.youtube.com/embed/x0J6xM96QhQ",
@@ -3832,7 +3832,7 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
       days: [
         {
           id: "friday",
-          date: "9 Sept",
+          date: "24 Sept",
           title: "Friday",
           subtitle: "RACE DAY 1 - THE SWIM",
           events: [
@@ -3845,7 +3845,7 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
         },
         {
           id: "saturday",
-          date: "10 Sept",
+          date: "25 Sept",
           title: "Saturday",
           subtitle: "RACE DAY 2 – THE BIKE",
           events: [
@@ -3858,7 +3858,7 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
         },
         {
           id: "sunday",
-          date: "11 Sept",
+          date: "26 Sept",
           title: "Sunday",
           subtitle: "RACE DAY 3 - THE RUN",
           events: [
@@ -3940,7 +3940,7 @@ export const WORLDFINALS_DATA_MAP: Record<string, EventData> = {
       },
     },
     afterMovie: {
-      youtubeSrc: "",
+      youtubeSrc: "https://www.youtube.com/embed/nMj3dK-yfIc?si=ax-mqv_FWVAqedVz",
     },
     testimonial: {
       youtubeSrc: "",

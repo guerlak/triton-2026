@@ -7,14 +7,13 @@ import ShopSection from "@/app/components/ShopSection";
 import HeroWorldFinal from "@/app/ui/HeroWorldFinal";
 import { WORLDFINALS_DATA_MAP } from "@/eventdata";
 import { notFound } from "next/navigation";
-import InfoSectionTriton1 from "@/app/components/event/InfoSectionTriton1";
-import FormatsSectionTriton1 from "@/app/components/event/FormatsSectionTriton1";
+import FormatsSectionTritonWorldFinal from "@/app/components/world-final/FormatsSectionWorldFinal";
 import PartnersSectionEvent from "@/app/components/event/PartnersSectionEvent";
-import AfterMovie from "@/app/components/AfterMovie";
+import AfterMovie from "@/app/components/world-final/AfterMovieWroldFinal";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
-import WorldFinalsJourneySection from "@/app/components/event/WorldFinalsJourneySection";
-import WorldFinalsChampionshipSection from "@/app/components/event/WorldFinalsChampionshipSection";
+import WorldFinalsJourneySection from "@/app/components/world-final/WorldFinalsJourneySection";
+import WorldFinalsChampionshipSection from "@/app/components/world-final/WorldFinalsChampionshipSection";
 import CustomNavbar, { CustomNavItem } from "@/app/components/CustomNavbar";
 import Link from "next/link";
 
@@ -35,15 +34,14 @@ export async function generateMetadata({
   }
 
   const title = `TRITON World Finals ${data.year} | ${data.location}, ${data.country}`;
-  const description = `The official TRITON World Championship Finals ${data.year} in ${
-    data.venue || data.location
-  }, ${data.country}. The season climax awarding 3× ranking points to crown the world champions across all distances.`;
+  const description = `The official TRITON World Championship Finals ${data.year} in ${data.venue || data.location
+    }, ${data.country}. The season climax awarding 3× ranking points to crown the world champions across all distances.`;
 
   const ogImage =
     typeof data.hero?.backgroundImage === "string"
       ? data.hero.backgroundImage
       : (data.hero?.backgroundImage as { src?: string })?.src ||
-        "/images/og-image.jpg";
+      "/images/og-image.jpg";
 
   return {
     title,
@@ -105,8 +103,8 @@ export default async function Page({
               Athlete Area
             </Link> */}
             {data.registrationLink &&
-            data.registrationStatus !== "Closed" &&
-            data.registrationStatus !== "Hold" ? (
+              data.registrationStatus !== "Closed" &&
+              data.registrationStatus !== "Hold" ? (
               <a
                 href={data.registrationLink}
                 target="_blank"
@@ -127,29 +125,29 @@ export default async function Page({
         <WorldFinalsJourneySection language={data.language} />
         <WorldFinalsChampionshipSection year={data.year} />
         {/* <InfoSectionTriton1 eventFormat={data.eventFormat} language={data.language} /> */}
-        <FormatsSectionTriton1
+        <FormatsSectionTritonWorldFinal
           formats={data.formats}
           language={data.language}
         />
         {data.extraEvent && <ExtraEvent {...data.extraEvent} />}
         <ScheduleSection schedule={data.schedule} language={data.language} />
-        <LocationsSection locations={data.locations} language={data.language} />
+        {/* <LocationsSection locations={data.locations} language={data.language} /> */}
         {data.afterMovie?.youtubeSrc && (
           <AfterMovie
             youtubeSrc={data.afterMovie.youtubeSrc}
             language={data.language}
           />
         )}
-        {data.testimonial && (
-          <Testimonials
-            testimonials={data.testimonial.testimonials}
-            youtubeSrc={data.testimonial.youtubeSrc}
-            language={data.language}
-          />
-        )}
+        {/* {data.testimonial && (
+          // <Testimonials
+          //   testimonials={data.testimonial.testimonials}
+          //   youtubeSrc={data.testimonial.youtubeSrc}
+          //   language={data.language}
+          // />
+        )} */}
         <ShopSection language={data.language} />
         <NewsletterSection language={data.language} />
-        {data.partners && <PartnersSectionEvent partners={data.partners} />}
+        {/* {data.partners && <PartnersSectionEvent partners={data.partners} />} */}
       </main>
     </>
   );

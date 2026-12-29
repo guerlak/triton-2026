@@ -17,7 +17,7 @@ export default function AfterMovie({
         <h2 className="text-xs sm:text-sm font-bold tracking-widest uppercase mb-2 text-center text-triton-red">
           {language === "pt-BR"
             ? "Transformando o paraíso no seu campo de prova"
-            : "Turning paradise into your racing ground"}
+            : "RELIVE THE 2025 TRITON FINAL. DREAM OF 2027"}
         </h2>
         <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase text-white leading-tight mb-4 sm:mb-6 text-center">
           {language === "pt-BR"
@@ -28,7 +28,7 @@ export default function AfterMovie({
           <div className="aspect-video w-full">
             <iframe
               className="w-full h-full"
-              src={`https://www.youtube.com/embed/${src}`}
+              src={src}
               title="Triton Mangaratiba"
               loading="lazy"
               frameBorder="0"
