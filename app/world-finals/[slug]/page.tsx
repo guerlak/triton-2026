@@ -14,6 +14,7 @@ import AfterMovie from "@/app/components/AfterMovie";
 import { Metadata } from "next";
 import ExtraEvent from "@/app/components/event/ExtraEvent";
 import WorldFinalsJourneySection from "@/app/components/event/WorldFinalsJourneySection";
+import WorldFinalsChampionshipSection from "@/app/components/event/WorldFinalsChampionshipSection";
 import CustomNavbar, { CustomNavItem } from "@/app/components/CustomNavbar";
 import Link from "next/link";
 
@@ -124,6 +125,7 @@ export default async function Page({
         <HeroWorldFinal data={data.hero} event={data} />
         <CountdownSectionEvent data={data} />
         <WorldFinalsJourneySection language={data.language} />
+        <WorldFinalsChampionshipSection year={data.year} />
         {/* <InfoSectionTriton1 eventFormat={data.eventFormat} language={data.language} /> */}
         <FormatsSectionTriton1
           formats={data.formats}

@@ -37,7 +37,7 @@ export default function WorldFinalsJourneySection({
         icon: Globe2,
         tag: "OPEN TO ALL",
         title: "OPEN CHAMPIONSHIP",
-        desc: "n open race with no qualification required. Every athlete can compete on the world stage.",
+        desc: "An open race with no qualification required. Every athlete can compete on the world stage.",
       },
       {
         icon: Flame,
