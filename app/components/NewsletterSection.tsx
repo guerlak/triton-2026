@@ -92,7 +92,7 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-3">
                   <input
                     type="email"
                     required
@@ -103,10 +103,10 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
                         ? "Seu melhor e-mail"
                         : "Your best e-mail"
                     }
-                    className="w-full bg-black border-2 border-white/10 rounded-2xl px-8 py-6 text-lg focus:outline-none focus:border-triton-red transition-all"
+                    className="w-full bg-black border border-white/15 rounded-xl px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-base focus:outline-none focus:border-triton-red transition-all"
                   />
                   {status === "error" && errorMessage && (
-                    <div className="flex items-center gap-2 text-sm text-red-400 px-2">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm text-red-400 px-1">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{errorMessage}</span>
                     </div>
@@ -114,7 +114,7 @@ const NewsletterSection: React.FC<{ language: string }> = ({ language }) => {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="w-full bg-white text-black font-black uppercase py-6 rounded-2xl tracking-[0.2em] hover:bg-triton-red hover:text-white transition-all disabled:opacity-60"
+                    className="w-full bg-white text-black text-xs sm:text-sm font-black uppercase py-3 sm:py-3.5 rounded-xl tracking-[0.2em] hover:bg-triton-red hover:text-white transition-all disabled:opacity-60"
                   >
                     {status === "loading"
                       ? "Sending..."

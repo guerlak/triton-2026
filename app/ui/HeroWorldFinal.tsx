@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { EventData, EventHero } from "@/eventdata";
 import RedLine from "./RedLine";
+import heroMobileImg from "@/public/images/world-finals/hero-mobile.jpg";
 
 interface HeroWorldFinalProps {
   data?: EventHero | EventData;
@@ -48,13 +49,22 @@ export default function HeroWorldFinal({
       {/* Background Image with Dark Vignette and Gradient Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
+          src={heroMobileImg}
+          alt="TRITON World Finals"
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="object-cover object-top opacity-60 md:hidden"
+        />
+        <Image
           src={bgImage}
           alt="TRITON World Finals"
           fill
           priority
           sizes="100vw"
           quality={80}
-          className="object-cover object-center opacity-60"
+          className="hidden md:block object-cover object-center opacity-60"
         />
 
         {/* Ambient Atmospheric Red Glow */}
@@ -62,7 +72,7 @@ export default function HeroWorldFinal({
       </div>
 
       {/* Left-aligned Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-40 sm:mt-0">
         <div className="max-w-3xl text-left space-y-4 sm:space-y-6">
           {/* Top Pill / Badge */}
           <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full border border-triton-red/40 bg-triton-red/10 backdrop-blur-md">
@@ -86,7 +96,7 @@ export default function HeroWorldFinal({
               )}
             </h1>
 
-            <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans max-w-xl">
+            <p className="text-xs sm:text-base md:text-lg text-gray-200 leading-relaxed font-sans max-w-xl">
               {subtitle ? (
                 subtitle
               ) : (

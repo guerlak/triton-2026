@@ -207,9 +207,9 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
   }, [formats, activeTab, selectedDistance]);
 
   return (
-    <section id="formats" className="py-12 md:py-24 bg-triton-dark">
+    <section id="formats" className="py-8 sm:py-12 md:py-20 bg-triton-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-8 sm:mb-12 md:mb-16">
           <h2 className="text-triton-red font-bold tracking-widest uppercase mb-2 text-xs sm:text-sm">
             {language === "pt-BR" ? "PERCURSOS" : "COURSES"}
           </h2>
@@ -541,7 +541,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
         <DistanceTable distances={formats.distanceTable} />
 
         <div className="mt-8 pt-8 sm:pt-12">
-          <h4 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 uppercase border-l-4 border-triton-red pl-4">
+          <h4 className="text-xl sm:text-2xl font-black text-white mb-6 sm:mb-8 uppercase border-l-4 border-triton-red pl-4">
             {language === "pt-BR"
               ? "Opções de competição"
               : "Competition Options"}

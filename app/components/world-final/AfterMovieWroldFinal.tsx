@@ -26,14 +26,12 @@ export default function AfterMovie({
         </h3>
         <div className="max-w-4xl mx-auto text-center text-gray-400 text-xs sm:text-base md:text-lg leading-relaxed space-y-4">
           <p>
-            The inaugural TRITON World Series Finals took place in 2025 in
-            Portimão, Algarve, Portugal. Now two years later, the TRITON World Finals are heading to the United Kingdom—bigger and stronger than ever. With the series now
+            The inaugural TRITON World Series Final took place in 2025 in
+            Portimão, Algarve, Portugal. Now two years later, the TRITON World Final are heading to the United Kingdom—bigger and stronger than ever. With the series now
             spanning three continents, more athletes than ever are set to go
             head-to-head in an even fiercer battle for the title.
           </p>
-          <p className="text-white/90 font-semibold">
-            Relive the best moments from our first-ever World Finals!
-          </p>
+
         </div>
         <div className="relative rounded-2xl sm:rounded-4xl overflow-hidden shadow-[0_0_50px_rgba(223,31,38,0.2)] border border-white/10 group mt-6 sm:mt-10 md:mt-12">
           <div className="aspect-video w-full">

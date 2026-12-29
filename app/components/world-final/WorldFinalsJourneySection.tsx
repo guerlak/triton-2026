@@ -56,7 +56,7 @@ export default function WorldFinalsJourneySection({
   return (
     <section
       id="journey"
-      className="relative overflow-hidden py-10 sm:py-16 md:py-24 border-y border-white/10 bg-neutral-950"
+      className="relative overflow-hidden py-8 sm:py-12 md:py-20 border-y border-white/10 bg-neutral-950"
     >
       {/* Background Graphic: Global Route Map */}
       <div className="absolute inset-0 z-0 pointer-events-none">
