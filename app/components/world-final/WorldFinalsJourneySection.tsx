@@ -99,7 +99,7 @@ export default function WorldFinalsJourneySection({
                 </>
               ) : (
                 <>
-                  THE WORLD WAS THE ARENA. <br />
+                  EVERY RACE LEAD HERE. <br />
                   <span className="text-triton-red italic">
                     THIS IS THE FINAL STAGE.
                   </span>

@@ -58,28 +58,12 @@ export default function WorldFinalsChampionshipSection({
 
           {/* Two-Column Feature Comparison (Cards on Mobile, Clean Columns on Desktop) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-0 pt-1 sm:pt-2">
-            {/* Open Entry */}
-            <div className="flex items-start gap-3.5 sm:block rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:rounded-none sm:border-0 sm:border-r sm:border-white/25 sm:bg-transparent sm:p-0 sm:pr-8 sm:space-y-3">
-              <div className="shrink-0 w-10 h-10 rounded-lg bg-triton-red/10 border border-triton-red/25 flex items-center justify-center sm:w-auto sm:h-auto sm:bg-transparent sm:border-0 sm:block">
-                <Users
-                  className="w-5 h-5 sm:w-9 sm:h-9 text-triton-red sm:text-white stroke-[1.75] sm:stroke-[1.5]"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="space-y-1 sm:space-y-1.5">
-                <h3 className="text-sm sm:text-lg font-black uppercase tracking-wide text-white">
-                  OPEN ENTRY
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  No qualification required.
-                  <br className="hidden sm:inline" /> Register and race on the
-                  world stage.
-                </p>
-              </div>
-            </div>
+
 
             {/* Triton Athletes */}
-            <div className="flex items-start gap-3.5 sm:block rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:pl-8 sm:space-y-3">
+
+
+            <div className="flex items-start gap-3.5 sm:block rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:rounded-none sm:border-0 sm:border-r sm:border-white/25 sm:bg-transparent sm:p-0 sm:pr-8 sm:space-y-3">
               <div className="shrink-0 w-10 h-10 rounded-lg bg-triton-red/10 border border-triton-red/25 flex items-center justify-center sm:w-auto sm:h-auto sm:bg-transparent sm:border-0 sm:block">
                 <Trophy
                   className="w-5 h-5 sm:w-9 sm:h-9 text-triton-red sm:text-white stroke-[1.75] sm:stroke-[1.5]"
@@ -91,9 +75,29 @@ export default function WorldFinalsChampionshipSection({
                   TRITON ATHLETES
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  Priority registration.
+                  Priority registration if you competed in any TRITON event in 2026 or 2027.
                   <br className="hidden sm:inline" /> Previous participants
                   receive an exclusive early-access invitation by email.
+                </p>
+              </div>
+            </div>
+
+            {/* Open Entry */}
+            <div className="flex items-start gap-3.5 sm:block rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:pl-8 sm:space-y-3">
+              <div className="shrink-0 w-10 h-10 rounded-lg bg-triton-red/10 border border-triton-red/25 flex items-center justify-center sm:w-auto sm:h-auto sm:bg-transparent sm:border-0 sm:block">
+                <Users
+                  className="w-5 h-5 sm:w-9 sm:h-9 text-triton-red sm:text-white stroke-[1.75] sm:stroke-[1.5]"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="space-y-1 sm:space-y-1.5">
+                <h3 className="text-sm sm:text-lg font-black uppercase tracking-wide text-white">
+                  OPEN ENTRY
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                  Never raced a TRITON event? You can still compete in the TRITON World Final.
+                  This event require no prior qualification. Open do all athletes.
+                  <br className="hidden sm:inline" />
                 </p>
               </div>
             </div>
@@ -148,6 +152,6 @@ export default function WorldFinalsChampionshipSection({
           </div>
         </div>
       </div>
-    </section>
+    </section >
   );
 }
