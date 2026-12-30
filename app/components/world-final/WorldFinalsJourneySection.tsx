@@ -114,15 +114,14 @@ export default function WorldFinalsJourneySection({
               "Das Américas à Europa e Ásia, o TRITON World Series percorreu o mundo. Agora, todas as rotas convergem para a decisão suprema: a Grande Final Mundial, onde os campeões da temporada serão coroados."
             ) : (
               <>
-                After traversing the America, Europe, and Asia, all
-                trajectories converge for the Grand World Finals—
+                From the America, to Europe, and to Asia, all
+                roads lead to the Championship—
                 <strong className="font-bold text-white">
                   heading to the United Kingdom in 2027
                 </strong>
-                . Organized by TRITON World Series Global Group, this ultimate
-                showdown crowns the men&apos;s and women&apos;s World and Global
-                Ranking Champions across SPRINT, MIDDLE, and LONG formats,
-                alongside the Corporate Cup.
+                . Hosted by TRITON World Series Global Group, this ultimate
+                showdown crowns the men&apos;s and women&apos;s season world champions for the SPRINT,
+                MIDDLE and LONG. The Corporate Relay Cup and the final stage of the Global Ranking Competition.
               </>
             )}
           </p>

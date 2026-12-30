@@ -555,7 +555,7 @@ const FormatsSection: React.FC<{ language: string; formats: any }> = ({
                 />
               </div>
               <h5 className="text-white font-black uppercase mb-2 text-base sm:text-lg">
-                Triathlon
+                Individual
               </h5>
               <div className="flex flex-wrap gap-1.5 mb-3">
                 <span className="inline-block bg-white/10 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { EventData, EventHero } from "@/eventdata";
 import RedLine from "./RedLine";
-import heroMobileImg from "@/public/images/world-finals/hero-mobile.jpg";
 
 interface HeroWorldFinalProps {
   data?: EventHero | EventData;
@@ -49,27 +48,16 @@ export default function HeroWorldFinal({
       {/* Background Image with Dark Vignette and Gradient Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src={heroMobileImg}
-          alt="TRITON World Finals"
-          fill
-          priority
-          sizes="100vw"
-          quality={80}
-          className="object-cover object-top opacity-60 md:hidden"
-        />
-        <Image
           src={bgImage}
           alt="TRITON World Finals"
           fill
           priority
           sizes="100vw"
-          quality={80}
-          className="hidden md:block object-cover object-[center_20%] opacity-70"
+          quality={85}
+          className="object-cover object-[56%_20%] md:object-[center_20%] opacity-65 md:opacity-70"
         />
+        <div className="md:hidden absolute inset-0 bg-linear-to-t from-black via-black/65 to-black/40" />
         <div className="hidden md:block absolute inset-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
-
-        {/* Ambient Atmospheric Red Glow */}
-        <div className="absolute top-1/4 left-10 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-triton-red/20 blur-[120px] pointer-events-none" />
       </div>
 
       {/* Left-aligned Content Container */}
@@ -101,7 +89,7 @@ export default function HeroWorldFinal({
               {subtitle ? (
                 subtitle
               ) : (
-                "The TRITON World Championship is the premier annual event of the TRITON World Series, bringing athletes from around the world together for the ultimate celebration of competition, achievement, and the TRITON spirit."
+                "The Championship is the premier annual event of the TRITON World Series, bringing athletes from around the world together for the ultimate celebration, competition, achievement and the TRITON spirit."
               )}
             </p>
           </div>
