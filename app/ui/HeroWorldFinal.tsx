@@ -46,7 +46,7 @@ export default function HeroWorldFinal({
   return (
     <section className="relative min-h-[85vh] sm:min-h-[90vh] w-full flex items-center justify-start overflow-hidden bg-black pt-24 pb-16">
       {/* Background Image with Dark Vignette and Gradient Overlay */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute top-0 left-0 right-0 h-[54vh] sm:h-[60vh] md:inset-0 md:h-full z-0">
         <Image
           src={bgImage}
           alt="TRITON World Finals"
@@ -54,10 +54,10 @@ export default function HeroWorldFinal({
           priority
           sizes="100vw"
           quality={85}
-          className="object-cover object-[56%_20%] md:object-[center_20%] opacity-65 md:opacity-70"
+          className="object-cover object-[58%_20%] md:object-[center_20%] opacity-95 md:opacity-100"
         />
-        <div className="md:hidden absolute inset-0 bg-linear-to-t from-black via-black/65 to-black/40" />
-        <div className="hidden md:block absolute inset-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
+        <div className="md:hidden absolute inset-0 bg-linear-to-t from-black via-black/20 via-35% to-transparent" />
+        <div className="hidden md:block absolute inset-0 bg-linear-to-r from-black/85 via-black/30 via-40% to-transparent" />
       </div>
 
       {/* Left-aligned Content Container */}

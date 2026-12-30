@@ -115,7 +115,7 @@ export default function WorldFinalsJourneySection({
             ) : (
               <>
                 From the America, to Europe, and to Asia, all
-                roads lead to the Championship—
+                roads lead to the Championship —{" "}
                 <strong className="font-bold text-white">
                   heading to the United Kingdom in 2027
                 </strong>
