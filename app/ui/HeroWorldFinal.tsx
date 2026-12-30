@@ -64,8 +64,9 @@ export default function HeroWorldFinal({
           priority
           sizes="100vw"
           quality={80}
-          className="hidden md:block object-cover object-center opacity-60"
+          className="hidden md:block object-cover object-[center_20%] opacity-70"
         />
+        <div className="hidden md:block absolute inset-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
 
         {/* Ambient Atmospheric Red Glow */}
         <div className="absolute top-1/4 left-10 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-triton-red/20 blur-[120px] pointer-events-none" />
